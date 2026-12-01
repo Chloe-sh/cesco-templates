@@ -347,6 +347,17 @@ h3{font-size:var(--f3);font-weight:700;line-height:1.5}
 .hl .t{font-weight:600}
 .hl .m{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:var(--f1);color:var(--sub)}
 .hl .m b{font-weight:600;color:var(--ink)}
+/* 화제 이슈 */
+.bz-h{margin:0 0 12px}
+.bz-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 0 16px}
+.bz-top h2{margin:0}
+.bz .tpc small{display:block;font-weight:400}
+.bz .rx{margin-top:4px;color:var(--sub)}
+.bz .rx span{margin-right:8px;font-size:var(--f1);color:var(--faint)}
+@media (max-width:760px){
+  .tbl.bz-t td[data-l]{display:inline;margin-right:12px;font-size:var(--f1);color:var(--sub)}
+  .tbl.bz-t td[data-l]::before{color:var(--faint)}
+}
 
 /* 그래프. 글자는 SVG 안에서도 14px이에요 */
 .chart{margin-top:20px;max-width:760px}
@@ -1706,6 +1717,38 @@ var REFS=[
   return {id:'R-'+(101+i),ind:r[0],w:r[1],collected:WEEKS[r[1]].date,topic:r[2],stype:r[3],source:r[4],summary:r[5],published:r[6]||null,read:!!r[7],url:'https://example.com/article/'+(101+i)};
 });
 
+/* ===== 화제 이슈. 이 묶음만 가상 데이터가 아니라 실제 커뮤니티 글이에요. 2026-12-01에 원문을 열어 게시일, 조회, 댓글 수를 확인했어요 =====
+   고른 기준: 2026-06-01 이후 글 가운데 인기글 게시판에 올랐거나 조회 5,000회 이상인 위생 글. 화제 묶음과 분야는 시하가 나눴어요
+   [화제, 커뮤니티, 게시판, 게시일, 조회, 댓글, 요약, 댓글 반응, 원문 주소] */
+var BUZZ_AT='2026-12-01';
+var BCOMM={theqoo:'더쿠',fmk:'펨코',clien:'클리앙',humor:'웃대'};
+var BFIELD={water:'정수기',pest:'해충',food:'식품 위생',ac:'에어컨',infect:'감염 예방',air:'실내 공기',clean:'욕실 청소'};
+var BTOPIC={
+  noro:{name:'노로바이러스 환자 증가',f:'infect'},jp:{name:'일본 식당 위생',f:'food'},bedbug:{name:'빈대',f:'pest'},
+  humid:{name:'가습기에 넣는 물',f:'air'},dining:{name:'식당과 배달 음식 위생',f:'food'},ice:{name:'얼음정수기와 정수기 곰팡이',f:'water'},
+  grout:{name:'욕실 줄눈 곰팡이',f:'clean'},ac:{name:'에어컨 곰팡이와 청소',f:'ac'}
+};
+var BUZZ=[
+['noro','fmk','포텐','2026-12-01',504824,755,'노로바이러스 환자가 52% 늘었다는 소식을 전한 글이에요.','굴은 익혀 먹자는 말과 걸리면 살이 빠진다는 농담이 오가요.','https://www.fmkorea.com/10614101318'],
+['jp','fmk','포텐','2026-11-28',325510,388,'일본 삿포로의 한 식당에서 오수가 식수에 섞여 집단 식중독이 났다는 뉴스를 옮긴 글이에요.','일본 식당 위생도 믿기 어렵다는 반응과 원인을 추정하는 댓글이 오가요.','https://www.fmkorea.com/10603584241'],
+['jp','humor','웃긴자료','2026-11-25',29560,81,'일본 식당의 주방 위생 상태를 사진으로 모아 보여 주는 글이에요.','국내였다면 단속됐을 거라는 반응과 이를 반박하는 댓글이 섞여 있어요.','https://web.humoruniv.com/board/humor/read.html?table=pds&number=1433974'],
+['jp','humor','웃긴자료','2026-09-24',24752,53,'일본 식당의 불결한 사례를 모아 위생 관념이 한국과 다르다고 주장하는 글이에요.','일부 사례만 모았다는 반박과 실제로 겪었다는 경험담으로 의견이 갈려요.','https://web.humoruniv.com/board/humor/read.html?table=pds&number=1426335'],
+['bedbug','clien','모두의공원','2026-11-23',5506,4,'찜질방 빈대가 아직 많은 것 같다며, 방제가 꼼꼼하지 않고 밖에서 계속 묻어 온다고 보는 글이에요.','고온 스팀 방제가 필요하다는 댓글이 달렸어요.','https://www.clien.net/service/board/park/19297085'],
+['bedbug','theqoo','스퀘어','2026-09-27',111784,420,'부산의 한 찜질방에 빈대가 많이 나왔다는 영상을 전하고, 업주 대응이 소극적이라고 주장하는 글이에요.','영업 중지와 행정처분이 필요하다는 반응과 다른 곳으로 퍼질까 걱정하는 반응이 많았어요.','https://theqoo.net/square/4357211761'],
+['bedbug','theqoo','스퀘어','2026-09-27',45690,245,'부산 찜질방 빈대 상황과, 집까지 옮겨 왔다는 피해 사례를 정리한 글이에요.','숙박 시설과 대중교통으로 퍼질까 불안해하는 반응이에요.','https://theqoo.net/square/4357617214'],
+['bedbug','humor','웃긴자료','2026-09-27',35322,24,'부산의 한 찜질방에 빈대가 퍼졌다는 영상을 옮긴 글이에요.','빈대에 물렸던 경험과 침구, 중고 가구로 옮았다는 이야기가 댓글에 나와요.','https://web.humoruniv.com/board/humor/read.html?table=pds&number=1426707'],
+['bedbug','theqoo','후기','2026-06-17',8140,87,'집에 퍼진 빈대를 열과 건조로 없앤 경험을 정리한 후기예요.','드라이기와 열 처리 방법을 기억해 두겠다는 반응이에요.','https://theqoo.net/review/4247083326'],
+['humid','clien','모두의공원','2026-11-14',5977,38,'초음파 가습기에 생수를 넣는 게 과소비인지 묻는 글이에요.','생수의 미네랄 때문에 흰 가루가 생기니 수돗물이 낫다는 댓글이 많아요.','https://www.clien.net/service/board/park/19292368'],
+['dining','fmk','포텐','2026-11-05',618870,573,'유명 외식 사업가의 피자 배달 영상에서 비위생적으로 보이는 장면을 모은 글이에요.','맨손으로 재료를 다루는 장면과 장갑 사용을 지적하는 반응이에요.','https://www.fmkorea.com/10522614133'],
+['dining','fmk','주식','2026-10-31',15540,43,'배달 일을 오래 한 지인에게 들었다며, 위생이 걱정되는 배달 전문 식당을 가려내는 요령을 적은 글이에요.','포장하거나 전화로 주문하고 직접 가지러 간다는 댓글이 나와요.','https://www.fmkorea.com/10503137886'],
+['dining','clien','모두의공원','2026-09-15',6228,27,'식당과 카페 직원이 장갑을 낀 채 음식, 계산, 청소를 오가서 오히려 위생이 나빠진다고 주장하는 글이에요.','맨손으로 자주 씻는 편이 낫다는 공감 댓글이 달렸어요.','https://www.clien.net/service/board/park/19264067'],
+['ice','humor','웃긴자료','2026-10-23',30362,44,'한 텐동집의 정수기 안쪽이 곰팡이로 지저분하다고 주장하는 사진 글이에요.','곰팡이 말고 다른 오염도 있을 것 같다는 걱정과 위생 검사를 받는지 묻는 반응이에요.','https://web.humoruniv.com/board/humor/read.html?table=pds&number=1429838'],
+['ice','theqoo','스퀘어','2026-07-30',90363,581,'얼음정수기 내부에 곰팡이가 핀 사진을 모아 소개하고, 냉온정수기도 결로 때문에 비슷할 수 있다고 전하는 글이에요.','얼음정수기를 그만 쓰거나 생수와 사 먹는 얼음으로 바꾸겠다는 반응이 많았어요.','https://theqoo.net/square/4296731054'],
+['grout','humor','웃긴자료','2026-09-22',26012,34,'욕실 줄눈 곰팡이에 딱풀을 발라 락스를 머금게 하는 청소 방법을 소개한 글이에요.','휴지에 락스를 적셔 붙이거나 흘러내리지 않는 락스를 쓰라는 댓글이 많아요.','https://web.humoruniv.com/board/humor/read.html?table=pds&number=1429397'],
+['ac','theqoo','스퀘어','2026-07-15',16086,183,'에어컨 청소 주기와, 필터 청소와 내부 청소의 차이를 정리한 안내 글이에요.','청소해야겠다며 글을 저장해 두려는 댓글이 대부분이에요.','https://theqoo.net/square/4280474564'],
+['ac','theqoo','스퀘어','2026-06-22',8168,51,'두통과 구토가 에어컨 필터 곰팡이 때문이었다는 SNS 글을 옮긴 글이에요.','끄기 전에 송풍을 1시간쯤 돌리라는 곰팡이 예방 방법이 오갔어요.','https://theqoo.net/square/4253503205']
+].map(function(r,i){return {id:'B-'+(i+1),topic:r[0],comm:r[1],board:r[2],posted:r[3],views:r[4],comments:r[5],summary:r[6],reaction:r[7],url:r[8]};});
+
 /* ===== 콘텐츠 아이디어. [유형 순번, 제안, 근거 주제] ===== */
 var IDEAS=[
 [0,'방제 후 바퀴벌레가 다시 보이는 이유와 점검 순서','g2'],[3,'에어컨 청소 후에도 냄새가 날 때 확인할 것','g1'],[1,'집에서 하는 매트리스 진드기 관리','g3'],
@@ -1726,7 +1769,8 @@ function setClient(cid){
     Q:ALLQ.filter(function(q){return q.review==='public'&&visibleTo(q,cid);}),
     topics:Object.keys(TOPICS).filter(function(g){return cl.groups.indexOf(TOPICS[g].pg)>=0;}),
     refs:REFS.filter(function(a){return a.ind===cl.ind;}),
-    ideas:IDEAS.filter(function(x){return cl.groups.indexOf(TOPICS[x.group].pg)>=0;})};
+    ideas:IDEAS.filter(function(x){return cl.groups.indexOf(TOPICS[x.group].pg)>=0;}),
+    buzz:cl.ind==='hygiene'?BUZZ:[]};
 }
 function visibleTo(q,cid){var cl=CLIENTS[cid];return cl.ind===q.ind&&cl.groups.indexOf(q.pg)>=0&&(!q.brand||q.brand===cid);}
 /* 시하 내부 통합 화면: 모든 산업, 모든 질문(검수 대기 포함) */
@@ -1736,7 +1780,7 @@ function setSiha(){
     return {id:w.id,no:w.no,date:w.date,i:i,scope:part?'partial':'full',limit:''};
   });
   C={id:'siha',siha:true,client:{name:'시하 통합',brand:[],competitors:[]},ind:null,base:'#/siha',weeks:weeks,latest:weeks[weeks.length-1],prev:weeks[weeks.length-2],
-    pgs:Object.keys(PGN),srcs:SRCALL,Q:ALLQ.filter(function(q){return q.review!=='rejected';}),topics:Object.keys(TOPICS),refs:[],ideas:[]};
+    pgs:Object.keys(PGN),srcs:SRCALL,Q:ALLQ.filter(function(q){return q.review!=='rejected';}),topics:Object.keys(TOPICS),refs:[],ideas:[],buzz:[]};
 }
 
 /* ===== 계산 ===== */
@@ -2239,6 +2283,12 @@ function tbInit(){
 function viewHome(){
   var h='<h1 class="tb-h1">홈</h1>'+trendBoard(C.Q,{ind:C.client.ind,comps:C.client.competitors,stamp:runStamp(lastOkRun(C.client.ind))});
   var arts=C.refs.filter(function(a){return a.w===C.latest.i;}).slice(0,3);
+  if(C.buzz.length){
+    h+='<section class="tb-sec"><div class="tb-shr"><h2 class="tb-h">화제 이슈 (실제 커뮤니티 글)</h2><a href="'+C.base+'/buzz">모두 보기</a></div><ul class="tb-rl">'+
+      bzTopics(C.buzz).slice(0,4).map(function(t){
+        return '<li><a class="tb-qa tb-one" href="'+C.base+'/buzz?topic='+t.k+'">'+esc(t.name)+'<span class="tb-tg">'+t.comms.map(function(c){return BCOMM[c];}).join(', ')+' · 글 '+t.n+'건 · 최근 글 '+t.last+'</span></a></li>';
+      }).join('')+'</ul></section>';
+  }
   h+='<section class="tb-sec"><div class="tb-shr"><h2 class="tb-h">'+esc(C.ind.refName)+'</h2><a href="'+C.base+'/references">모두 보기</a></div>'+
     (arts.length?'<ul class="tb-rl">'+arts.map(function(a){
       return '<li><a class="tb-qa tb-one" href="'+a.url+'" target="_blank" rel="noopener noreferrer" title="'+esc(a.summary)+'">'+esc(a.summary)+'</a></li>';
@@ -2622,6 +2672,66 @@ function viewRefs(r){
     (list.length?'<ul class="hl">'+list.map(refItem).join('')+'</ul>':
       '<div class="empty" style="margin-top:20px"><h2>조건에 맞는 기사가 없어요</h2><p>주제나 출처 구분을 바꿔 주세요.</p><a class="btn" href="'+C.base+'/references">필터 모두 지우기</a></div>');
   return {title:C.ind.refName,nav:'references',html:h};
+}
+
+/* ===== 화면: 화제 이슈. 커뮤니티에서 화제가 된 위생 글을 화제별로 묶어 봐요. 이 화면의 글은 실제 글이에요 ===== */
+function bzN(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function bzRecent(a,b){return a.posted<b.posted?1:(a.posted>b.posted?-1:b.views-a.views);}
+function bzTopics(B){
+  return Object.keys(BTOPIC).map(function(k){
+    var m=B.filter(function(b){return b.topic===k;}), comms=[], months=[];
+    m.forEach(function(b){
+      if(comms.indexOf(b.comm)<0)comms.push(b.comm);
+      var mo=Number(b.posted.slice(5,7));if(months.indexOf(mo)<0)months.push(mo);
+    });
+    return {k:k,name:BTOPIC[k].name,field:BFIELD[BTOPIC[k].f],n:m.length,comms:comms,months:months.sort(function(a,b){return a-b;}),
+      max:m.reduce(function(x,b){return Math.max(x,b.views);},0),last:m.reduce(function(x,b){return b.posted>x?b.posted:x;},'')};
+  }).filter(function(t){return t.n>0;}).sort(function(a,b){return a.last<b.last?1:(a.last>b.last?-1:b.max-a.max);});
+}
+function bzItem(b){
+  return '<li><span class="tpc">'+esc(BFIELD[BTOPIC[b.topic].f])+'<small>'+b.posted+'</small></span><div><p class="t">'+esc(b.summary)+'</p>'+
+    '<p class="rx"><span>댓글 반응</span>'+esc(b.reaction)+'</p>'+
+    '<p class="m"><b>'+BCOMM[b.comm]+'</b><span>'+esc(b.board)+'</span><span>조회 '+bzN(b.views)+'</span><span>댓글 '+bzN(b.comments)+'</span></p></div>'+
+    '<a class="btn noprint" href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">원문 보기'+IC_OUT+'</a></li>';
+}
+function viewBuzz(r){
+  var B=C.buzz;
+  if(!B.length)return viewMissing('화면을 찾을 수 없어요','주소를 다시 확인해 주세요.',C.base,'홈으로 가기','');
+  var tp=r.params.get('topic')||'', cp=r.params.get('comm')||'', sort=r.params.get('sort')==='views'?'views':'';
+  var topic=has(BTOPIC,tp)?tp:'', comm=has(BCOMM,cp)?cp:'';
+  var href=function(o){var s={topic:topic,comm:comm,sort:sort};Object.keys(o).forEach(function(k){s[k]=o[k];});return C.base+'/buzz'+qs(s);};
+  var inTopic=B.filter(function(b){return !topic||b.topic===topic;});
+  var list=inTopic.filter(function(b){return !comm||b.comm===comm;});
+  list.sort(sort?function(a,b){return b.views-a.views;}:bzRecent);
+  var h='<header class="ph"><div><h1>화제 이슈</h1><p class="sub">커뮤니티 인기글 게시판에 올랐거나 조회가 많은 위생 글이에요. 실제 글이고, '+BUZZ_AT+'에 원문을 확인했어요.</p></div>'+
+    '<p class="count" role="status"><b>'+list.length+'</b>건 / 전체 '+B.length+'건</p></header>'+
+    '<section><h2 class="bz-h">화제별로 보기</h2><table class="tbl go bz-t"><thead><tr><th scope="col">화제</th><th scope="col" class="n">글</th><th scope="col">커뮤니티</th><th scope="col">게시 시기</th><th scope="col" class="n">가장 많은 조회</th><th scope="col">최근 글</th></tr></thead><tbody>'+
+    bzTopics(B).map(function(t){
+      var on=t.k===topic, to=href({topic:on?'':t.k,comm:''});
+      return '<tr data-href="'+to+'"'+(on?' class="on"':'')+'><td><a class="t" href="'+to+'"'+(on?CUR:'')+'>'+esc(t.name)+'</a><small>'+esc(t.field)+'</small></td>'+
+        '<td class="n" data-l="글">'+t.n+'건</td>'+
+        '<td data-l="커뮤니티">'+t.comms.map(function(c){return BCOMM[c];}).join(', ')+'</td>'+
+        '<td class="nw" data-l="게시 시기">'+t.months.map(function(m){return m+'월';}).join(', ')+'</td>'+
+        '<td class="n" data-l="가장 많은 조회">'+bzN(t.max)+'</td>'+
+        '<td class="nw s" data-l="최근 글">'+t.last+'</td></tr>';
+    }).join('')+'</tbody></table></section>'+
+    '<section class="sec"><div class="bz-top"><h2>'+(topic?esc(BTOPIC[topic].name):'전체 글')+'</h2>'+(topic?'<a class="noprint" href="'+href({topic:'',comm:''})+'">전체 글 보기</a>':'')+'</div>'+
+    '<div class="seg noprint"><span class="lb">커뮤니티</span><a href="'+href({comm:''})+'"'+(comm?'':CUR)+'>전체<small>'+inTopic.length+'건</small></a>'+
+    Object.keys(BCOMM).map(function(k){
+      var n=count(inTopic,function(b){return b.comm===k;});
+      return n||comm===k?'<a href="'+href({comm:k})+'"'+(comm===k?CUR:'')+'>'+BCOMM[k]+'<small>'+n+'건</small></a>':'';
+    }).join('')+'</div>'+
+    '<div class="seg noprint"><span class="lb">정렬</span><a href="'+href({sort:''})+'"'+(sort?'':CUR)+'>최신순</a><a href="'+href({sort:'views'})+'"'+(sort?CUR:'')+'>조회순</a></div>'+
+    (list.length?'<ul class="hl bz">'+list.map(bzItem).join('')+'</ul>':
+      '<div class="empty" style="margin-top:20px"><h2>조건에 맞는 글이 없어요</h2><p>커뮤니티나 화제를 바꿔 주세요.</p><a class="btn" href="'+C.base+'/buzz">전체 글 보기</a></div>')+'</section>'+
+    '<details class="tb-note" style="margin-top:40px"><summary>기준과 한계</summary>'+
+    '<p>2026-06-01 이후 글 가운데 인기글 게시판(펨코 포텐, 웃대 웃긴자료)에 올랐거나 조회 5,000회 이상인 위생 글을 골랐어요.</p>'+
+    '<p>게시일, 조회, 댓글 수는 '+BUZZ_AT+'에 원문에서 확인한 값이에요. 댓글 반응은 위쪽 댓글 일부만 보고 적었어요.</p>'+
+    '<p>더쿠와 인스티즈는 로그인해야 검색할 수 있어요. 더쿠는 외부 검색으로 찾았고, 인스티즈는 이번에 확인한 글이 없어요.</p>'+
+    '<p>화제 묶음과 분야는 시하가 나눴어요. 요약은 글이 주장하는 내용이고, 사실 여부는 확인하지 않았어요.</p>'+
+    '<p>이 화면의 글만 실제 글이에요. 다른 화면은 시안용 가상 데이터예요.</p></details>';
+  return {title:'화제 이슈',nav:'buzz',html:h,demo:'실제 커뮤니티 글',
+    foot:'요약은 내부 참고용이에요. 원문은 출처에서 확인해 주세요.'};
 }
 
 /* ===== 화면: 콘텐츠 아이디어 (3단계) ===== */
@@ -3918,6 +4028,7 @@ function renderSide(nav,section,kind){
   /* 항목: [화면 키, 주소, 이름, 위에 구분선, 3단계 예정, 덧붙이는 글자] */
   if(cm){
     items=[['home',C.base,'홈'],['trends',C.base+'/trends','주제 추이'],['questions',C.base+'/questions','질문 목록'],['communities',C.base+'/communities','커뮤니티 동향'],['reports',C.base+'/reports','주간 리포트'],['references',C.base+'/references',C.ind.refName]];
+    if(C.buzz.length)items.splice(4,0,['buzz',C.base+'/buzz','화제 이슈']);
     if(ROLE==='client_admin')items.push(['members',C.base+'/members','계정 관리',1]);
     items.push(['ideas',C.base+'/ideas','콘텐츠 아이디어',1,1]);
   }else{
@@ -3971,6 +4082,7 @@ function route(p,r){
     if(p[0]==='references')return viewRefs(r);
     if(p[0]==='ideas')return viewIdeas(r);
     if(p[0]==='trends')return viewTrends(r);
+    if(p[0]==='buzz')return viewBuzz(r);
     if(p[0]==='members')return viewMembers();
   }
   /* 브랜드 이슈와 반응 인사이트는 시하 내부 화면에만 있어요 */
@@ -4032,6 +4144,7 @@ function render(){
   view.innerHTML=banner+v.html;
   document.title=v.title+' | 시하 리서치';
   document.getElementById('foot-note').textContent=v.foot||FOOT_DEFAULT;
+  document.querySelector('.foot .demo').textContent=v.demo||'시안 · 가상 데이터';
   if(v.init)v.init();
   var fid=focusId, fel=fid?document.getElementById(fid):null;
   focusId=null;
