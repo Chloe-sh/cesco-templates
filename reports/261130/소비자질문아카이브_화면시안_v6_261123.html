@@ -1720,15 +1720,17 @@ var REFS=[
 /* ===== 화제 이슈. 이 묶음만 가상 데이터가 아니라 실제 커뮤니티 글이에요. 2026-12-01에 원문을 열어 게시일, 조회, 댓글 수를 확인했어요 =====
    고른 기준: 2026-06-01 이후 글 가운데 인기글 게시판에 올랐거나 조회 5,000회 이상인 위생 글. 화제 묶음과 분야는 시하가 나눴어요
    [화제, 커뮤니티, 게시판, 게시일, 조회, 댓글, 요약, 댓글 반응, 원문 주소] */
-var BUZZ_AT='2026-12-01';
+var BUZZ_AT='2026-12-01', BUZZ_AT2='2026-12-08';
 var BCOMM={theqoo:'더쿠',fmk:'펨코',clien:'클리앙',humor:'웃대'};
-var BFIELD={water:'정수기',pest:'해충',food:'식품 위생',ac:'에어컨',infect:'감염 예방',air:'실내 공기',clean:'욕실 청소'};
+var BFIELD={water:'정수기',pest:'해충',food:'식품 위생',ac:'에어컨',infect:'감염 예방',air:'실내 공기',clean:'욕실 청소',laundry:'세탁'};
 var BTOPIC={
   noro:{name:'노로바이러스 환자 증가',f:'infect'},jp:{name:'일본 식당 위생',f:'food'},bedbug:{name:'빈대',f:'pest'},
   humid:{name:'가습기에 넣는 물',f:'air'},dining:{name:'식당과 배달 음식 위생',f:'food'},ice:{name:'얼음정수기와 정수기 곰팡이',f:'water'},
-  grout:{name:'욕실 줄눈 곰팡이',f:'clean'},ac:{name:'에어컨 곰팡이와 청소',f:'ac'}
+  grout:{name:'욕실 줄눈 곰팡이',f:'clean'},ac:{name:'에어컨 곰팡이와 청소',f:'ac'},
+  padding:{name:'패딩 냄새와 세탁',f:'laundry'}
 };
 var BUZZ=[
+['padding','theqoo','스퀘어','2026-12-08',46155,387,'겨울 내내 패딩을 빨지 않고 탈취제만 뿌려 입으면 음식과 기름 냄새가 밴다며, 세탁소에 맡기거나 세탁기로 빨 수 있는 패딩을 입자는 스레드 글을 옮긴 글이에요.','대중교통과 회사에서 외투 냄새를 맡았다는 공감과, 구스다운도 세탁기로 빨아 말리면서 두드리면 된다는 세탁 요령이 많았어요. 빨았더니 숨이 죽었다는 댓글도 있어요.','https://theqoo.net/square/4431162320'],
 ['noro','fmk','포텐','2026-12-01',504824,755,'노로바이러스 환자가 52% 늘었다는 소식을 전한 글이에요.','굴은 익혀 먹자는 말과 걸리면 살이 빠진다는 농담이 오가요.','https://www.fmkorea.com/10614101318'],
 ['jp','fmk','포텐','2026-11-28',325510,388,'일본 삿포로의 한 식당에서 오수가 식수에 섞여 집단 식중독이 났다는 뉴스를 옮긴 글이에요.','일본 식당 위생도 믿기 어렵다는 반응과 원인을 추정하는 댓글이 오가요.','https://www.fmkorea.com/10603584241'],
 ['jp','humor','웃긴자료','2026-11-25',29560,81,'일본 식당의 주방 위생 상태를 사진으로 모아 보여 주는 글이에요.','국내였다면 단속됐을 거라는 반응과 이를 반박하는 댓글이 섞여 있어요.','https://web.humoruniv.com/board/humor/read.html?table=pds&number=1433974'],
@@ -2703,7 +2705,7 @@ function viewBuzz(r){
   var inTopic=B.filter(function(b){return !topic||b.topic===topic;});
   var list=inTopic.filter(function(b){return !comm||b.comm===comm;});
   list.sort(sort?function(a,b){return b.views-a.views;}:bzRecent);
-  var h='<header class="ph"><div><h1>화제 이슈</h1><p class="sub">커뮤니티 인기글 게시판에 올랐거나 조회가 많은 위생 글이에요. 실제 글이고, '+BUZZ_AT+'에 원문을 확인했어요.</p></div>'+
+  var h='<header class="ph"><div><h1>화제 이슈</h1><p class="sub">커뮤니티 인기글 게시판에 올랐거나 조회가 많은 위생 글이에요. 실제 글이고, '+BUZZ_AT+'과 '+BUZZ_AT2+'에 원문을 확인했어요.</p></div>'+
     '<p class="count" role="status"><b>'+list.length+'</b>건 / 전체 '+B.length+'건</p></header>'+
     '<section><h2 class="bz-h">화제별로 보기</h2><table class="tbl go bz-t"><thead><tr><th scope="col">화제</th><th scope="col" class="n">글</th><th scope="col">커뮤니티</th><th scope="col">게시 시기</th><th scope="col" class="n">가장 많은 조회</th><th scope="col">최근 글</th></tr></thead><tbody>'+
     bzTopics(B).map(function(t){
@@ -2725,8 +2727,8 @@ function viewBuzz(r){
     (list.length?'<ul class="hl bz">'+list.map(bzItem).join('')+'</ul>':
       '<div class="empty" style="margin-top:20px"><h2>조건에 맞는 글이 없어요</h2><p>커뮤니티나 화제를 바꿔 주세요.</p><a class="btn" href="'+C.base+'/buzz">전체 글 보기</a></div>')+'</section>'+
     '<details class="tb-note" style="margin-top:40px"><summary>기준과 한계</summary>'+
-    '<p>2026-06-01 이후 글 가운데 인기글 게시판(펨코 포텐, 웃대 웃긴자료)에 올랐거나 조회 5,000회 이상인 위생 글을 골랐어요.</p>'+
-    '<p>게시일, 조회, 댓글 수는 '+BUZZ_AT+'에 원문에서 확인한 값이에요. 댓글 반응은 위쪽 댓글 일부만 보고 적었어요.</p>'+
+    '<p>2026-06-01 이후 글 가운데 인기글 게시판(펨코 포텐, 웃대 웃긴자료, 더쿠 HOT)에 올랐거나 조회 5,000회 이상인 위생 글을 골랐어요.</p>'+
+    '<p>게시일, 조회, 댓글 수는 원문에서 확인한 값이에요. '+BUZZ_AT2+'에 추가한 글은 그날, 나머지는 '+BUZZ_AT+' 기준이에요. 댓글 반응은 위쪽 댓글 일부만 보고 적었어요.</p>'+
     '<p>더쿠와 인스티즈는 로그인해야 검색할 수 있어요. 더쿠는 외부 검색으로 찾았고, 인스티즈는 이번에 확인한 글이 없어요.</p>'+
     '<p>화제 묶음과 분야는 시하가 나눴어요. 요약은 글이 주장하는 내용이고, 사실 여부는 확인하지 않았어요.</p>'+
     '<p>이 화면의 글만 실제 글이에요. 다른 화면은 시안용 가상 데이터예요.</p></details>';
