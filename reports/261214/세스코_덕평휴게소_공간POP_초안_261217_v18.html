@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>덕평자연휴게소 공간 POP 헤드라인 초안</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#111;--ink2:#444;--ink3:#777;--line:#e3e3e3;--soft:#f5f7fa;--blue:#0072CE;--navy:#1d2b4f;--magenta:#C2185B;--violet:#7E6BC4;--amber:#b35c00;--amber-soft:#fff4e5;--green:#1b7f3b;--green-soft:#e8f5ec}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.65;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:44px 24px 80px}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:24px}
+.kicker{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:6px}
+h1{font-size:26px;margin:0 0 8px;font-weight:800;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--ink2);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:19px;margin:40px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:800;display:flex;gap:10px;align-items:baseline}
+h2 .num{color:var(--blue);font-size:14px;min-width:2ch}
+h3{font-size:15.5px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 10px}
+.lead{font-size:16px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:13px;color:var(--ink2);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+.tag.b{background:#e6f1fb;color:var(--blue)}.tag.a{background:var(--amber-soft);color:var(--amber)}.tag.g{background:var(--green-soft);color:var(--green)}.tag.k{background:#eee;color:var(--ink2)}
+.box{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;background:var(--soft);padding:12px 16px;margin:12px 0}
+.box.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+.small{font-size:13px;color:var(--ink2)}
+code{font-family:inherit;background:#f1f1f1;padding:1px 5px;border-radius:3px;font-size:13px}
+
+/* ---- POP 카드: 실제 mm 치수 ---- */
+.board{display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-start;margin:14px 0 6px}
+.popwrap{display:flex;flex-direction:column;gap:8px}
+.poplabel{font-size:12.5px;color:var(--ink2)}
+.poplabel b{color:var(--ink)}
+.pop{position:relative;background:#fff;border:1px solid #cfd4da;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:4.5mm 5mm 4mm 5mm;display:flex;flex-direction:column;justify-content:space-between;border-radius:3mm 3mm 3mm 0;overflow:hidden}
+.pop.cut{border-radius:3mm 3mm 3mm 0}
+.pop .lockup{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pop .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em;line-height:1}
+.pop .brand .c{font-size:1em}
+.pop .brand .sub{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:600;margin-left:.3em}
+.pop .icon{width:5mm;height:5mm;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:2.6mm;font-weight:800;flex:none}
+.pop .sci{font-size:2.9mm;font-weight:600;color:var(--ink2);margin-top:1.2mm}
+.pop .head{font-weight:800;line-height:1.22;letter-spacing:-.02em;margin-top:.6mm}
+.pop .head em{font-style:normal}
+.pop .note{font-size:2.1mm;line-height:1.35;color:#333;margin-top:1.6mm}
+.pop .sup{font-size:2.3mm;color:var(--ink2);margin-top:1.4mm;line-height:1.35}
+.pop .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.5mm}
+.pop .foot .tag2{font-size:2.1mm;color:var(--ink3)}
+.pop .foot .logo{font-family:Georgia,serif;font-weight:700;font-size:3.2mm;color:var(--blue)}
+/* 컬러스킴 */
+.pop.magenta{color:var(--navy)} .pop.magenta .brand .c,.pop.magenta .brand .sub,.pop.magenta .icon,.pop.magenta .head em{color:var(--magenta)}
+.pop.violet{color:var(--navy)} .pop.violet .brand .c,.pop.violet .brand .sub,.pop.violet .icon,.pop.violet .head em{color:var(--violet)}
+.pop.blue{color:var(--navy)} .pop.blue .brand .c,.pop.blue .brand .sub,.pop.blue .icon,.pop.blue .head em{color:var(--blue)}
+.pop.dark{background:#141414;color:#fff;border-color:#141414}
+.pop.dark .sci,.pop.dark .note,.pop.dark .sup{color:#ddd}
+/* 치수 */
+.s75{width:75mm;height:66mm}
+.s85{width:85mm;height:56mm}
+.s120{width:120mm;height:66mm}
+.s56{width:56mm;height:50mm}
+.s75 .brand{font-size:4.4mm}.s75 .head{font-size:5.6mm}
+.s85 .brand{font-size:3.6mm}.s85 .head{font-size:3.9mm}
+.s120 .brand{font-size:4.6mm}.s120 .head{font-size:6.2mm}
+.s56 .brand{font-size:3.4mm}.s56 .head{font-size:4.3mm}
+.rule{position:absolute;right:2mm;bottom:1mm;font-size:2mm;color:#bbb}
+.pos{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+@media print{.wrap{padding:0;max-width:none}h2{break-after:avoid}.board{break-inside:avoid}.noprint{display:none}}
+
+.pop.s85 .head{font-size:13.5px;line-height:1.42}.pop .foot{margin-top:0}.nav{font-size:13.5px;color:var(--ink2);margin:14px 0 0}.nav a{color:var(--blue);text-decoration:none}.box ol{margin:6px 0 0;padding-left:20px}.box li{margin:2px 0}.pop.long{width:118mm;height:auto;min-height:0;display:block;border-radius:3mm}.pop.long .sit{font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);margin:3mm 0 0;letter-spacing:-.01em;word-break:keep-all}.pop.long .ces{font-size:14.5px;line-height:1.5;font-weight:800;color:var(--blue);margin:2mm 0 0;letter-spacing:-.02em;word-break:keep-all}.pop.violet.long .ces{color:var(--violet)}.pop.long .foot{margin-top:3mm}.pop.long .top{font-size:12px;line-height:1.45;color:var(--ink);margin:3mm 0 0;padding-bottom:2.6mm;border-bottom:1px solid #222;letter-spacing:-.01em}.pop.long .top b{font-weight:800}.pop.long.apt{width:92mm}.pop.long .ces.big{font-size:19px;line-height:1.3}.pop.long .chk{list-style:none;margin:3mm 0 0;padding:0;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:500}.pop.long .chk li{padding-left:1.3em;text-indent:-1.3em;margin-top:1mm}.pop.long .chk li::before{content:'✓ '}.subl{margin:18px 0 0;color:var(--ink3)}.pop.long .cau{font-size:10.5px;color:var(--ink3);background:var(--soft);margin:3mm 0 0;padding:1.4mm 2mm}.box.how ol{margin:6px 0 0;padding-left:20px}@media print{.nav{display:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">세스코 제품 POP 가이드 v.4 준용 · 공간 부착용 POP</div>
+  <h1>덕평자연휴게소 공간 POP 헤드라인 초안</h1>
+  <div class="meta"><span><b>작성</b> 2026-12-17</span><span><b>기준</b> 공간 POP 12/1 보고 버전 · 12/2 회의 의견(솔루션이 문구에 드러나게)</span><span><b>받은 자료</b> 261204 덕평휴게소x세스코 표시마케팅(구성중)</span></div>
+</header>
+
+<p class="lead">숙현 팀장님이 12/16 구글챗으로 주신 방향과 예시(카페, 아파트 커뮤니티)에 맞춘 초안입니다. 휴게소라는 공간의 특성에서 생길 수 있는 문제를 먼저 쓰고, 그곳에 적용된 세스코 솔루션으로 이었습니다. 지면마다 1안은 카페 예시 형식, 2안은 아파트 커뮤니티 예시(2행 판) 형식입니다. 1안 옆에는 방문객을 향한 구절을 넣은 다정한 버전을 두었습니다. 푸드코트 점포에는 3행 헤드라인 2개를 함께 두었습니다.</p>
+
+<div class="box how"><b>예시에서 읽은 틀</b>
+<ol>
+<li>장소 이름은 맨 위 고정 문장에만 씁니다. 본문의 주어는 '휴게소'입니다.</li>
+<li>문제 문장은 공간의 특성(원인)에서 생길 수 있는 문제로 갑니다. 카페 예시의 '당 성분이 많은 식재료 → 초파리', '원두 그라인딩 → 극초미세먼지'와 같은 순서입니다.</li>
+<li>솔루션 문장은 '이곳은'으로 시작해, 적용된 세스코 솔루션과 그 솔루션이 하는 일을 씁니다. 기기는 '가동 중', 서비스는 '관리 중', '적용'으로 썼습니다.</li>
+<li>아파트 형식은 2행 문장, 파란 솔루션명 + '가동 중', 근거 2줄입니다. 공간의 이유는 근거 첫 줄에 붙이고, 둘째 줄에 수치나 기준을 둡니다.</li>
+<li>솔루션 문장과 근거 줄에는 세스코가 어디까지 하는지를 지면마다 한 가지씩 넣었습니다. 맨눈으로는 보이지 않는 것을 세스코가 어디까지 들여다보는지를 골랐습니다. 해충이 잡힌 시간대, 튀김 기름의 산가, 향의 흡입 독성, 해충의 DNA 같은 것입니다.</li>
+<li>수치를 쓴 카드는 아파트 예시의 '유의문구' 칸에 시험 조건을 적어야 합니다.</li>
+</ol></div>
+<div class="box amber"><b>확인이 필요한 것</b>
+<ol>
+<li>서비스명. 세스코 홈페이지의 명칭(비래해충 솔루션, 통합해충방제 솔루션, 식품안전 솔루션, 향기솔루션)으로 적었습니다. 덕평에 계약된 상품명과 같은지 봐야 합니다. 자연쉼터의 '모기 관리 시스템'은 홈페이지에서 같은 이름을 찾지 못했습니다.</li>
+<li>세스코가 하는 일. 에어컨 분해 세척, 식재료·조리대·배수구·직원 위생 진단, 냄새 원인 물질 제거는 홈페이지와 블로그의 서비스 설명입니다. 덕평에 실제 적용된 범위와 같은지 봐야 합니다.</li>
+<li>숫자. 3,021가지(식품안전 관리 기준)와 33곳(카케어 위생 관리 포인트)은 세스코가 고정해 쓰는 수치입니다. 99.9% 같은 효능 수치는 없습니다.</li>
+<li>푸드코트 입구의 '날벌레', 중앙정원의 '벌과 모기'처럼 해충을 직접 가리킨 말을 방문객 지면에 써도 되는지.</li>
+<li>펫파크가 반려견이 뛰놀 수 있는 공간인지, 카케어 체험존이 탈취와 제습까지 다루는지.</li>
+<li>카드 맨 위 문장. 카페 예시의 '공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다'를 덕평 이름으로 옮겼습니다. 덕평에도 같은 명칭을 쓰는지 봐야 합니다.</li>
+<li>효능 수치. 99.9%(공기 중 바이러스·세균·곰팡이 살균)는 받은 기획안과 세스코 홈페이지, 99.999%(극초미세먼지 제거)는 카페·아파트 예시와 홈페이지 표기입니다. 덕평에 설치된 기종의 수치인지, 시험 조건 각주를 어디에 둘지 정해야 합니다.</li>
+<li>세스코가 어디까지 하는지. 세스코 홈페이지·소개자료·블로그에 있는 설명이지만, 기종이나 상품에 따라 달라지는 내용이 있습니다. 시간대별 포획 기록과 24시간 모니터링은 IoT 장비, ATP·튀김유 산가 측정은 위생진단 상품 기준입니다. 덕평에 들어간 기종과 상품이 맞는지 봐야 합니다.</li>
+<li>화장실의 '28일간의 흡입 독성 시험'과 수유실의 '이산화탄소 농도까지 센서로 측정'. 세스코 홈페이지에서는 이 내용을 찾지 못했습니다. 덕평에 설치된 기종의 자료로 확인이 필요합니다.</li>
+<li>'해충 731종'. 홈페이지 본문은 731종, 같은 쪽 자주 묻는 질문은 800종으로 적혀 있습니다. 어느 숫자를 쓸지 세스코 확인이 필요합니다.</li>
+<li>'흡입 독성', 'DNA' 같은 말을 방문객 지면에 그대로 써도 되는지.</li>
+<li>2안의 근거 2줄. 비래해충 4단계 차단과 포획 해충 분석, 해충 진단과 정기 방제, 향기 컨설팅은 세스코 홈페이지와 소개자료의 설명입니다. 덕평에 실제 적용된 범위와 같은지 봐야 합니다.</li>
+<li>헤드라인이 3행이라 85 × 56 mm에서 글자 크기가 충분한지 시안으로 봐야 합니다.</li>
+</ol></div>
+
+<p class="nav"><a href="#gate">푸드코트 입구</a> › <a href="#shop">푸드코트 점포</a> › <a href="#corridor">식당가 복도</a> › <a href="#hall">푸드코트 홀</a> › <a href="#restroom">화장실</a> › <a href="#nursing">수유실</a> › <a href="#pet">펫파크</a> › <a href="#garden">중앙정원</a> › <a href="#rest">자연쉼터</a> › <a href="#game">게임존</a> › <a href="#car">카케어 체험존</a> › <a href="#kiosk">안내 키오스크 슬라이드</a></p>
+
+<h2 id="gate"><span class="num">01</span>푸드코트 입구</h2>
+<p class="small">서비스명: 세스코 비래해충 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">출입문이 쉴 새 없이 열리는 휴게소는<br>파리, 모기 등의 비래해충이 수시로 유입될 수 있습니다.</p>
+        <p class="ces">이곳은 세스코 비래해충 솔루션으로<br>비래해충이 어느 시간대에 몇 마리 잡혔는지까지 기록해<br>유입 원인을 추적합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">출입문이 쉴 새 없이 열리는 휴게소는<br>파리, 모기 같은 비래해충이 수시로 들어올 수 있습니다.</p>
+        <p class="ces">먼 길 와서 드시는 한 끼가 편안하도록<br>이곳은 세스코 비래해충 솔루션으로<br>비래해충이 어느 시간대에 몇 마리 잡혔는지까지 기록해<br>유입 원인을 추적합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">문이 자주 열리는 입구,<br>해충이 잡힌 시간까지 기록합니다</p>
+        <p class="ces big">세스코 비래해충 솔루션<br>적용 중</p>
+        <ul class="chk"><li>시간대별 포획량을 분석해 유입 원인 추적</li><li>건물 바깥부터 실내까지 4단계 차단</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="shop"><span class="num">02</span>푸드코트 점포</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">전국에서 방문객이 몰리는 휴게소 식당은<br>식재료 보관과 조리 과정의 위생 관리가 중요합니다.</p>
+        <p class="ces">이곳은 세스코 식품안전 솔루션으로<br>조리대 표면의 청결도와 튀김 기름의 산가까지 장비로 측정해<br>3,021가지 기준으로 진단합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">전국에서 많은 분이 찾는 휴게소 식당은<br>식재료 보관과 조리 과정의 위생 관리가 중요합니다.</p>
+        <p class="ces">집밥처럼 편히 드실 수 있도록<br>이곳은 세스코 식품안전 솔루션으로<br>조리대 표면의 청결도와 튀김 기름의 산가까지 장비로 측정해<br>3,021가지 기준으로 진단합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">많은 분이 드시는 한 끼,<br>튀김 기름 상태까지 측정합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>표면 청결도(ATP)·온도·튀김유 산가 측정</li><li>3,021가지 관리 기준 적용</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="small subl">3행 헤드라인</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b></div>
+    <div class="pop blue s85 cut">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <div class="sci">세스코 식품안전 솔루션</div>
+        <div class="head">집밥처럼 편히 드실 수 있도록<br>식재료와 조리대, 직원 위생까지<br>3,021가지 기준으로 진단합니다.</div>
+      </div>
+      <div class="foot"><span class="tag2">CESCO Science, ON Life</span></div>
+      <span class="rule">85×56</span>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b></div>
+    <div class="pop blue s85 cut">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <div class="sci">세스코 식품안전 솔루션</div>
+        <div class="head">주방 안쪽은 들여다볼 수 없으니까<br>식재료부터 조리대, 배수구까지<br>3,021가지 기준으로 진단합니다.</div>
+      </div>
+      <div class="foot"><span class="tag2">CESCO Science, ON Life</span></div>
+      <span class="rule">85×56</span>
+    </div>
+  </div>
+</div>
+<h2 id="corridor"><span class="num">03</span>식당가 복도</h2>
+<p class="small">서비스명: 세스코 향기솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span><span class="sub">Airperfume</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">여러 식당이 모여 있는 휴게소는<br>음식 냄새가 복도까지 퍼져 섞일 수 있습니다.</p>
+        <p class="ces">이곳은 세스코 향기솔루션이 가동 중입니다.<br>냄새의 원인 물질을 제거하고,<br>흡입 독성 시험을 거친 향만 씁니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span><span class="sub">Airperfume</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">장거리 운전 끝에 들어서는 휴게소 식당가는<br>여러 식당의 음식 냄새가 복도까지 퍼져 섞일 수 있습니다.</p>
+        <p class="ces">이곳은 세스코 향기솔루션이 가동 중입니다.<br>냄새의 원인 물질을 제거하고,<br>흡입 독성 시험을 거친 향만 씁니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span><span class="sub">Airperfume</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">복도를 채우는 향,<br>흡입 독성 시험을 거친 것만 씁니다</p>
+        <p class="ces big">세스코 향기솔루션<br>가동 중</p>
+        <ul class="chk"><li>음식 냄새의 원인 물질 제거</li><li>아급성·급성 흡입 독성 시험을 거친 향료</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="hall"><span class="num">04</span>푸드코트 홀</h2>
+<p class="small">서비스명: 세스코 에어컨 클리닝 · 공기청정기</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">냉난방을 종일 가동하는 휴게소 푸드코트는<br>에어컨 속에 먼지와 곰팡이가 쌓일 수 있습니다.</p>
+        <p class="ces">이곳은 세스코 에어컨 클리닝으로<br>에어컨을 부품 단위로 분해해<br>안쪽 열교환기까지 고압 세척하고 자외선으로 살균합니다.<br>공기청정기도 함께 가동합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">냉난방을 종일 가동하는 휴게소 푸드코트는<br>에어컨 속에 먼지와 곰팡이가 쌓일 수 있습니다.</p>
+        <p class="ces">식사하시는 동안 쾌적하도록<br>이곳은 세스코 에어컨 클리닝으로 에어컨을 부품 단위로 분해해<br>안쪽 열교환기까지 고압 세척하고 자외선으로 살균합니다.<br>공기청정기도 함께 가동합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">함께 식사하는 공간의 쾌적함,<br>에어컨은 부품까지 분해해 씻습니다</p>
+        <p class="ces big">세스코 에어컨 클리닝 ·<br>공기청정기 가동 중</p>
+        <ul class="chk"><li>열교환기·송풍팬 고압 세척 후 자외선(UV) 살균</li><li>공기청정기로 공기 중 바이러스·세균·곰팡이 99.9% 살균</li></ul><p class="cau">유의문구 칸: 수치의 시험 조건</p>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="restroom"><span class="num">05</span>화장실</h2>
+<p class="small">서비스명: 세스코 방향탈취기 · 통합해충방제 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">이용객이 종일 이어지는 휴게소 화장실은<br>청소 후에도 공기 중에 냄새가 남을 수 있습니다.</p>
+        <p class="ces">이곳은 세스코 방향탈취기가 가동 중입니다.<br>28일간의 흡입 독성 시험까지 마친 제품으로,<br>공기 중에 남은 냄새의 원인 물질을 흡착해 제거합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">많은 분이 종일 다녀가는 휴게소 화장실은<br>청소 후에도 공기 중에 냄새가 남을 수 있습니다.</p>
+        <p class="ces">다시 출발하는 길이 상쾌하도록<br>이곳은 세스코 방향탈취기가 가동 중입니다.<br>28일간의 흡입 독성 시험까지 마친 제품으로,<br>공기 중에 남은 냄새의 원인 물질을 흡착해 제거합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">종일 이용이 이어지는 화장실,<br>공기 중에 남은 냄새까지 제거합니다</p>
+        <p class="ces big">세스코 방향탈취기<br>가동 중</p>
+        <ul class="chk"><li>악취 원인 물질 흡착 제거</li><li>28일 흡입 독성 시험 완료</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="nursing"><span class="num">06</span>수유실</h2>
+<p class="small">서비스명: 세스코 공기청정기 · 통합해충방제 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">문을 닫고 사용하는 휴게소 수유실은<br>공간이 좁아 공기가 쉽게 탁해질 수 있습니다.</p>
+        <p class="ces">이곳은 0.1㎛ 이하 극초미세먼지를 걸러 내고<br>이산화탄소 농도까지 센서로 측정하는<br>세스코 공기청정기가 가동 중이며,<br>해충 발생 여부를 주기적으로 점검합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">아기와 잠시 쉬어 가는 휴게소 수유실은<br>문을 닫고 쓰는 좁은 공간이라 공기가 쉽게 탁해질 수 있습니다.</p>
+        <p class="ces">이곳은 0.1㎛ 이하 극초미세먼지를 걸러 내고<br>이산화탄소 농도까지 센서로 측정하는<br>세스코 공기청정기가 가동 중이며,<br>해충 발생 여부를 주기적으로 점검합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">아기와 머무는 공간,<br>이산화탄소 농도까지 측정합니다</p>
+        <p class="ces big">세스코 공기청정기<br>가동 중</p>
+        <ul class="chk"><li>0.1㎛ 이하 극초미세먼지 99.999% 제거</li><li>해충 발생 여부 주기적으로 점검</li></ul><p class="cau">유의문구 칸: 수치의 시험 조건</p>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="pet"><span class="num">07</span>펫파크</h2>
+<p class="small">서비스명: 세스코 공기청정기 · 통합해충방제 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">풀밭이 있는 휴게소 펫파크는<br>진드기 등의 해충이 반려견에게 붙을 수 있습니다.</p>
+        <p class="ces">이곳은 해충의 DNA와 약제 저항성까지 연구해 만든 방제 기술을 쓰는<br>세스코 통합해충방제 솔루션으로 관리 중입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">풀밭이 있는 휴게소 펫파크는<br>진드기 같은 해충이 반려견에게 붙을 수 있습니다.</p>
+        <p class="ces">이곳은 반려견도 편히 쉬었다 가도록<br>해충의 DNA와 약제 저항성까지 연구해 만든 방제 기술을 쓰는<br>세스코 통합해충방제 솔루션으로 관리 중입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">반려견과 함께하는 공간,<br>해충은 DNA까지 연구해 방제합니다</p>
+        <p class="ces big">세스코 통합해충방제 솔루션 ·<br>공기청정기 가동 중</p>
+        <ul class="chk"><li>해충의 DNA와 약제 저항성 연구</li><li>실내 공기청정기 가동</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="garden"><span class="num">08</span>중앙정원</h2>
+<p class="small">서비스명: 세스코 통합해충방제 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">연못과 배수로처럼 물이 고이는 곳이 있는 휴게소 정원은<br>따뜻한 계절에 모기가 발생하기 쉽습니다.</p>
+        <p class="ces">이곳은 세스코 통합해충방제 솔루션으로<br>모기가 발생하는 곳부터 관리하고 있습니다.<br>국내에 사는 해충 731종을 직접 길러 연구한 솔루션입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">연못과 배수로처럼 물이 고이는 곳이 있는 휴게소 정원은<br>따뜻한 계절에 모기가 생기기 쉽습니다.</p>
+        <p class="ces">여유롭게 산책하실 수 있도록<br>이곳은 세스코 통합해충방제 솔루션으로<br>모기가 발생하는 곳부터 관리하고 있습니다.<br>국내에 사는 해충 731종을 직접 길러 연구한 솔루션입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">산책하는 정원,<br>물이 고인 곳부터 찾아 방제합니다</p>
+        <p class="ces big">세스코 통합해충방제 솔루션<br>적용 중</p>
+        <ul class="chk"><li>모기가 발생하는 물고임 장소 진단</li><li>국내 서식 해충 731종 사육·연구</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="rest"><span class="num">09</span>자연쉼터</h2>
+<p class="small">서비스명: 세스코 통합해충방제 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">풀숲과 가까운 휴게소 야외 쉼터는<br>모기, 벌 등의 비래해충이 머물기 쉽습니다.</p>
+        <p class="ces">이곳은 세스코 통합해충방제 솔루션으로 관리 중입니다.<br>2,193가지 방제 방법 가운데<br>현장에 맞는 방법으로 비래해충을 방제합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">풀숲 가까이에서 쉬어 가는 휴게소 야외 쉼터는<br>모기, 벌 같은 비래해충이 머물기 쉽습니다.</p>
+        <p class="ces">이곳은 세스코 통합해충방제 솔루션으로 관리 중입니다.<br>2,193가지 방제 방법 가운데<br>현장에 맞는 방법으로 비래해충을 방제합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">풀숲 가까이 쉬어 가는 자리,<br>2,193가지 방법 중 골라 방제합니다</p>
+        <p class="ces big">세스코 통합해충방제 솔루션<br>적용 중</p>
+        <ul class="chk"><li>2,193가지 맞춤 방제 방법 보유</li><li>모기·벌 등 비래해충 정기 방제</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="game"><span class="num">10</span>게임존</h2>
+<p class="small">서비스명: 세스코 통합해충방제 솔루션</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">아이들이 오래 머무는 휴게소 놀이 공간은<br>위생해충 관리가 더욱 중요합니다.</p>
+        <p class="ces">이곳은 세스코 통합해충방제 솔루션이 적용되어 있습니다.<br>사람이 없는 밤 시간의 해충 움직임까지 24시간 모니터링합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">아이들이 오래 머무는 휴게소 놀이 공간은<br>위생해충 관리가 더욱 중요합니다.</p>
+        <p class="ces">아이들이 마음껏 놀 수 있도록<br>이곳은 세스코 통합해충방제 솔루션이 적용되어 있습니다.<br>사람이 없는 밤 시간의 해충 움직임까지 24시간 모니터링합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">아이들이 머무는 놀이 공간,<br>밤 사이 해충 움직임도 살핍니다</p>
+        <p class="ces big">세스코 통합해충방제 솔루션<br>적용 중</p>
+        <ul class="chk"><li>24시간 해충 모니터링</li><li>위생해충 유입 경로 차단</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="car"><span class="num">11</span>카케어 체험존</h2>
+<p class="small">서비스명: 세스코 마이랩 카케어</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">장거리 운전이 많은 휴게소 이용 차량은<br>핸들, 기어봉 등 손이 닿는 곳의 위생 관리가 필요합니다.</p>
+        <p class="ces">이곳은 세스코 마이랩 카케어 체험존입니다.<br>차 안 위생 관리 포인트 33곳을 모두 살균, 탈취, 제습합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">장거리 운전이 많은 휴게소 이용 차량은<br>핸들, 기어봉처럼 손이 닿는 곳의 위생 관리가 필요합니다.</p>
+        <p class="ces">이곳은 세스코 마이랩 카케어 체험존입니다.<br>남은 길도 쾌적하게 달리시도록<br>차 안 위생 관리 포인트 33곳을 모두 살균, 탈취, 제습합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">오래 운전한 차 안,<br>손 닿는 33곳을 모두 살핍니다</p>
+        <p class="ces big">세스코 마이랩 카케어<br>체험존 운영 중</p>
+        <ul class="chk"><li>핸들·기어봉 등 위생 관리 포인트 33곳</li><li>살균 · 탈취 · 제습</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="kiosk"><span class="num">12</span>안내 키오스크 슬라이드</h2>
+<p class="small">서비스명: 세스코 마이랩 카케어</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">창문을 닫고 오래 달린 차 안에는<br>냄새와 습기가 남을 수 있습니다.</p>
+        <p class="ces">이 휴게소에는 차 안 33곳을 모두 살균, 탈취, 제습하는<br>세스코 마이랩 카케어 체험존이 있습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">창문을 닫고 오래 달린 차 안에는<br>냄새와 습기가 남을 수 있습니다.</p>
+        <p class="ces">쉬어 가시는 동안 차 안 위생도 챙기실 수 있도록<br>이 휴게소에는 위생 관리 포인트 33곳을<br>모두 살균, 탈취, 제습하는<br>세스코 마이랩 카케어 체험존이 있습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>덕평자연휴게소</b>는<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">휴게소에서 쉬는 동안<br>차 안 33곳의 위생도 챙길 수 있습니다</p>
+        <p class="ces big">세스코 마이랩 카케어<br>체험존 운영 중</p>
+        <ul class="chk"><li>차 안 위생 관리 포인트 33곳</li><li>살균 · 탈취 · 제습</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>
