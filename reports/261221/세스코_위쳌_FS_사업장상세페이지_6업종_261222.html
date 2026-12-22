@@ -1,0 +1,932 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>세스코 위쳌 · FS 사업장 상세페이지 · 6개 업종</title><meta name="robots" content="noindex"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>
+:root{--ink:#111111;--ink2:#1A1A1A;--txt:#555555;--muted:#8A8A8A;--line:#EEEEEE;--bg:#F6F7F4;--card:#FFFFFF;--red:#C8102E;--chip:#EDEFE9;--navy:#1A3668;--amber:#C77700;--amber-bg:#FFF6E8;--wc:#0072CE;--wc-bg:#EAF3FC;--wc-line:#CFE0F3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#E9EBE7;color:var(--txt);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+p{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 20px 60px}
+.desc{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.desc h1{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.desc p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.desc a{color:var(--wc)}
+.stage{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.stage > figure{margin:0}
+figcaption{font-size:12.5px;font-weight:800;color:var(--ink);margin:0 0 8px 4px}
+figcaption small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.phone{width:390px;background:var(--bg);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;position:relative}
+.fold{position:absolute;left:0;right:0;top:844px;border-top:2px dashed #C8102E;pointer-events:none;z-index:5}
+.fold span{position:absolute;right:10px;top:-9px;background:#C8102E;color:#fff;font-size:9.5px;font-weight:800;border-radius:4px;padding:1px 6px}
+.appbar{height:52px;background:#fff;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--line)}
+.appbar .back{width:36px;height:36px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center}
+.appbar .t{flex:1;font-size:15px;font-weight:800;color:var(--ink);text-align:center;margin-right:36px}
+.head{background:#fff;padding:12px 16px 0}
+.head .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.head h2{margin:0;font-size:19px;font-weight:900;color:var(--ink)}
+.head .cat{font-size:12px;color:#595959}
+.head .rv{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--txt);margin-top:4px}
+.head .rv b{color:var(--ink2);font-weight:700}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);margin-top:10px}
+.tabs span{flex:1;height:42px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#595959}
+.tabs span.on{border-bottom:3px solid var(--wc);font-weight:900;color:var(--wc)}
+.body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05);position:relative}
+/* AI 요약 */
+.ai{background:#fff;border:1px solid var(--wc-line);border-radius:14px;padding:11px 13px}
+.ai .lb{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;color:var(--wc);letter-spacing:.04em}
+.ai .lb small{margin-left:auto;font-weight:600;color:var(--muted);letter-spacing:0;font-size:10px}
+.ai ul{margin:7px 0 0;padding:0;list-style:none}
+.ai li{font-size:12.5px;color:var(--ink2);line-height:1.5;padding:3px 0 3px 14px;position:relative}
+.ai li:before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--wc)}
+/* 위생 정보 카드 (261027 사업장 상세 시안의 공통 카드 + 실측 2열, 위쳌 파란색) */
+.hc{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.hc .top{display:flex;align-items:center;gap:10px}
+.grade{width:46px;height:46px;border-radius:50%;background:var(--wc);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.grade b{font-size:19px;line-height:1}
+.grade span{font-size:8px;font-weight:800;margin-top:2px}
+.hc .top .t{flex:1}
+.hc .top .t b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.3}
+.hc .top .t span{font-size:10.5px;color:var(--muted)}
+.hc .pt{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.hc .pill{display:inline-block;font-size:10px;font-weight:900;color:#595959;background:var(--chip);border-radius:6px;padding:2px 7px}
+.hc .pill+small{float:right;font-size:10px;color:var(--muted)}
+.hc .hl{font-size:13px;font-weight:900;color:var(--ink);margin-top:6px}
+.hc .ds{font-size:11.5px;color:var(--txt);line-height:1.5;margin-top:3px}
+.hc .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hc .m{border:1px solid var(--wc-line);border-radius:12px;padding:10px 11px}
+.hc .m .k{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;color:#595959}
+.hc .m .k i{font-style:normal;font-size:9px;font-weight:900;color:#fff;background:var(--wc);border-radius:5px;padding:2px 6px}
+.hc .m .v{font-size:19px;font-weight:900;color:var(--wc);line-height:1;margin-top:5px}
+.hc .m .v small{font-size:10.5px;font-weight:700}
+.hc .m .bar{height:6px;border-radius:3px;background:#E6EDF5;margin-top:6px;position:relative}
+.hc .m .bar i{display:block;height:6px;border-radius:3px;background:var(--wc)}
+.hc .m .b{font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.hc .sum{display:flex;align-items:center;gap:8px;background:var(--wc-bg);border-radius:10px;padding:9px 11px;margin-top:10px;font-size:11.5px;color:var(--ink2);line-height:1.45}
+.hc .sum b{color:var(--ink);font-weight:900}
+/* 사업주 영역 표시 (검토용 표식 · 실제 서비스에는 노출 안 됨) */
+.own-tag{position:absolute;right:10px;top:-8px;z-index:2;font-size:9.5px;font-weight:900;color:#fff;background:var(--amber);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.own-in{outline:1.5px dashed var(--amber);outline-offset:3px;border-radius:14px;position:relative}
+.own-tag.l{right:auto;left:10px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);font-weight:700;padding:0 2px}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:4px}
+/* 결과 카드 (B안 계기판형) */
+.sh2{display:flex;align-items:baseline;gap:8px;padding:4px 2px 0}
+.sh2 b{font-size:13.5px;font-weight:900;color:var(--ink)}
+.sh2 small{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:600}
+.res{display:flex;flex-direction:column;gap:8px}
+.r{background:#fff;border:1px solid var(--wc-line);border-radius:12px;padding:10px 12px}
+.r .k{font-size:10.5px;font-weight:700;color:#6B7684}
+.r .vd{display:flex;align-items:flex-start;gap:5px;margin-top:3px;font-size:16px;font-weight:900;color:var(--wc);line-height:1.25}
+.r .vd svg{flex-shrink:0;margin-top:3px;background:var(--wc);color:#fff;border-radius:50%;padding:2px}
+.mt{margin-top:7px}
+.mrow{display:flex;align-items:baseline;gap:3px}
+.mrow b{font-size:17px;font-weight:900;color:var(--ink);line-height:1}
+.mrow small{font-size:10px;font-weight:700;color:var(--muted)}
+.pill2{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--wc);background:var(--wc-bg);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.mb{position:relative;height:7px;border-radius:4px;background:#E6EDF5;margin-top:6px}
+.mb i{display:block;height:7px;border-radius:4px;background:var(--wc)}
+.mb:after{content:"";position:absolute;right:0;top:-3px;width:2px;height:13px;background:#1A1A1A;border-radius:1px}
+.mb.ces:after{background:var(--red)}
+.mb u{position:absolute;top:-3px;width:2px;height:13px;margin-left:-1px;background:var(--red);border-radius:1px;box-shadow:0 0 0 1.5px #fff;text-decoration:none}
+.stds{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+.sd{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+.sd i{flex-shrink:0;width:2px;height:10px;border-radius:1px;background:#1A1A1A}
+.sd.ces i{background:var(--red)}
+.ml{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:4px;font-weight:600}
+.ml span:last-child{color:var(--ink2);font-weight:800}
+.r .why1{font-size:10.5px;color:var(--txt);margin-top:5px;padding-top:5px;border-top:1px dashed var(--wc-line);line-height:1.4}
+.r .why1 b{color:var(--ink2);font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two .card .lb{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--wc)}
+.two .card .big{font-size:14px;font-weight:900;color:var(--ink);line-height:1.25;margin-top:3px}
+.two .card .big em{font-style:normal;color:var(--wc)}
+.two .card .sm{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+/* 점검 이력표 (E안) */
+.hist .lb{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--wc)}
+.hist table{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
+.hist th,.hist td{padding:0;text-align:center;font-weight:600}
+.hist th{font-size:9px;color:var(--muted);padding-bottom:6px;font-weight:700}
+.hist th:first-child,.hist td:first-child{text-align:left;width:88px}
+.hist td{height:30px;border-top:1px solid var(--line)}
+.hist td:first-child{font-size:11px;font-weight:800;color:var(--ink)}
+.hist td i{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--wc);vertical-align:middle;position:relative}
+.hist td i:after{content:"";position:absolute;left:5px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hist td.now{background:var(--wc-bg)}
+.hist th.now{color:var(--wc)}
+.hist .ft{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.45}
+/* 한 줄 목록 */
+.list{padding:4px 14px}
+.list .hd{display:flex;align-items:center;gap:8px;padding:8px 0 4px;flex-wrap:wrap}
+.list .hd b{font-size:12.5px;font-weight:900;color:var(--ink)}
+.list .hd span{font-size:10px;color:var(--muted);font-weight:700;margin-left:auto;text-align:right}
+.list .row{display:grid;grid-template-columns:16px 1fr auto;gap:0 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.list .row:last-child{border-bottom:0}
+.list .ok{width:16px;height:16px;border-radius:50%;background:var(--wc);display:flex;align-items:center;justify-content:center}
+.list .ok.o{background:#fff;border:1.5px solid #C9D0D8}
+.list .k{font-size:12.5px;font-weight:900;color:var(--ink)}
+.list .k small{display:block;font-weight:600;color:var(--muted);font-size:10.5px;margin-top:1px}
+.list .tag{font-size:9.5px;font-weight:800;color:var(--wc);background:var(--wc-bg);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.list .tag.o{color:var(--muted);background:#F2F4F7}
+.list .num{width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font-size:9.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* 사진 자리 · 팩트 칩 · 바이라인 */
+.ph{border:1.5px dashed #C9D0D8;border-radius:12px;background:#F2F4F7;display:flex;align-items:center;justify-content:center;color:#8A95A3;font-size:10.5px;font-weight:700;text-align:center;line-height:1.4;padding:6px}
+.ph.wide{aspect-ratio:16/9;margin-top:10px}
+.ph.sq{aspect-ratio:1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.cap2{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+.fact{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--wc);background:var(--wc-bg);border-radius:999px;padding:3px 9px;margin-top:8px}
+.fact i{width:12px;height:12px;border-radius:50%;background:var(--wc);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.byline{display:flex;align-items:center;gap:8px}
+.byline .av{width:30px;height:30px;border-radius:50%;background:var(--wc-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.byline b{display:block;font-size:12px;font-weight:900;color:var(--ink)}
+.byline span{font-size:10.5px;color:var(--muted)}
+/* 인터뷰·에디터형 (J안·I안) */
+.iv-hero{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.05);position:relative}
+.iv-hero .ph{height:150px}
+.iv-hero .eb{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--wc);margin-top:10px}
+.iv-hero h3{margin:4px 0 0;font-size:18px;font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.iv-hero .who{font-size:11px;color:var(--muted);margin-top:6px}
+.intro p{font-size:12.5px;color:var(--ink2);line-height:1.65}
+.intro p+p{margin-top:8px}
+.intro p b{font-weight:900;color:var(--ink)}
+.iv .it{padding:10px 0;border-top:1px solid var(--line)}
+.iv .it:first-child{border-top:0;padding-top:0}
+.iv .it:last-child{padding-bottom:0}
+.iv .q{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.4}
+.iv .q:before{content:"Q";color:var(--red);font-weight:900;margin-right:7px}
+.iv .a{font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:6px;padding-left:18px;position:relative}
+.iv .a:before{content:"A";position:absolute;left:0;top:0;color:var(--wc);font-weight:900}
+.iv .a small{display:block;color:var(--muted);font-size:10.5px;margin-top:3px}
+.iv .fact{margin-left:18px;margin-top:6px}
+.pull{background:var(--navy);border-radius:14px;padding:14px 16px;color:#fff}
+.pull p{font-size:15px;font-weight:900;line-height:1.4;letter-spacing:-.01em}
+.pull span{display:block;font-size:10.5px;color:#9FB4DC;margin-top:6px}
+.say{background:#FFF8E8;border:1px solid #F3E2B8}
+.say .lb{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:#9A6B12}
+.say p{font-size:13px;color:var(--ink);line-height:1.6;margin-top:6px;font-weight:600}
+.say .sg{font-size:10.5px;color:var(--muted);margin-top:6px}
+.say .ph{height:96px;margin-top:8px}
+.report{display:flex;align-items:center;gap:10px;border:1px dashed #C9CFD6;border-radius:14px;padding:10px 12px;background:#fff}
+.report .t{flex:1;font-size:12px;color:var(--ink2);font-weight:700}
+.report .t small{display:block;color:var(--muted);font-size:10.5px;font-weight:500}
+.btn{display:inline-block;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #E3E6E1}
+.fine{font-size:10px;color:var(--muted);line-height:1.5}
+.actions{background:#fff;border-top:1px solid var(--line);padding:10px 16px 14px;display:flex;gap:8px;align-items:center}
+.actions .ico{width:44px;height:44px;border-radius:12px;border:1px solid #E3E6E1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;color:#595959;gap:2px}
+.actions .cta{flex:1;height:44px;border-radius:12px;background:var(--wc);color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* 상세페이지형 (M안 풀블리드) */
+.dp{background:#fff;color:#222}
+.dp .pho{background:linear-gradient(160deg,#E6EAEF 0%,#CBD3DC 100%);position:relative;display:flex;align-items:flex-end;padding:12px 14px;color:#6B7684;font-size:10.5px;font-weight:700;line-height:1.4}
+.dp .pho:before{content:"";position:absolute;inset:10px;border:1px dashed rgba(107,118,132,.45);border-radius:6px;pointer-events:none}
+.dp .hr{position:relative;height:400px}
+.dp .hr .pho{position:absolute;inset:0;height:auto;align-items:flex-start}
+.dp .hr .ov{position:absolute;left:0;right:0;bottom:0;padding:28px 24px 30px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.62) 100%);color:#fff}
+.dp .hr .lab{color:#BFD6F2}
+.dp .hr h1{margin:8px 0 6px;font-size:26px;font-weight:900;line-height:1.25;letter-spacing:-.02em;color:#fff}
+.dp .hr .sub{font-size:13px;color:#E3EAF2;font-weight:600}
+.dp .sec{padding:36px 24px 32px;text-align:center;position:relative}
+.dp .lab{display:block;font-size:10.5px;letter-spacing:.2em;font-weight:800;color:var(--wc)}
+.dp h2{margin:10px 0 14px;font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:#111}
+.dp p{font-size:13.5px;line-height:1.8;color:#444;word-break:keep-all}
+.dp p b{font-weight:800;color:#111}
+.dp .alt{background:#F4F5F2}
+.dp .strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E6E8E4;border-bottom:1px solid #E6E8E4;margin-top:26px}
+.dp .strip div{padding:12px 4px;border-right:1px solid #E6E8E4}
+.dp .strip div:last-child{border-right:0}
+.dp .strip b{display:block;font-size:10px;color:#8A8A8A;font-weight:800;letter-spacing:.06em}
+.dp .strip span{display:block;font-size:11.5px;color:#222;font-weight:700;margin-top:4px;line-height:1.35}
+.dp .pt{position:relative}
+.dp .pt .pho{height:250px}
+.dp .pt .tx{padding:28px 24px 36px;text-align:center}
+.dp .pt .num{font-size:11px;letter-spacing:.2em;font-weight:900;color:var(--wc)}
+.dp .pt h3{margin:8px 0 12px;font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:#111}
+.dp .pt .fx{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:11px;font-weight:800;color:var(--wc);border:1px solid var(--wc-line);border-radius:999px;padding:5px 12px;background:#fff}
+.dp .pt .fx i{width:14px;height:14px;border-radius:50%;background:var(--wc);display:inline-flex;align-items:center;justify-content:center}
+.dp .pt .own-tag{top:10px;right:14px}
+.dp .qt{position:relative;height:340px}
+.dp .qt .pho{position:absolute;inset:0;height:auto;align-items:flex-start}
+.dp .qt .ov{position:absolute;left:0;right:0;bottom:0;padding:30px 24px 32px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.7) 100%);color:#fff;text-align:left}
+.dp .qt .ov .lab{color:#BFD6F2}
+.dp .qt .ov .q{font-size:21px;font-weight:900;line-height:1.35;letter-spacing:-.02em;margin-top:8px}
+.dp .qt .ov .by{font-size:11.5px;color:#D6DEE8;margin-top:10px}
+.dp .qa{padding:8px 24px 32px;text-align:left}
+.dp .qa .it{padding:16px 0;border-bottom:1px solid #ECEEEA}
+.dp .qa .it:last-child{border-bottom:0}
+.dp .qa .q{font-size:14px;font-weight:900;color:#111;line-height:1.45}
+.dp .qa .a{font-size:13.5px;color:#444;line-height:1.75;margin-top:8px}
+.dp .daily{padding:32px 24px 36px;text-align:left}
+.dp .daily .lab,.dp .daily h2{text-align:center}
+.dp .daily .it{display:grid;grid-template-columns:20px 1fr auto;gap:0 10px;align-items:center;padding:12px 0;border-bottom:1px solid #E6E8E4}
+.dp .daily .it:last-child{border-bottom:0}
+.dp .daily .ok{width:20px;height:20px;border-radius:50%;background:var(--wc);display:flex;align-items:center;justify-content:center}
+.dp .daily .ok.o{background:#fff;border:1.5px solid #C9D0D8}
+.dp .daily .k{font-size:13px;font-weight:800;color:#111}
+.dp .daily .k small{display:block;font-size:10.5px;color:#8A8A8A;font-weight:600;margin-top:1px}
+.dp .daily .tag{font-size:9.5px;font-weight:800;color:var(--wc);white-space:nowrap}
+.dp .daily .tag.o{color:#9AA3AE}
+.dp .rep{margin:0 24px 28px;display:flex;align-items:center;gap:12px;border:1px solid #E6E8E4;border-radius:12px;padding:14px;text-align:left}
+.dp .rep .t{flex:1;font-size:12.5px;font-weight:800;color:#111}
+.dp .rep .t small{display:block;font-size:10.5px;color:#8A8A8A;font-weight:500}
+.dp .fine2{padding:0 24px 24px;font-size:10px;color:#9AA3AE;line-height:1.5;text-align:left}
+.dp .sec .own-in{outline-offset:0;padding:16px 10px 8px;margin-top:4px}
+/* 옆 메모 */
+.side{width:300px;font-size:12.5px;color:#3E444A;line-height:1.6}
+.side h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink)}
+.side ol,.side ul{margin:0;padding-left:16px}
+.side li{margin-bottom:6px}
+.side .flag{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:800;border-radius:3px;padding:0 5px;font-size:10.5px;margin-right:3px}
+.side p{margin-bottom:8px}
+.side p b{color:var(--ink)}
+.side .nav{margin-top:14px;padding-top:10px;border-top:1px solid #D9DCD6;font-size:12px}
+.side .nav a{color:var(--wc);text-decoration:none;font-weight:700}
+.side .nav a+a{margin-left:8px}
+@media (max-width:760px){.wrap{padding:12px 0 40px}.desc{border-radius:0}.phone{width:100%;border-radius:0;box-shadow:none}.side{width:auto;padding:16px}}
+
+.top{max-width:1320px;margin:0 auto;padding:20px 20px 0}
+.two-col{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:1320px;margin:0 auto;padding:0 20px 60px}
+.col{width:390px;flex-shrink:0}
+.col h3{margin:0 0 8px 4px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.col h3 small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+/* 사장님 편집 화면 */
+.ed{background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.06);overflow:hidden}
+.ed .bar{height:52px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);position:relative}
+.ed .bar .sv{position:absolute;right:12px;top:12px;height:28px;padding:0 12px;border-radius:8px;background:var(--wc);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center}
+.ed .in{padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.ed .seg{display:flex;gap:6px}
+.ed .seg button{flex:1;font:inherit;font-size:12px;font-weight:800;padding:8px 0;border-radius:10px;border:1px solid #D9DCD6;background:#fff;color:var(--ink);cursor:pointer}
+.ed .seg button.on{background:var(--wc);border-color:var(--wc);color:#fff}
+.ed .fs{border:0;padding:0;margin:0}
+.ed .lb{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:900;color:var(--ink);margin-bottom:6px}
+.ed .lb small{font-weight:600;color:var(--muted);font-size:10.5px;margin-left:auto}
+.ed .lock{font-size:11px;color:var(--muted);background:#F2F4F7;border-radius:10px;padding:9px 11px;line-height:1.5}
+.ed .lock b{color:var(--ink2)}
+.ed .chk{display:flex;flex-direction:column;gap:5px}
+.ed .chk label{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid #E3E6E1;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.ed .chk label.on{border-color:var(--wc);background:var(--wc-bg)}
+.ed .chk label.dis{opacity:.45}
+.ed .chk input{margin:0;width:16px;height:16px;accent-color:var(--wc)}
+.ed .chk .ord{font-size:9.5px;font-weight:900;color:#fff;background:var(--wc);border-radius:999px;padding:1px 7px;visibility:hidden}
+.ed .chk label.on .ord{visibility:visible}
+.ed .chk .cs{font-size:9.5px;font-weight:800;color:var(--wc);margin-left:6px}
+.ed .chk .cs.o{color:var(--muted)}
+.ed textarea,.ed input[type=text]{width:100%;font:inherit;font-size:12.5px;line-height:1.5;color:var(--ink2);border:1px solid #D9DCD6;border-radius:10px;padding:9px 10px;resize:vertical;background:#fff}
+.ed textarea:focus,.ed input:focus{outline:2px solid var(--wc);border-color:var(--wc)}
+.ed textarea.changed,.ed input.changed{background:var(--amber-bg);border-color:#F0C27A}
+.ed .cnt{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
+.ed .pt-ed{border:1px solid #E3E6E1;border-radius:12px;padding:10px;margin-top:8px}
+.ed .pt-ed .t{font-size:11.5px;font-weight:900;color:var(--wc);margin-bottom:5px}
+.ed .pt-ed .t span{color:var(--ink);margin-left:6px}
+.ed .pt-ed .ph{height:52px;margin-top:6px;font-size:10px}
+.ed .btns{display:flex;gap:6px}
+.ed .btns button{flex:1;font:inherit;font-size:11.5px;font-weight:800;padding:8px 0;border-radius:10px;border:1px solid #D9DCD6;background:#fff;color:var(--ink);cursor:pointer}
+.ed .btns button.ex{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+.hc{overflow:hidden;min-width:0;background:#fff;border-radius:0;box-shadow:none;padding:18px 0 18px}
+.head .pho2{height:150px;margin:-12px -16px 0;background:linear-gradient(160deg,#E6EAEF,#CBD3DC);display:flex;align-items:flex-end;padding:10px 14px;color:#6B7684;font-size:10.5px;font-weight:700}
+.head{padding-bottom:12px}
+.wai{border:1.5px solid transparent;border-radius:14px;padding:14px 14px 12px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#22B8B0,#3D6FD9) border-box}
+.wai-t{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:900;color:var(--ink)}
+.wai-t .inf{width:14px;height:14px;border:1.3px solid #A6AFBB;border-radius:50%;font-size:9px;color:#A6AFBB;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.wai-i{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.6;margin-top:8px}
+.wai ul{list-style:none;margin:8px 0 0;padding:0}
+.wai li{display:flex;gap:6px;font-size:12px;color:var(--ink2);line-height:1.55;padding:2px 0}
+.wai li .em{flex:none;font-size:12px}
+.wai-h{font-size:12px;font-weight:900;color:#0072CE;margin-top:12px}
+.tabs2{display:flex;background:#fff;border-bottom:1px solid var(--line);margin-top:10px}
+.tabs2 span{flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:#8A8A8A}
+.tabs2 span.on{color:var(--ink);font-weight:900;border-bottom:2.5px solid var(--ink)}
+.qt2{text-align:center;font-size:17px;font-weight:800;color:var(--ink);line-height:1.45;padding:6px 20px 16px;letter-spacing:-.01em}
+.hc .sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc((100% - 262px)/2) 4px;scrollbar-width:none}
+.hc .sw::-webkit-scrollbar{display:none}
+.hc .swc{position:relative;flex:none;width:262px;scroll-snap-align:center;background:#E3E8EE;border-radius:20px;padding:12px;cursor:pointer}
+.hc .swin{background:#fff;border-radius:12px;border:1.4px solid #E3E8EE;border-top-color:#2F7CE8;border-left-color:#2F7CE8;padding:14px 14px 12px;height:100%;display:flex;flex-direction:column}
+.hc .swt{display:flex;align-items:flex-start;justify-content:space-between}
+.hc .logo{display:flex;align-items:baseline;gap:4px}
+.hc .logo b{font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:700;color:#1E2B49;letter-spacing:-.02em}
+.hc .logo i{font-style:normal;font-size:13px;color:#1E2B49;font-weight:600}
+.hc .stamp{flex:none;margin-top:-4px}
+.hc .hk{font-size:12px;color:#6B7684;margin-top:12px;line-height:1.5}
+.hc .hl{font-size:14px;font-weight:800;color:#1A2E5A;line-height:1.5;margin-top:6px;flex:1}
+.hc .hl small{display:block;font-size:12px;font-weight:600;color:#4B5563;margin-top:5px;line-height:1.5}
+.hc .ck{display:flex;gap:6px;align-items:flex-start;margin-top:12px;font-size:10.5px;color:#1A2E5A;line-height:1.45}
+.hc .ck .bx{flex:none;width:13px;height:13px;border:1.4px solid #1A2E5A;border-radius:2px;font-size:9px;line-height:11px;text-align:center;font-weight:900}
+.hc .dt{font-size:10px;color:#6B9AD4;margin-top:3px;padding-left:19px}
+.hc .rp{align-self:center;margin-top:10px;font-size:10px;color:#6B7684;background:#F2F4F7;border-radius:999px;padding:3px 10px}
+.hc .swbar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.hc .swnav{width:26px;height:26px;border-radius:50%;border:1px solid var(--wc-line);background:#fff;color:var(--wc);font-size:16px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+.hc .dots{display:flex;gap:5px;justify-content:center}
+.hc .dots i{width:6px;height:6px;border-radius:50%;background:#D5DCE4;cursor:pointer}
+.hc .dots i.on{width:16px;border-radius:3px;background:var(--wc)}
+.hc .swctl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.hc .hcsum{text-align:center;font-size:10.5px;color:var(--muted);margin-top:10px}
+.hc .hcsum b{color:var(--wc)}
+.hc .grid{padding:0 16px;margin-top:14px}
+/* 기본 정보(네이버식) */
+.binfo{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.bi{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ink2);line-height:1.5;padding:3px 0}
+.bi .ic{flex:none;width:16px;text-align:center;font-size:12px}
+.bi b{flex:none;margin-left:auto;font-size:11px;color:var(--wc);font-weight:700;white-space:nowrap}
+.tabs2 span{cursor:pointer}
+/* 체크 스탬프(네모 스티커) */
+.sh3{display:flex;align-items:baseline;gap:6px;padding:0 16px;font-size:12.5px;font-weight:900;color:var(--ink)}
+.sh3 small{font-weight:600;color:var(--muted);font-size:10.5px}
+.mleg{display:flex;gap:12px;padding:4px 16px 10px;font-size:11px;font-weight:800;color:var(--muted)}
+.mleg span{display:inline-flex;align-items:center;gap:5px}
+.mleg i{width:9px;height:9px;border-radius:50%;background:var(--mc)}
+.swc .mtag{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:2;font-size:9px;font-weight:900;color:#fff;background:var(--mc);border-radius:999px;padding:2px 7px}
+.mtabs{display:flex;gap:6px;padding:8px 16px 12px}
+.mtab{flex:1;font:inherit;font-size:12px;font-weight:800;padding:8px 0;border-radius:999px;border:1.5px solid #E3E6E1;background:#fff;color:var(--muted);cursor:pointer}
+.mtab small{font-weight:700;margin-left:4px;font-size:10px}
+.mtab.on{border-color:var(--mc);background:var(--mc);color:#fff}
+.hc .swc{background:var(--mbg,#E3E8EE)}
+.hc .swin{border-top-color:var(--ml,#2F7CE8);border-left-color:var(--ml,#2F7CE8)}
+.hc .logo b,.hc .logo i{color:var(--mc,#1E2B49)}
+.hc .ck{color:var(--mc,#1A2E5A)}
+.hc .ck .bx{border-color:var(--mc,#1A2E5A)}
+.hc .sw:empty:before{content:"이 탭에 해당하는 항목이 없어요";font-size:11px;color:var(--muted);padding:12px 0}
+/* 도구 측정 블록 */
+.tools-wrap{background:var(--bg);padding:6px 0 18px}
+.tools-wrap.in-hc{background:transparent;padding:14px 0 4px}
+.tools-wrap.in-hc .tv-b{margin:0;box-shadow:none;border:1px solid var(--wc-line)}
+.tools{margin:0 16px;background:#fff;border:1.5px solid #E6D9B8;border-radius:16px;padding:14px}
+.tl-h{display:flex;gap:10px;align-items:center}
+.gold{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#F6E7B0,#C9A227 70%,#A8841A);color:#5A4200;font-size:7.5px;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tl-h b{display:block;font-size:13.5px;font-weight:900;color:var(--ink)}
+.tl-h small{font-size:10.5px;color:var(--muted)}
+.tl{margin-top:12px;padding-top:12px;border-top:1px dashed #E6D9B8}
+.tl-k{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:900;color:var(--ink)}
+.tl-k small{font-weight:600;color:var(--muted);font-size:10.5px}
+.tl-k .pass{margin-left:auto;font-size:10px;font-weight:900;color:#5A4200;background:#F6E7B0;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tl-e{font-size:11.5px;color:var(--txt);line-height:1.55;margin-top:5px}
+.scale{display:flex;gap:3px;margin-top:24px}
+.scale .lv{flex:1;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;opacity:.3;position:relative}
+.scale .lv:nth-child(1){background:#0E8F4A}.scale .lv:nth-child(2){background:#E0A100}.scale .lv:nth-child(3){background:#E2641B}.scale .lv:nth-child(4){background:#C8102E}
+.scale .lv.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C9A227}
+.scale .lv.on:after{content:"✓ 이 사업장";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:900;color:#5A4200;white-space:nowrap}
+.lvd{margin-top:8px;font-size:10px;color:var(--muted);line-height:1.45}
+.lvd div{display:flex;gap:6px}
+.lvd b{flex:none;width:28px;color:var(--ink2);font-weight:800}
+.tl-x{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:8px;background:#FBF7EC;border-radius:10px;padding:9px 10px}
+.tl-d{font-size:10px;color:#9A6B12;margin-top:6px;font-weight:700}
+
+/* 도구 측정 블록 디자인 3안 */
+.phone.part{border-radius:16px;padding:10px 0}
+/* A 검사 리포트형 */
+.tv-a{margin:0 16px;background:#FCFBF7;border:1px solid #E3DFD2;border-radius:10px;padding:0 0 10px;font-size:11.5px}
+.tv-a .rh{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:2px solid #1A1A1A}
+.tv-a .rh .no{font-size:9.5px;letter-spacing:.08em;color:#6B6B6B;font-weight:800;text-transform:uppercase}
+.tv-a .rh b{display:block;font-size:13.5px;font-weight:900;color:var(--ink)}
+.tv-a .rh .dt{margin-left:auto;text-align:right;font-size:9.5px;color:#6B6B6B;line-height:1.3}
+.tv-a .rh .dt b{font-size:11px;color:var(--ink)}
+.tv-a .ri{padding:12px 14px 2px;border-bottom:1px solid #E3DFD2}
+.tv-a .ri:last-child{border-bottom:0}
+.tv-a .rt{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.tv-a .rt b{font-size:13px;font-weight:900;color:var(--ink)}
+.tv-a .rt small{font-size:10px;color:#6B6B6B}
+.tv-a .rs{grid-row:1/3;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:#0B5E31;background:#E8F6EE;border:1px solid #BFE5CF;border-radius:6px;padding:5px 9px}
+.tv-a .rs i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#0E8F4A;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.tv-a .re{color:var(--txt);line-height:1.55;margin:7px 0 0}
+.tv-a .rb{position:relative;display:flex;gap:2px;margin-top:22px;height:8px}
+.tv-a .rb i{flex:1;border-radius:2px;background:#DAD6C9}
+.tv-a .rb i.on{background:#0E8F4A}
+.tv-a .rb i.on:after{content:"▼ 이 사업장";position:absolute;top:-16px;left:0;width:var(--w);text-align:center;font-size:9.5px;font-weight:900;color:#0B5E31;font-style:normal;white-space:nowrap}
+.tv-a .rl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-top:8px;font-size:10px;color:#6B6B6B;line-height:1.4}
+.tv-a .rl b{color:var(--ink2);font-weight:800;min-width:24px}
+.tv-a .rl .on{color:#0B5E31}
+.tv-a .rq{margin:9px 0 10px;padding:0 0 0 10px;border-left:2px solid #C9A227;font-size:10.5px;color:var(--ink2);line-height:1.6}
+.tv-a .rf{padding:9px 14px 0;font-size:9.5px;color:#6B6B6B;display:flex;justify-content:space-between}
+/* D 스탬프형(확정) + 같은 방식 B·E·F */
+.tv-b{margin:0 16px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tv-b .bh{display:flex;align-items:center;gap:11px}
+.tv-b .bh .lg .lgchk{font-style:normal;font-size:19px;line-height:1;color:#fff}
+.tv-b .bh .lg{flex:none;width:34px;height:34px;border-radius:10px;background:var(--wc);color:#fff;font-size:8px;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.tv-b .bh b{display:block;font-size:13.5px;font-weight:900;color:var(--ink)}
+.tv-b .bh small{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.5}
+.tv-b .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tv-b .g{font:inherit;cursor:pointer;position:relative;padding:8px 8px 12px;border:1px solid var(--wc-line);border-radius:14px;text-align:center;background:#FAFCFF;color:inherit}
+.tv-b .g.on{border-color:var(--wc);background:#fff;box-shadow:0 0 0 2px var(--wc-bg)}
+.tv-b .g svg{width:100%;max-width:120px;display:block;margin:0 auto}
+.tv-b .g .gv{display:inline-block;margin-top:-10px;font-size:11px;font-weight:900;color:#fff;background:var(--wc);border-radius:999px;padding:3px 10px;letter-spacing:.01em}
+.tv-b .g .gk{font-size:12.5px;font-weight:900;color:var(--ink);margin-top:8px;line-height:1.35;word-break:keep-all;min-height:34px}
+.tv-b .g .gk small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.tv-b .btw{min-height:0}
+.tv-b .bt{display:none;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.7;margin:16px 2px 14px}
+.tv-b .bt.on{display:block}
+.tv-b .bd{margin-top:12px;background:#F7F9FC;border-radius:14px;padding:14px 14px 12px}
+.tv-b .bst{margin-left:auto;align-self:center;font-size:10px;font-weight:900;color:var(--wc);background:var(--wc-bg);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.tv-b .bp{display:none}
+.tv-b .bp.on{display:block}
+.tv-b .be{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.7;margin:0}
+.tv-b .bl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.tv-b .bl span{font-size:10.5px;font-weight:800;color:#9A9A9A;padding:4px 10px;border-radius:999px;background:#F4F5F2}
+.tv-b .bl span.on{background:var(--wc-bg);color:var(--wc)}
+.tv-b .bl small{flex-basis:100%;font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:5px}
+.tv-b .bxw{margin-top:12px;background:#fff;border:1px solid var(--wc-line);border-radius:10px;padding:11px 13px}
+.tv-b .bx{font-size:11px;color:var(--ink2);line-height:1.75;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tv-b .bxw.open .bx{display:block;-webkit-line-clamp:unset}
+.tv-b .bxm{display:block;margin-top:7px;padding:0;border:0;background:none;font:inherit;font-size:10.5px;font-weight:800;color:var(--wc);cursor:pointer}
+.tv-b .bxm:after{content:" ⌄"}.tv-b .bxw.open .bxm:after{content:" ⌃"}
+.tv-b .bdt{font-size:10px;color:var(--muted);margin-top:10px;font-weight:700}
+/* D 스탬프형 */
+.tv-d .g{padding-top:14px}
+.tv-d .seal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 8px;border-radius:50%;border:2px solid #0E8F4A;outline:2px dashed #BFE5CF;outline-offset:3px;color:#0E8F4A;transform:rotate(-8deg)}
+.tv-d .seal i{font-style:normal;font-size:22px;font-weight:900;line-height:1}
+.tv-d .seal small{font-size:7px;font-weight:900;letter-spacing:.08em}
+.tv-d .g.on .seal{background:#E8F6EE}
+/* E 한 줄 리스트형 */
+.tv-e .gg{grid-template-columns:1fr;gap:6px;margin-top:10px}
+.tv-e .g{display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;text-align:left;padding:10px 12px 10px 10px;border-radius:12px}
+.tv-e .g .ic{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--wc-line);display:flex;align-items:center;justify-content:center;font-size:17px}
+.tv-e .g .gk{grid-column:2;grid-row:1;margin:0;font-size:12.5px}
+.tv-e .g .gv{margin:0;grid-column:3;grid-row:1;align-self:center;font-size:10px;padding:2px 7px}
+.tv-e .g .seg{grid-column:2/3;grid-row:2;display:flex;gap:2px;height:5px;margin-top:4px}
+.tv-e .g .seg i{flex:1;border-radius:2px;background:#E4E6E1}.tv-e .g .seg i.on{background:#0E8F4A}
+.tv-e .g:after{content:"⌄";grid-column:3;grid-row:2;justify-self:end;font-size:11px;line-height:1;color:var(--muted)}
+.tv-e .g.on:after{content:"⌃";color:var(--wc)}
+/* F 요약 카드형 */
+.tv-f{padding:0 14px 12px;overflow:hidden}
+.tv-f .top{margin:0 -14px;padding:16px 16px 14px;background:linear-gradient(135deg,#1A3668,#0072CE);color:#fff}
+.tv-f .top small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;opacity:.8}
+.tv-f .top b{display:block;font-size:20px;font-weight:900;margin-top:4px;line-height:1.2}
+.tv-f .top span{display:block;font-size:10.5px;opacity:.85;margin-top:3px}
+.tv-f .gg{grid-template-columns:1fr;gap:0;margin-top:4px}
+.tv-f .g{display:flex;align-items:center;gap:9px;text-align:left;padding:11px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.tv-f .g.on{box-shadow:none;background:none}
+.tv-f .g .ok{flex:none;width:20px;height:20px;border-radius:50%;background:#0E8F4A;color:#fff;font-style:normal;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.tv-f .g .gk{margin:0;flex:1;font-size:12.5px;text-align:left}
+.tv-f .g .more{position:static;flex:none}
+/* C 점검 기록형 */
+.tv-c{margin:0 16px;background:#fff;border-radius:16px;padding:14px 14px 10px;border:1px solid var(--line)}
+.tv-c .ch{display:flex;align-items:center;gap:9px}
+.tv-c .ch .av{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1A3668,#0072CE);color:#fff;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.tv-c .ch b{display:block;font-size:13.5px;font-weight:900;color:var(--ink)}
+.tv-c .ch small{font-size:10.5px;color:var(--muted)}
+.tv-c .ch .st{margin-left:auto;font-size:9.5px;font-weight:900;color:var(--wc);border:1.5px solid var(--wc);border-radius:6px;padding:3px 7px;white-space:nowrap;text-align:center;line-height:1.2}
+.tv-c .tl2{position:relative;margin-top:12px;padding-left:22px}
+.tv-c .tl2:before{content:"";position:absolute;left:6px;top:8px;bottom:14px;border-left:2px dotted #CFE0F3}
+.tv-c .ci{position:relative;padding:2px 0 14px}
+.tv-c .ci:before{content:"✓";position:absolute;left:-22px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--wc);color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.tv-c .ck{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--ink)}
+.tv-c .ck small{font-size:10px;color:var(--muted);font-weight:600}
+.tv-c .ck .ok{margin-left:auto;font-size:10px;font-weight:900;color:#0B5E31;background:#E8F6EE;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tv-c .ce{font-size:11.5px;color:var(--txt);line-height:1.55;margin:5px 0 0}
+.tv-c .ld{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tv-c .ld div{display:flex;gap:8px;align-items:center;padding:5px 9px;font-size:10px;color:#9A9A9A;line-height:1.35;border-top:1px solid var(--line)}
+.tv-c .ld div:first-child{border-top:0}
+.tv-c .ld b{flex:none;width:26px;font-weight:800;color:#B0B0B0}
+.tv-c .ld div.on{background:#E8F6EE;color:#0B5E31;font-weight:700}
+.tv-c .ld div.on b{color:#0B5E31}
+.tv-c .ld div.on:after{content:"◀ 이 사업장";margin-left:auto;font-size:9.5px;font-weight:900;white-space:nowrap}
+.tv-c .cm{position:relative;margin-top:9px;background:#F4F5F2;border-radius:12px;padding:8px 10px;font-size:10.5px;color:var(--ink2);line-height:1.6}
+.tv-c .cm:before{content:"";position:absolute;left:14px;top:-6px;border:6px solid transparent;border-bottom-color:#F4F5F2;border-top:0}
+.tv-c .cm b{display:block;font-size:9.5px;color:var(--wc);margin-bottom:2px}
+.tv-c .cd{font-size:10px;color:var(--muted);margin-top:6px;font-weight:700}
+/* 장소 정보 탭 */
+.place{background:#fff;padding:14px 16px 18px}
+.pl-sec{padding:4px 0 14px}
+.pl-t{font-size:13.5px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.pl-t small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.pl-row{display:grid;grid-template-columns:58px 1fr;gap:8px;font-size:12px;color:var(--ink2);padding:7px 0;border-top:1px solid var(--line);line-height:1.5}
+.pl-row span:first-child{color:var(--muted);font-weight:700}
+.pl-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pl-chips i{font-style:normal;font-size:11px;font-weight:700;color:var(--ink2);background:#F2F4F7;border-radius:999px;padding:3px 9px}
+.pl-sec.cesco{margin-top:4px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#22B8B0,#3D6FD9) border-box;border:1.5px solid transparent;border-radius:14px;padding:14px 14px 8px}
+.pc{padding:10px 0;border-top:1px solid var(--line)}
+.pc.first{border-top:0;padding-top:4px}
+.pc-h{display:flex;align-items:center;gap:7px}
+.pc-h .svc{flex:none;margin-left:auto;font-size:9px;font-weight:800;color:var(--mc);border:1px solid var(--mc);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.pc-h .ok{flex:none;width:16px;height:16px;border-radius:50%;background:var(--wc);color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pc-h b{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.3}
+.pc p{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px;padding-left:23px}
+.pc-f{font-size:9.5px;color:var(--wc);font-weight:800;margin-top:3px;padding-left:23px}
+.pc-f .bx{width:12px;height:12px;border:1.3px solid var(--wc);border-radius:2px;font-size:8px;line-height:10px;text-align:center}
+
+/* 장소정보 A · 아이콘 그리드 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.tile{position:relative;background:#F6F8FA;border:1.5px solid #E6EAEF;border-radius:12px;padding:10px 6px 8px;text-align:center;cursor:pointer}
+.tile .ic{font-size:20px;display:block}
+.tile b{display:block;font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.3;margin-top:4px;word-break:keep-all}
+.tile i{position:absolute;right:5px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--mc);color:#fff;font-size:8px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
+.tile.on{background:#fff;border-color:var(--mc);box-shadow:0 0 0 2px var(--wc-bg)}
+.sheet{margin-top:12px;background:#fff;border:1.5px solid var(--mc);border-radius:12px;padding:14px 16px 12px;position:relative}
+
+.sh-h{display:flex;gap:10px;align-items:center}
+.sh-h .ic{font-size:22px}
+.sh-h b{display:block;font-size:12.5px;font-weight:900;color:var(--ink)}
+.sh-h small{display:block;margin-top:3px;font-size:10.5px;color:var(--mc);font-weight:800}
+.sheet p{font-size:12px;color:var(--txt);line-height:1.7;margin-top:11px}
+.sh-f{font-size:10.5px;color:var(--muted);margin-top:11px;padding-top:9px;border-top:1px dashed var(--line)}
+/* 장소정보 B · 손님 질문형 */
+.qg{margin-top:8px}
+.qg-t{font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--wc);padding:6px 0 2px}
+.qi{padding:8px 0;border-top:1px solid var(--line)}
+.qi .q{font-size:12px;font-weight:800;color:var(--ink);line-height:1.4}
+.qi .q:before{content:"Q";color:var(--red);font-weight:900;margin-right:6px}
+.qi .a{margin-top:4px;padding-left:16px;position:relative;line-height:1.5}
+.qi .a:before{content:"A";position:absolute;left:0;top:0;color:var(--mc);font-weight:900;font-size:11px}
+.qi .a b{display:block;font-size:12px;font-weight:800;color:var(--ink2)}
+.qi .a small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.qi .a .chk{display:inline-block;font-size:9.5px;font-weight:800;color:var(--mc);margin-top:3px}
+/* 장소정보 C · 기본정보 통합 */
+.pl-t .badge{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:var(--wc);border-radius:999px;padding:2px 8px;margin:0 0 0 8px;vertical-align:middle}
+.pl-chips i.cc{color:var(--mc);background:#fff;border:1.3px solid var(--mc);font-weight:800}
+.pl-chips i.cc.on{background:var(--mc);color:#fff}
+.lgc{font-size:9.5px;color:var(--muted);margin-top:8px}
+.lgc i{font-style:normal;font-size:9.5px;font-weight:800;color:var(--wc);border:1.3px solid var(--wc);border-radius:999px;padding:1px 6px;margin-right:2px}
+.pop{position:relative;margin-top:10px;background:#1A1A1A;color:#fff;border-radius:10px;padding:10px 12px}
+.pop-a{position:absolute;left:24px;top:-6px;width:12px;height:12px;background:#1A1A1A;transform:rotate(45deg)}
+.pop b{display:block;font-size:12px;font-weight:900}
+.pop p{font-size:10.5px;color:#D6DBE2;line-height:1.5;margin-top:4px}
+.pop small{display:block;font-size:9.5px;color:#9FB4DC;margin-top:5px;font-weight:700}
+.pvsel{display:flex;gap:5px;margin:0 0 8px}
+.pvsel button{flex:1;font:inherit;font-size:11px;font-weight:800;padding:6px 0;border-radius:8px;border:1px solid #D9DCD6;background:#fff;color:var(--ink);cursor:pointer}
+.pvsel button.on{background:var(--wc);border-color:var(--wc);color:#fff}
+.tsel{display:flex;gap:6px;margin:0 0 10px}
+.tsel button{flex:1;font:inherit;font-size:12px;font-weight:800;padding:8px 0;border-radius:10px;border:1px solid #D9DCD6;background:#fff;color:var(--ink);cursor:pointer}
+.tsel button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ed .pt-ed .qq{font-size:10.5px;color:var(--muted);margin:-2px 0 6px}
+.ed .note{font-size:10.5px;color:var(--muted);line-height:1.5}
+/* 손님 화면 쪽 수정 표시 */
+mark.ed{background:var(--amber-bg);color:inherit;box-shadow:0 0 0 2px var(--amber-bg);border-radius:2px}
+.dp .say2{margin:0 24px 28px;background:#FFF8E8;border:1px solid #F3E2B8;border-radius:12px;padding:12px 14px;text-align:left}
+.dp .say2 .lb{font-size:9.5px;letter-spacing:.1em;color:#9A6B12}
+.dp .say2 p{font-size:13px;color:#111;font-weight:600;line-height:1.6;margin-top:4px}
+.dp .say2 small{font-size:10.5px;color:#8A8A8A}
+.dp .pt .pho{height:200px}
+.dp .hr{height:300px}
+.memo{max-width:1240px;margin:0 auto 40px;background:#fff;border-radius:12px;padding:16px 18px;font-size:12.5px;color:#3E444A;line-height:1.6}
+.memo h2{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--ink)}
+.memo .tw{overflow-x:auto;margin-top:8px}
+.memo table{width:100%;min-width:640px;border-collapse:collapse;font-size:12px}
+.memo th,.memo td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left;line-height:1.5}
+.memo th{background:#F6F7F4;font-weight:800;color:var(--ink);white-space:nowrap}
+.memo .flag{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:800;border-radius:3px;padding:0 5px;font-size:10.5px;margin-right:3px}
+@media (max-width:760px){.top{padding:12px 0 0}.two-col{padding:0 0 40px;gap:16px}.col{width:100%}.ed{border-radius:0;box-shadow:none}.col h3{padding:0 16px}.memo{border-radius:0}}
+
+.lead{max-width:1320px;margin:0 auto;padding:20px 20px 0}
+.lead .desc h1{font-size:18px}
+.lead .desc p{color:#3E444A;font-size:13px;line-height:1.65}
+.lead .desc p+p{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:11.5px;font-weight:800;color:var(--wc);background:var(--wc-bg);border-radius:999px;padding:4px 10px}
+.chips span.g{color:#0E8F4A;background:#E8F6EE}
+.chips span.y{color:#9A6B12;background:#FBF7EC}
+.toc{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px}
+.toc a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid #C9D0D8}
+.blk{max-width:1320px;margin:0 auto;padding:0 20px 18px}
+.blk h2{margin:0 0 4px;font-size:17px;font-weight:900;color:var(--ink)}
+.blk h2 small{font-size:12px;font-weight:600;color:var(--muted);margin-left:8px}
+.blk .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.55}
+.panel{background:#fff;border-radius:12px;padding:16px 18px}
+/* 관리 구조 */
+.struct{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px}
+@media (max-width:900px){.struct{grid-template-columns:1fr}}
+.st{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:#3E444A}
+.st .lb{display:inline-block;font-size:10.5px;font-weight:900;border-radius:6px;padding:2px 8px;color:#fff;margin-bottom:6px}
+.st b.t{display:block;font-size:14px;font-weight:900;color:var(--ink);margin-bottom:6px}
+.st ul{margin:0;padding-left:16px}
+.st li{margin:2px 0}
+.st.auto{border-color:#C9D0D8}.st.auto .lb{background:#6B7684}
+.st.cesco{border-color:var(--wc);background:#F7FAFE}.st.cesco .lb{background:var(--wc)}
+.st.owner{border-color:var(--amber);background:#FFFCF6}.st.owner .lb{background:var(--amber)}
+.rule{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.rule div{flex:1;min-width:240px;border-radius:10px;padding:10px 12px;line-height:1.55}
+.rule .no{background:#FBECEE;color:#8A1024}.rule .ok{background:#E8F6EE;color:#0B5E31}
+.rule b{display:block;font-size:12px;margin-bottom:2px}
+/* 명칭 후보 */
+.names{width:100%;border-collapse:collapse;font-size:12.5px}
+.names th,.names td{border-top:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.55}
+.names th{font-size:11px;color:var(--muted);border-top:0;white-space:nowrap}
+.names td.n{font-weight:900;color:var(--ink);white-space:nowrap}
+.names tr.rec td{background:var(--wc-bg)}
+.names .pick{display:inline-block;font-size:9.5px;font-weight:900;color:#fff;background:var(--wc);border-radius:999px;padding:1px 7px;margin-right:5px;vertical-align:middle}
+/* 업종 대표 화면 */
+.bizsec{max-width:1320px;margin:0 auto;padding:10px 20px 40px}
+.bizsec h2{margin:0 0 4px;font-size:18px;font-weight:900;color:var(--ink)}
+.bizsec h2 small{font-size:12px;font-weight:600;color:var(--muted);margin-left:8px}
+.bizsec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.feat{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap;background:#fff;border-radius:16px;padding:20px 20px 24px;margin-bottom:22px}
+.feat figure{margin:0;width:390px;max-width:100%}
+.feat figcaption b{display:block;font-size:13.5px}
+.feat figcaption small{font-size:11px}
+.notes{width:300px;font-size:12.5px;color:#3E444A;line-height:1.6}
+.notes h3{margin:0 0 8px;font-size:13.5px;font-weight:900;color:var(--ink)}
+.notes ol{margin:0;padding-left:0;list-style:none}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:6px;margin-bottom:8px}
+.notes li i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.notes li b{color:var(--ink)}
+.notes li.c i{background:var(--wc)}
+.notes li.o i{background:var(--amber)}
+.notes .lg2{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.notes .lg2 i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin:0 3px 0 6px}
+@media (max-width:760px){.notes{width:100%}}
+/* 비교 행 */
+.opts{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.opts h3{margin:0 0 8px;font-size:13.5px;font-weight:900;color:var(--ink)}
+.opts h3 small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:8px}
+.opts .tw{overflow-x:auto}
+.opts table{width:100%;min-width:720px;border-collapse:collapse;font-size:12px}
+.opts th,.opts td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.5}
+.opts th{font-size:11px;color:var(--muted);font-weight:800;border-top:0;white-space:nowrap}
+.opts td.n{width:26px;font-weight:900;color:var(--ink)}
+.opts tr.sel td{background:var(--wc-bg)}
+.opts td .pick{display:inline-block;font-size:9.5px;font-weight:900;color:#fff;background:var(--wc);border-radius:999px;padding:1px 7px;margin-right:4px}
+.opts td .cs{font-size:10px;font-weight:800;color:var(--wc);white-space:nowrap}
+.opts td .cs.o{color:var(--muted)}
+.opts td.cp{color:var(--txt)}
+.row3{display:flex;gap:20px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.row3 .ed{width:390px}
+.feat .ed{width:390px}
+.feat .ed .in{max-height:760px;overflow-y:auto}
+.feat.types{gap:20px}
+.feat.types figcaption b{font-size:14px}
+.row3 figure{margin:0;width:390px;max-width:100%;min-width:0}
+.row3 figcaption b{display:block;font-size:13px}
+.row3 figcaption small{font-size:11px}
+.cmp-h{font-size:13.5px;font-weight:900;color:var(--ink);margin:6px 0 10px}
+.cmp-h small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:8px}
+.memo{max-width:1280px}
+@media (max-width:760px){.panel{overflow-x:auto}.names td.n{white-space:normal}.lead,.blk{padding:12px 0 0}.panel,.feat,.opts{border-radius:0}.bizsec{padding:10px 0 30px}.row3{gap:14px}.row3 .ed{width:100%}}
+
+/* ===== 앱 체험판 (261113) : 반영본 11/9의 데이터·화면 코드를 그대로 쓰고, 폰 한 대 안에서 실제 앱처럼 보이게만 함 ===== */
+html,body{height:100%}
+body.xapp{background:#DDE1E6;overflow:hidden}
+.xstage{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;gap:52px;padding:20px;box-sizing:border-box}
+.xpanel{width:300px;flex:none}
+.xpanel h1{font-size:21px;font-weight:900;color:var(--ink);margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.xpanel h1 small{display:block;font-size:12px;font-weight:700;color:#6B7684;letter-spacing:0;margin-bottom:4px}
+.xpanel .xd{font-size:13px;line-height:1.65;margin:0 0 20px;color:#4B5563}
+.xlab{font-size:11px;font-weight:800;color:#6B7684;margin:0 0 6px}
+.xseg{display:flex;gap:6px;margin:0 0 16px}
+.xseg button{flex:1;font:inherit;font-size:12.5px;font-weight:800;padding:10px 0;border-radius:10px;border:1px solid #C9CED6;background:#fff;color:var(--ink);cursor:pointer}
+.xseg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.xqr{display:none;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px;margin:4px 0 16px}
+.xqr.on{display:flex}
+.xqr img{width:92px;height:92px;flex:none}
+.xqr div{font-size:12px;line-height:1.55;color:#4B5563}
+.xqr b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.xnote{font-size:11.5px;color:#6B7684;line-height:1.65;margin:0}
+.xnote a{color:#0072CE;font-weight:700}
+.xdevice{flex:none;width:390px;height:min(844px,calc(100vh - 62px));height:min(844px,calc(100dvh - 62px));box-sizing:content-box;border:11px solid #16181C;border-radius:54px;background:#fff;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.xstatus{flex:none;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 34px;background:#fff;font-size:15px;font-weight:700;color:#111;position:relative}
+.xstatus:after{content:"";position:absolute;left:50%;top:10px;width:100px;height:28px;margin-left:-50px;border-radius:16px;background:#16181C}
+.xstatus svg{display:block}
+.xscroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;background:var(--bg);cursor:grab}
+.xscroll::-webkit-scrollbar{display:none}
+.xscroll.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.xscroll.drag .sw{scroll-snap-type:none}
+.xhome{flex:none;height:22px;background:#fff;position:relative}
+.xhome:after{content:"";position:absolute;left:50%;top:8px;width:128px;height:5px;margin-left:-64px;border-radius:3px;background:#16181C}
+#xscreen{background:var(--bg);min-height:100%;display:flow-root}
+#xscreen .appbar{position:sticky;top:0;z-index:30}
+#xscreen .tabs2{position:sticky;top:52px;z-index:25}
+#xscreen .actions{position:sticky;bottom:0;z-index:30}
+#xscreen mark.ed{background:none;box-shadow:none}
+#xscreen .appbar .back,#xscreen .actions .ico,#xscreen .actions .cta,#xscreen .binfo b,#xscreen .wai .inf{cursor:pointer}
+.xtoast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%) translateY(8px);background:rgba(17,17,17,.88);color:#fff;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;z-index:60}
+.xtoast.on{opacity:1;transform:translateX(-50%)}
+.xfab,.xdim,.xclose{display:none}
+@media (max-width:820px){
+  html,body{height:auto}
+  body.xapp{overflow:visible;background:var(--bg)}
+  .xstage{display:block;height:auto;padding:0}
+  .xdevice{width:auto;max-width:480px;margin:0 auto;height:auto;border:0;border-radius:0;box-shadow:none;overflow:visible;display:block;background:var(--bg)}
+  .xstatus,.xhome{display:none}
+  .xscroll{overflow:visible;cursor:auto}
+  #xscreen{min-height:100vh;min-height:100dvh}
+  #xscreen .actions{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .xtoast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom))}
+  .xpanel{position:fixed;left:0;right:0;bottom:0;width:auto;box-sizing:border-box;background:#fff;border-radius:20px 20px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .25s;z-index:100}
+  .xpanel.open{transform:none}
+  .xpanel .xd{margin-bottom:14px}
+  .xqr,.xqr.on{display:none}
+  .xfab{display:flex;align-items:center;gap:4px;position:fixed;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;font:inherit;font-size:13px;font-weight:800;color:#fff;background:rgba(17,17,17,.86);border:0;border-radius:999px;padding:10px 15px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .xdim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:95}
+  .xdim.on{display:block}
+  .xclose{display:block;position:absolute;right:14px;top:14px;width:32px;height:32px;border:0;border-radius:50%;background:#F1F3F5;font-size:16px;color:#333}
+}
+
+/* 자세히 보기: 화살표 모양 정리, 접힌 글이 없으면 버튼을 숨김 */
+#xscreen .tv-b .bxm{display:inline-flex;align-items:center;gap:6px}
+#xscreen .tv-b .bxm:after{content:"";width:5px;height:5px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#xscreen .tv-b .bxw.open .bxm:after{content:"";transform:translateY(2px) rotate(-135deg)}
+
+/* Review-only additions: 검토용 틀(툴바·2열 배치·편집 표시)만 정의. 폰 화면 안은 체험판 스타일을 그대로 씀 */
+.draft-wrap{max-width:960px;margin:0 auto;padding:22px 24px 60px}
+.draft-toolbar{position:sticky;top:0;z-index:30;background:#fff;border:1px solid #dce2e8;border-radius:14px;padding:18px;margin:0 0 22px;box-shadow:0 3px 18px #1232}
+.draft-toolbar h1{font-size:21px;color:#142b45;margin:0 0 5px;line-height:1.4}
+.draft-toolbar p{font-size:12px;color:#657180;line-height:1.6}
+.draft-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.draft-controls button,.draft-controls a{border:1px solid #cfe0f3;border-radius:8px;background:#fff;color:#155995;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.draft-controls button:first-child{background:#0072CE;color:white;border-color:#0072CE}
+.draft-controls button[aria-pressed="true"]{background:#174368;color:white}
+.draft-stage{display:grid;grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;align-items:start;gap:24px}
+.draft-page{margin:0;min-width:0}
+.draft-page,.draft-notes{scroll-margin-top:190px}
+.draft-page figcaption{margin:0 0 12px 4px;font-size:14px}
+.draft-page .phone{width:100%;max-width:390px}
+.draft-page .tabs2 button{border:0;background:white;flex:1;height:44px;display:flex;justify-content:center;align-items:center;font:inherit;font-size:13.5px;color:#8a8a8a;cursor:pointer}
+.draft-page .tabs2 button.on{color:#111;font-weight:900;border-bottom:2.5px solid #111}
+.draft-page .appbar .back,.draft-page .binfo b,.draft-page .rp{cursor:pointer}
+/* 체험판 #xscreen 전용 규칙과 같은 '자세히 보기' 화살표 */
+.draft-page .tv-b .bxm{display:inline-flex;align-items:center;gap:6px}
+.draft-page .tv-b .bxm:after{content:"";width:5px;height:5px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.draft-page .tv-b .bxw.open .bxm:after{content:"";transform:translateY(2px) rotate(-135deg)}
+/* 데이터 연동 전 빈 상태(가상 수치를 넣지 않음) */
+.draft-page .tv-b .g .gv.ph{background:#EDF1F5;color:#758496}
+.draft-ph{color:#8794a1}
+.draft-missing{font-size:11.5px;color:#8794a1;margin:4px 0}
+/* 제작 메모: 실제 화면에는 노출되지 않음 */
+.draft-memo{display:inline-block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--amber);background:var(--amber-bg);border-radius:3px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:middle}
+.draft-notes{background:white;border:1px solid #dce2e8;border-radius:14px;padding:18px;margin-top:26px;font-size:12.5px;color:#3E444A;line-height:1.6}
+.draft-notes h2{font-size:15px;color:#152b45;margin:0 0 8px}
+.draft-notes h3{font-size:13px;color:#152b45;margin:16px 0 6px}
+.draft-notes li{margin-bottom:5px}
+.draft-notes a{color:#0072ce}
+.draft-notes .tw{overflow-x:auto}
+.draft-notes table{width:100%;min-width:640px;border-collapse:collapse;font-size:12px}
+.draft-notes th,.draft-notes td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left;line-height:1.5}
+.draft-notes th{background:#F6F7F4;font-weight:800;color:var(--ink);white-space:nowrap}
+.draft-notes td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+body.draft-edit [data-edit]{outline:1px dashed #d38f16;outline-offset:3px;cursor:text;min-height:1em}
+body.draft-edit [data-edit]:focus{outline:2px solid #0072ce;background:#fff9da;color:#162c45}
+body.draft-edit .tv-b .bx{display:block;-webkit-line-clamp:unset}
+[hidden]{display:none!important}
+@media(max-width:850px){.draft-stage{grid-template-columns:minmax(0,390px)}.draft-wrap{padding:14px 10px 40px}.draft-toolbar{position:static}}
+@media print{.draft-toolbar,.draft-notes{display:none}.draft-stage{display:block}.draft-page{break-before:page;break-inside:avoid}.draft-page:first-child{break-before:auto}.draft-page .phone{box-shadow:none;margin:auto}.draft-page .sw{overflow:visible;display:grid;grid-template-columns:1fr;padding:0 10px}.draft-page .swc{width:100%}.draft-page .swbar{display:none}.draft-page .tv-b .bp{display:block}.draft-page .tv-b .bp+.bp{margin-top:12px}.draft-page .tv-b .bx{display:block;-webkit-line-clamp:unset}.draft-page .tv-b .bxm{display:none}}
+</style><style>
+/* 6개 업종 배치: 넓은 화면 3열, 중간 2열, 좁은 화면 1열 */
+.draft-wrap{max-width:1300px}
+.draft-stage{grid-template-columns:repeat(3,minmax(0,390px));row-gap:44px}
+@media(max-width:1290px){.draft-stage{grid-template-columns:repeat(2,minmax(0,390px))}}
+@media(max-width:850px){.draft-stage{grid-template-columns:minmax(0,390px)}}
+.draft-notes table.cmp td:first-child{white-space:nowrap}
+.draft-notes table.src td:first-child{white-space:normal;font-weight:600}
+.draft-notes table.src td:nth-child(2){white-space:nowrap}
+/* 한 단어만 남는 마지막 줄 줄이기 */
+.draft-page .hk,.draft-page .hl>span,.draft-page .hl small,.draft-page .ck,.draft-page .wai li,.draft-page .wai-i,.draft-page .tv-b .be{text-wrap:balance}
+.draft-page .dp p{text-wrap:pretty}
+</style></head><body><main class="draft-wrap"><header class="draft-toolbar"><h1>위쳌 FS 사업장 상세페이지 · 6개 업종</h1><p>현 기준 위쳌 앱체험판 상세형(C) 적용 · 업종별 문안 검토용. 편집 모드에서 문구를 직접 수정할 수 있습니다.<br>회색 글씨는 데이터 연동 자리, <i class="draft-memo" style="margin-left:0">주황 태그</i>는 제작 메모로 실제 화면에는 노출되지 않습니다.</p><div class="draft-controls"><button id="draft-edit" aria-pressed="false">문구 직접 편집</button><button id="draft-copy">전체 문안 복사</button><button id="draft-save">편집본 HTML 저장</button><a href="#cafe">카페</a><a href="#chicken">치킨집</a><a href="#korean">한식당</a><a href="#japanese">일식당</a><a href="#chinese">중식당</a><a href="#meat">육류전문점</a><a href="#draft-src">수치 출처</a></div><p id="draft-status" aria-live="polite"></p></header><div class="draft-stage">
+<figure class="draft-page" id="cafe"><figcaption>카페·디저트 상세페이지 <small>FS 적용 사업장 · 상세형(C)</small></figcaption><div class="phone">
+<div class="appbar"><button class="back" aria-label="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t">카페·디저트 매장</div></div>
+<div class="head"><div class="pho2">사진 자리 · 음료 제조 공간·매장 전경</div><div class="nm" style="margin-top:12px"><span class="cat">카페·디저트</span></div><div class="nm"><h2>카페·디저트 매장</h2></div><div class="rv"><b>리뷰</b><span class="draft-ph">등록 정보 연동</span></div></div>
+<div class="body" style="padding-bottom:4px;background:#fff"><div class="wai"><div class="wai-t"><span class="sp">✨</span>위쳌 AI<span class="inf">i</span></div><p class="wai-i" data-edit>얼음은 끓이거나 씻지 않고 음료에 그대로 들어가요.<br>그래서 얼음 상태와 매장 위생을 더 꼼꼼하게 관리해요.</p><ul><li><span class="em">✅</span><span data-edit>음료에 넣는 얼음은 미생물 검사를 받아요.</span></li><li><span class="em">✅</span><span data-edit>제빙기는 ATP 측정으로 표면 오염도를 확인해요.</span></li><li><span class="em">✅</span><span data-edit>제빙기와 쇼케이스, 정기 전문 클리닝으로 관리해요.</span></li></ul><div class="wai-h">매장정보</div><ul><li><span class="em">👶</span><span data-edit>유아의자가 있어서 아이가 편안하게 앉을 수 있어요.</span></li><li><span class="em">👥</span><span data-edit>단체석이 있어서 모임도 할 수 있어요.</span></li><li><span class="em">🚻</span><span data-edit>매장 내부에 남녀 구분된 화장실이 있어요.</span></li></ul><div class="wai-h">리뷰 한눈에</div><ul><li><span class="em">✅</span><span data-edit>커피가 고소하고 뒷맛이 깔끔해요.</span></li><li><span class="em">✅</span><span data-edit>디저트가 많이 달지 않아요.</span></li><li><span class="em">✅</span><span data-edit>자리가 넓어서 오래 있기 편해요.</span></li></ul></div><div class="binfo"><div class="bi"><span class="ic">📍</span><span class="draft-ph">주소 · 등록 정보 연동</span><b>복사 · 길찾기</b></div><div class="bi"><span class="ic">🕒</span><span class="draft-ph">영업시간 · 등록 정보 연동</span></div><div class="bi"><span class="ic">📞</span><span class="draft-ph">전화 · 등록 정보 연동</span><b>복사</b></div><div class="bi"><span class="ic">💳</span><span class="draft-ph">결제·편의 정보 연동</span></div></div></div>
+<div class="tabs2" role="tablist"><button class="on" data-tab="hy" role="tab" aria-selected="true">위생정보</button><button data-tab="place" role="tab" aria-selected="false">장소정보</button></div>
+<div data-panel="hy"><div class="hc">
+<div class="sh3">세스코 위생 관리 항목<small>세스코 솔루션을 받는 항목</small></div>
+<div class="sw" tabindex="0"><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>IPM</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>과일과 시럽의 당분은<br>초파리와 파리를 불러요!</div><div class="hl"><span data-edit>월 1회 이상 전문 방제로 점검하고<br>해충이 들어오는 길목부터 막아요.</span><small data-edit>보이지 않는 곳까지 세스코가 확인해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[해충방제 솔루션] 해충 방제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0E8F4A;--mbg:#E8F6EE;--ml:#2FA86A"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Food</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>얼음에도 세균수와 대장균 기준이 있어요.</div><div class="hl"><span data-edit>얼음은 미생물 검사로, 제빙기는 ATP 측정으로 확인해요.</span><small data-edit>세스코 식품안전 솔루션의 3,021가지 기준으로 한 해 두 번 진단받아요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[식품안전 솔루션] 화이트 위생진단 안심 · 연 2회 방문</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>MyLab</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>마이랩은 세스코 과학연구소가 만든 위생용품이에요.</div><div class="hl"><span data-edit>컵과 음료 도구는 곡물발효 살균소독제로 소독해요.</span><small data-edit>성분 100%가 식품첨가물이에요. 설거지는 마스터 주방세제로, 배수관은 마스터 배수관세정제로 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[마이랩] 마스터 주방세제 · 마스터 배수관세정제 · 곡물발효 살균소독제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Cleaning</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>제빙기 안쪽 부품은 분해해야 닦을 수 있어요.</div><div class="hl"><span data-edit>제빙기와 쇼케이스는 세스코 전문클리닝으로 관리해요.</span><small data-edit>식품이 닿는 곳과 닿지 않는 곳을 나눠, 구역마다 맞는 세척제로 클리닝해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[전문클리닝 솔루션] 제빙기·쇼케이스 등</span><i class=draft-memo>적용 설비 확인</i></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div></div>
+<div class="swbar"><button type="button" class="swnav" data-dir="-1" aria-label="이전 카드">‹</button><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><button type="button" class="swnav" data-dir="1" aria-label="다음 카드">›</button></div>
+<div class="hcsum draft-ph">체크 완료 여부·점검일·위생 등급은 실데이터 연동 후 표시</div>
+<div class="tools-wrap in-hc"><div class="tv-b"><div class="bh"><span class="lg"><i class="lgchk">✓</i></span><div><b>세스코 전문 위생 측정</b><small data-edit>이 업종에서 꼭 봐야 할 두 가지를 수치로 확인해요.</small></div></div><div class="gg"><button type="button" class="g on" data-test="0" aria-pressed="true"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">얼음 위생<small>얼음 미생물 검사</small></div></button><button type="button" class="g" data-test="1" aria-pressed="false"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">제빙기 청결<small>제빙기 ATP 측정</small></div></button></div><div class="bd"><div class="bp on" data-result="0"><p class="be" data-edit>음료에 들어가는 얼음에 세균이 얼마나 있는지 검사해요.</p><div class="bxw"><p class="bx" data-edit>식품접객업소 식용얼음의 법정 기준은 1mL당 세균수 1,000 이하예요. 대장균과 살모넬라는 250mL에서 검출되지 않아야 하고요(식품의 기준 및 규격).</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div><div class="bp" data-result="1"><p class="be" data-edit>제빙기 표면이 얼마나 깨끗한지 수치로 확인해요.</p><div class="bxw"><p class="bx" data-edit>제빙기 표면을 면봉으로 닦아 ATP를 재요. ATP는 살아 있는 세포가 에너지를 쓸 때 필요한 물질이라, 유기물 오염이나 미생물이 남아 있으면 함께 검출돼요. 시약과 만난 ATP는 빛을 내고, 측정기가 그 빛의 세기를 RLU라는 숫자로 읽어요. 결과는 30초면 나와요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div></div></div></div></div>
+<div class="dp">
+<div class="hr"><div class="pho">사진 자리 · 음료 제조 공간·매장 전경</div><div class="ov"><span class="lab">세스코와 함께하는 위생 관리</span><h1 data-edit>음료 속 얼음까지<br>미생물 검사를 받는 카페</h1><div class="sub">카페·디저트 매장</div></div></div>
+<div class="sec"><span class="lab">ABOUT</span><h2 data-edit>맑아 보이는 얼음도<br>검사해 봐야 알아요</h2><p data-edit>컵과 테이블처럼 눈에 보이는 곳은 저희가 닦으면 돼요. 얼음 속 세균이나 제빙기 안쪽 오염은 눈으로 알 수 없어서 세스코 식품안전 진단에 맡겨요. 검사하고 측정한 결과는 이 페이지에 그대로 보여 드려요.</p><div class="strip"><div><b>해충방제</b><span>유입 경로 관리</span></div><div><b>식품안전 진단</b><span>연 2회 방문</span></div><div><b>마이랩</b><span>세제·살균소독제</span></div><div><b>전문클리닝</b><span>제빙기·쇼케이스 등</span></div></div></div>
+<div class="sec alt" style="padding-bottom:10px"><span class="lab">POINT</span><h2>이 매장이 특히<br>신경 쓰는 세 가지</h2></div>
+<div class="pt"><div class="pho">사진 자리 · 얼음 보관통·얼음주걱</div><div class="tx"><div class="num">POINT 01</div><h3 data-edit>얼음주걱은 하루 한 번<br>씻고 소독해요</h3><p data-edit>얼음을 푸는 주걱은 하루 한 번 이상 씻고 소독해서 말려 둬요. 얼음은 세스코 진단 때 미생물 검사를 받고요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt alt"><div class="pho">사진 자리 · 제빙기 안쪽·쇼케이스</div><div class="tx"><div class="num">POINT 02</div><h3 data-edit>제빙기 안쪽은<br>전문클리닝에 맡겨요</h3><p data-edit>제빙기 안쪽 부품은 다 뜯어내야 닦을 수 있어서 저희 손으로는 한계가 있더라고요. 비용이 들더라도 전문클리닝을 받고, 쇼케이스도 같이 맡겨요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt"><div class="pho">사진 자리 · 컵·음료 도구·싱크대</div><div class="tx"><div class="num">POINT 03</div><h3 data-edit>입에 닿는 도구는<br>소독제도 가려 써요</h3><p data-edit>컵과 음료 도구에는 식품첨가물로 만든 곡물발효 살균소독제를 써요. 초파리가 꼬이기 쉬운 배수구에는 배수관세정제를 붓고요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div>
+<div style="height:8px"></div>
+<div class="rep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div class="t">위생점검 리포트<small>세스코 현장 측정·서명 원본</small></div><a class="btn sec" href="#">원본 보기</a></div>
+<p class="fine2">측정값은 점검일 기준이고, 다음 진단 때 새로 바뀌어요. 관리 포인트는 사장님이 알려 주신 내용이라 세스코 측정 결과와 따로 표시해요.</p>
+</div></div>
+<div class="place" data-panel="place" hidden><div class="pl-sec cesco"><div class="pl-t">세스코가 확인한 장소 정보<small>등록 및 현장 확인 후 실제 편의·공간 정보가 표시됩니다.</small></div><div class="tiles"><div class="tile"><span class="ic">🏠</span><b>매장 공간</b></div><div class="tile"><span class="ic">🕒</span><b>이용 정보</b></div><div class="tile"><span class="ic">🛋️</span><b>편의 정보</b></div></div></div></div>
+<div class="actions"><div class="ico">전화</div><div class="ico">저장</div><div class="cta">이 매장 위생 점검 알림 받기</div></div>
+</div></figure>
+<figure class="draft-page" id="chicken"><figcaption>치킨집 상세페이지 <small>FS 적용 사업장 · 상세형(C)</small></figcaption><div class="phone">
+<div class="appbar"><button class="back" aria-label="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t">치킨 전문점</div></div>
+<div class="head"><div class="pho2">사진 자리 · 튀김 조리 공간·매장 전경</div><div class="nm" style="margin-top:12px"><span class="cat">치킨·피자·햄버거</span></div><div class="nm"><h2>치킨 전문점</h2></div><div class="rv"><b>리뷰</b><span class="draft-ph">등록 정보 연동</span></div></div>
+<div class="body" style="padding-bottom:4px;background:#fff"><div class="wai"><div class="wai-t"><span class="sp">✨</span>위쳌 AI<span class="inf">i</span></div><p class="wai-i" data-edit>튀김 조리가 많은 주방이라 기름때가 끼기 쉬워요.<br>그래서 기름 상태와 주방 위생을 더 꼼꼼하게 관리해요.</p><ul><li><span class="em">✅</span><span data-edit>튀김 기름 산가를 정기 점검해 3.0 이하로 유지해요.</span></li><li><span class="em">✅</span><span data-edit>닭고기는 입고 즉시 냉장 보관해요.</span></li><li><span class="em">✅</span><span data-edit>주방 후드에 쌓인 기름때, 정기 전문 클리닝으로 관리해요.</span></li></ul><div class="wai-h">매장정보</div><ul><li><span class="em">👶</span><span data-edit>유아의자가 있어서 아이가 편안하게 앉을 수 있어요.</span></li><li><span class="em">👥</span><span data-edit>단체석이 있어서 모임이나 회식도 할 수 있어요.</span></li><li><span class="em">🚻</span><span data-edit>매장 내부에 남녀 구분된 화장실이 있어요.</span></li></ul><div class="wai-h">리뷰 한눈에</div><ul><li><span class="em">✅</span><span data-edit>튀김이 바삭하고 기름 냄새가 안 나요.</span></li><li><span class="em">✅</span><span data-edit>고기가 촉촉하고 부드러워요.</span></li><li><span class="em">✅</span><span data-edit>포장해 가도 눅눅하지 않아요.</span></li></ul></div><div class="binfo"><div class="bi"><span class="ic">📍</span><span class="draft-ph">주소 · 등록 정보 연동</span><b>복사 · 길찾기</b></div><div class="bi"><span class="ic">🕒</span><span class="draft-ph">영업시간 · 등록 정보 연동</span></div><div class="bi"><span class="ic">📞</span><span class="draft-ph">전화 · 등록 정보 연동</span><b>복사</b></div><div class="bi"><span class="ic">💳</span><span class="draft-ph">결제·편의 정보 연동</span></div></div></div>
+<div class="tabs2" role="tablist"><button class="on" data-tab="hy" role="tab" aria-selected="true">위생정보</button><button data-tab="place" role="tab" aria-selected="false">장소정보</button></div>
+<div data-panel="hy"><div class="hc">
+<div class="sh3">세스코 위생 관리 항목<small>세스코 솔루션을 받는 항목</small></div>
+<div class="sw" tabindex="0"><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>IPM</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>기름과 음식물 냄새는<br>바퀴벌레와 파리를 불러요!</div><div class="hl"><span data-edit>월 1회 이상 전문 방제로 점검하고<br>해충이 들어오는 길목부터 막아요.</span><small data-edit>보이지 않는 곳까지 세스코가 확인해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[해충방제 솔루션] 해충 방제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0E8F4A;--mbg:#E8F6EE;--ml:#2FA86A"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Food</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>오래 쓴 기름은 산패돼 독성물질까지 생겨요!</div><div class="hl"><span data-edit>산가 측정기로 튀김유를 재서<br>산가 1.0 이하로 관리해요.</span><small data-edit>법적 기준 3.0보다 훨씬 깐깐한,<br>갓 짠 기름 수준이에요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[식품안전 솔루션] 화이트 위생진단 안심 · 연 2회 방문</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>MyLab</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>마이랩은 120만 개 주방의 오염을 연구해 만들었어요.</div><div class="hl"><span data-edit>튀김기 주변 기름때는 기름때세정제 파워로 닦아요.</span><small data-edit>식기는 마스터 주방세제로 씻고, 바닥과 배수구 살균에는 마스터 락스를 써요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[마이랩] 마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Cleaning</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>후드에 쌓인 기름때는<br>발암물질이자 화재 원인!</div><div class="hl"><span data-edit>후드부터 배기 덕트까지<br>월 1회 전문 클리닝으로 걷어내요.</span><small data-edit>안 보이는 곳도 깨끗하게 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[전문클리닝 솔루션] 후드·그릴·튀김기 등</span><i class=draft-memo>적용 설비 확인</i></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div></div>
+<div class="swbar"><button type="button" class="swnav" data-dir="-1" aria-label="이전 카드">‹</button><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><button type="button" class="swnav" data-dir="1" aria-label="다음 카드">›</button></div>
+<div class="hcsum draft-ph">체크 완료 여부·점검일·위생 등급은 실데이터 연동 후 표시</div>
+<div class="tools-wrap in-hc"><div class="tv-b"><div class="bh"><span class="lg"><i class="lgchk">✓</i></span><div><b>세스코 전문 위생 측정</b><small data-edit>이 업종에서 꼭 봐야 할 두 가지를 수치로 확인해요.</small></div></div><div class="gg"><button type="button" class="g on" data-test="0" aria-pressed="true"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">튀김 기름 상태<small>산가 측정</small></div></button><button type="button" class="g" data-test="1" aria-pressed="false"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">칼·도마 청결<small>칼·도마 ATP 측정</small></div></button></div><div class="bd"><div class="bp on" data-result="0"><p class="be" data-edit>치킨을 튀기는 기름의 상태를 산가로 재요.</p><div class="bxw"><p class="bx" data-edit>식품접객업소 튀김 기름의 법정 기준은 산가 3.0 이하예요(식품의 기준 및 규격). 산가는 기름이 산화되면서 생기는 유리지방산의 양을 나타내는 수치로, 기름을 오래 쓸수록 높아져요. 정확히는 기름 1g 속 유리지방산을 중화하는 데 드는 수산화칼륨의 양(mg)이에요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div><div class="bp" data-result="1"><p class="be" data-edit>생닭을 손질한 칼과 도마에 남은 오염을 수치로 확인해요.</p><div class="bxw"><p class="bx" data-edit>씻은 뒤에도 표면에 음식물 찌꺼기나 미생물이 남아 있으면 ATP라는 물질이 검출돼요. ATP는 살아 있는 세포가 에너지를 쓸 때 필요한 물질이에요. 칼과 도마를 면봉으로 닦아 시약에 넣으면 ATP가 빛을 내고, 측정기가 그 빛의 세기를 RLU라는 숫자로 읽어요. 숫자가 낮을수록 깨끗하게 씻겼다는 뜻이에요. 결과는 30초면 나와요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div></div></div></div></div>
+<div class="dp">
+<div class="hr"><div class="pho">사진 자리 · 튀김 조리 공간·매장 전경</div><div class="ov"><span class="lab">세스코와 함께하는 위생 관리</span><h1 data-edit>튀김 기름을<br>산가 수치로 확인하는 치킨집</h1><div class="sub">치킨 전문점</div></div></div>
+<div class="sec"><span class="lab">ABOUT</span><h2 data-edit>치킨 맛은<br>기름에서 나오니까요</h2><p data-edit>기름 색과 냄새는 저희도 늘 살펴요. 산가는 측정해야 알 수 있는 수치라서 세스코 식품안전 진단 때 재요. 생닭이 닿는 칼과 도마의 오염도도 그날 함께 확인받아요.</p><div class="strip"><div><b>해충방제</b><span>유입 경로 관리</span></div><div><b>식품안전 진단</b><span>연 2회 방문</span></div><div><b>마이랩</b><span>세제·기름때세정제</span></div><div><b>전문클리닝</b><span>후드·그릴·튀김기 등</span></div></div></div>
+<div class="sec alt" style="padding-bottom:10px"><span class="lab">POINT</span><h2>이 매장이 특히<br>신경 쓰는 세 가지</h2></div>
+<div class="pt"><div class="pho">사진 자리 · 튀김기·기름</div><div class="tx"><div class="num">POINT 01</div><h3 data-edit>기름은 산가를 재서<br>한 번 더 확인해요</h3><p data-edit>오래된 기름은 쩐내가 나서 손님들이 먼저 알아요. 색과 냄새를 보고 제때 갈지만, 세스코 진단 때 산가를 재서 수치로도 확인받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt alt"><div class="pho">사진 자리 · 칼·도마</div><div class="tx"><div class="num">POINT 02</div><h3 data-edit>생닭용 칼과 도마는<br>따로 써요</h3><p data-edit>생닭용 칼과 도마는 다른 재료와 섞어 쓰지 않아요. 쓰고 나면 씻고 소독하고요. 잘 씻겼는지는 ATP 수치로 확인받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt"><div class="pho">사진 자리 · 후드·튀김기</div><div class="tx"><div class="num">POINT 03</div><h3 data-edit>후드 안쪽 기름때는<br>전문클리닝에 맡겨요</h3><p data-edit>튀김기 주변은 기름때세정제로 저희가 닦아요. 후드 안쪽은 손이 닿지 않아서 전문클리닝을 받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div>
+<div style="height:8px"></div>
+<div class="rep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div class="t">위생점검 리포트<small>세스코 현장 측정·서명 원본</small></div><a class="btn sec" href="#">원본 보기</a></div>
+<p class="fine2">측정값은 점검일 기준이고, 다음 진단 때 새로 바뀌어요. 관리 포인트는 사장님이 알려 주신 내용이라 세스코 측정 결과와 따로 표시해요.</p>
+</div></div>
+<div class="place" data-panel="place" hidden><div class="pl-sec cesco"><div class="pl-t">세스코가 확인한 장소 정보<small>등록 및 현장 확인 후 실제 편의·공간 정보가 표시됩니다.</small></div><div class="tiles"><div class="tile"><span class="ic">🏠</span><b>매장 공간</b></div><div class="tile"><span class="ic">🕒</span><b>이용 정보</b></div><div class="tile"><span class="ic">🛋️</span><b>편의 정보</b></div></div></div></div>
+<div class="actions"><div class="ico">전화</div><div class="ico">저장</div><div class="cta">이 매장 위생 점검 알림 받기</div></div>
+</div></figure>
+<figure class="draft-page" id="korean"><figcaption>한식당 상세페이지 <small>FS 적용 사업장 · 상세형(C)</small></figcaption><div class="phone">
+<div class="appbar"><button class="back" aria-label="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t">한식당</div></div>
+<div class="head"><div class="pho2">사진 자리 · 주방·매장 전경</div><div class="nm" style="margin-top:12px"><span class="cat">한식</span></div><div class="nm"><h2>한식당</h2></div><div class="rv"><b>리뷰</b><span class="draft-ph">등록 정보 연동</span></div></div>
+<div class="body" style="padding-bottom:4px;background:#fff"><div class="wai"><div class="wai-t"><span class="sp">✨</span>위쳌 AI<span class="inf">i</span></div><p class="wai-i" data-edit>반찬과 양념을 미리 만들어 두는 주방이에요.<br>그래서 보관 온도와 주방 위생을 더 꼼꼼하게 관리해요.</p><ul><li><span class="em">✅</span><span data-edit>냉장고는 10℃ 이하, 냉동고는 -18℃ 이하로 유지해요.</span></li><li><span class="em">✅</span><span data-edit>칼과 도마는 ATP 측정으로 표면 오염도를 확인해요.</span></li><li><span class="em">✅</span><span data-edit>후드와 화구에 쌓인 기름때, 정기 전문 클리닝으로 관리해요.</span></li></ul><div class="wai-h">매장정보</div><ul><li><span class="em">👶</span><span data-edit>유아의자가 있어서 아이가 편안하게 앉을 수 있어요.</span></li><li><span class="em">👥</span><span data-edit>단체석이 있어서 모임이나 회식도 할 수 있어요.</span></li><li><span class="em">🚻</span><span data-edit>매장 내부에 남녀 구분된 화장실이 있어요.</span></li></ul><div class="wai-h">리뷰 한눈에</div><ul><li><span class="em">✅</span><span data-edit>반찬이 정갈하고 간이 세지 않아요.</span></li><li><span class="em">✅</span><span data-edit>찌개 건더기가 푸짐해요.</span></li><li><span class="em">✅</span><span data-edit>밥이 갓 지은 것처럼 따뜻해요.</span></li></ul></div><div class="binfo"><div class="bi"><span class="ic">📍</span><span class="draft-ph">주소 · 등록 정보 연동</span><b>복사 · 길찾기</b></div><div class="bi"><span class="ic">🕒</span><span class="draft-ph">영업시간 · 등록 정보 연동</span></div><div class="bi"><span class="ic">📞</span><span class="draft-ph">전화 · 등록 정보 연동</span><b>복사</b></div><div class="bi"><span class="ic">💳</span><span class="draft-ph">결제·편의 정보 연동</span></div></div></div>
+<div class="tabs2" role="tablist"><button class="on" data-tab="hy" role="tab" aria-selected="true">위생정보</button><button data-tab="place" role="tab" aria-selected="false">장소정보</button></div>
+<div data-panel="hy"><div class="hc">
+<div class="sh3">세스코 위생 관리 항목<small>세스코 솔루션을 받는 항목</small></div>
+<div class="sw" tabindex="0"><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>IPM</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>기름과 음식물 냄새는<br>바퀴벌레와 파리를 불러요!</div><div class="hl"><span data-edit>월 1회 이상 전문 방제로 점검하고<br>해충이 들어오는 길목부터 막아요.</span><small data-edit>보이지 않는 곳까지 세스코가 확인해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[해충방제 솔루션] 해충 방제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0E8F4A;--mbg:#E8F6EE;--ml:#2FA86A"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Food</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>식재료를 썬 칼과 도마는 세균 증식 위험!</div><div class="hl"><span data-edit>사용 전후 꼼꼼하게 세척·소독해서<br>오염도 200RLU 이하로 관리해요.</span><small data-edit>식품 공장 권장 기준으로 청결해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[식품안전 솔루션] 화이트 위생진단 안심 · 연 2회 방문</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>MyLab</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>식당 설거지에는 기름기와 눌어붙은 음식물이 많아요.</div><div class="hl"><span data-edit>설거지에는 업소용으로 만든 마스터 주방세제를 써요.</span><small data-edit>화구 주변에는 기름때세정제 파워를, 바닥과 배수구 살균에는 마스터 락스를 써요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[마이랩] 마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Cleaning</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>후드에 쌓인 기름때는<br>발암물질이자 화재 원인!</div><div class="hl"><span data-edit>후드부터 배기 덕트까지<br>월 1회 전문 클리닝으로 걷어내요.</span><small data-edit>안 보이는 곳도 깨끗하게 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[전문클리닝 솔루션] 후드·간택기 등</span><i class=draft-memo>적용 설비 확인</i></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div></div>
+<div class="swbar"><button type="button" class="swnav" data-dir="-1" aria-label="이전 카드">‹</button><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><button type="button" class="swnav" data-dir="1" aria-label="다음 카드">›</button></div>
+<div class="hcsum draft-ph">체크 완료 여부·점검일·위생 등급은 실데이터 연동 후 표시</div>
+<div class="tools-wrap in-hc"><div class="tv-b"><div class="bh"><span class="lg"><i class="lgchk">✓</i></span><div><b>세스코 전문 위생 측정</b><small data-edit>이 업종에서 꼭 봐야 할 두 가지를 수치로 확인해요.</small></div></div><div class="gg"><button type="button" class="g on" data-test="0" aria-pressed="true"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">칼·도마 청결<small>칼·도마 ATP 측정</small></div></button><button type="button" class="g" data-test="1" aria-pressed="false"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">냉장·냉동고 온도<small>냉장·냉동고 온도 측정</small></div></button></div><div class="bd"><div class="bp on" data-result="0"><p class="be" data-edit>여러 재료를 써는 칼과 도마의 표면 오염도를 재요.</p><div class="bxw"><p class="bx" data-edit>씻은 뒤에도 표면에 음식물 찌꺼기나 미생물이 남아 있으면 ATP라는 물질이 검출돼요. ATP는 살아 있는 세포가 에너지를 쓸 때 필요한 물질이에요. 칼과 도마를 면봉으로 닦아 시약에 넣으면 ATP가 빛을 내고, 측정기가 그 빛의 세기를 RLU라는 숫자로 읽어요. 숫자가 낮을수록 깨끗하게 씻겼다는 뜻이에요. 결과는 30초면 나와요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div><div class="bp" data-result="1"><p class="be" data-edit>반찬과 식재료를 넣어 둔 냉장고, 냉동고의 온도를 재요.</p><div class="bxw"><p class="bx" data-edit>법정 보관 온도는 냉장 0~10℃, 냉동 -18℃ 이하예요(식품의 기준 및 규격). 세스코 식품안전 진단은 보관 온도를 실측해요. 온도계로 직접 잰 값을 기준과 비교해요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div></div></div></div></div>
+<div class="dp">
+<div class="hr"><div class="pho">사진 자리 · 주방·매장 전경</div><div class="ov"><span class="lab">세스코와 함께하는 위생 관리</span><h1 data-edit>냉장고 온도까지<br>재서 확인하는 한식당</h1><div class="sub">한식당</div></div></div>
+<div class="sec"><span class="lab">ABOUT</span><h2 data-edit>반찬 가짓수만큼<br>챙길 것도 많아요</h2><p data-edit>찌개와 구이, 나물까지 한 상에 올리려면 냉장고와 도마를 쓸 일이 많아요. 그래서 세스코 식품안전 진단 때 냉장고와 냉동고 온도를 재고, 칼과 도마의 오염도도 측정받아요.</p><div class="strip"><div><b>해충방제</b><span>유입 경로 관리</span></div><div><b>식품안전 진단</b><span>연 2회 방문</span></div><div><b>마이랩</b><span>세제·기름때세정제</span></div><div><b>전문클리닝</b><span>후드·간택기 등</span></div></div></div>
+<div class="sec alt" style="padding-bottom:10px"><span class="lab">POINT</span><h2>이 매장이 특히<br>신경 쓰는 세 가지</h2></div>
+<div class="pt"><div class="pho">사진 자리 · 냉장고·반찬 보관</div><div class="tx"><div class="num">POINT 01</div><h3 data-edit>냉장고 온도는<br>재서 확인받아요</h3><p data-edit>반찬과 재료는 종류별로 나눠 담아 냉장고에 넣어요. 온도가 기준에 맞는지는 세스코 진단 때 온도계로 재서 확인받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt alt"><div class="pho">사진 자리 · 칼·도마</div><div class="tx"><div class="num">POINT 02</div><h3 data-edit>고기와 생선 도마는<br>꼭 분리해요</h3><p data-edit>칼과 도마는 재료별로 나눠 써요. 특히 생선이나 고기 손질하는 도마는 꼭 분리해야 돼요. 세스코 진단 때 오염도도 측정받고요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt"><div class="pho">사진 자리 · 후드·화구</div><div class="tx"><div class="num">POINT 03</div><h3 data-edit>후드와 화구는<br>전문클리닝을 받아요</h3><p data-edit>화구 주변은 닦는다고 닦아도 안쪽 기름때까지는 안 되더라고요. 그래서 후드와 화구는 전문클리닝에 맡겨요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div>
+<div style="height:8px"></div>
+<div class="rep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div class="t">위생점검 리포트<small>세스코 현장 측정·서명 원본</small></div><a class="btn sec" href="#">원본 보기</a></div>
+<p class="fine2">측정값은 점검일 기준이고, 다음 진단 때 새로 바뀌어요. 관리 포인트는 사장님이 알려 주신 내용이라 세스코 측정 결과와 따로 표시해요.</p>
+</div></div>
+<div class="place" data-panel="place" hidden><div class="pl-sec cesco"><div class="pl-t">세스코가 확인한 장소 정보<small>등록 및 현장 확인 후 실제 편의·공간 정보가 표시됩니다.</small></div><div class="tiles"><div class="tile"><span class="ic">🏠</span><b>매장 공간</b></div><div class="tile"><span class="ic">🕒</span><b>이용 정보</b></div><div class="tile"><span class="ic">🛋️</span><b>편의 정보</b></div></div></div></div>
+<div class="actions"><div class="ico">전화</div><div class="ico">저장</div><div class="cta">이 매장 위생 점검 알림 받기</div></div>
+</div></figure>
+<figure class="draft-page" id="japanese"><figcaption>일식당 상세페이지 <small>FS 적용 사업장 · 상세형(C)</small></figcaption><div class="phone">
+<div class="appbar"><button class="back" aria-label="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t">일식당</div></div>
+<div class="head"><div class="pho2">사진 자리 · 조리대·매장 전경</div><div class="nm" style="margin-top:12px"><span class="cat">일식</span></div><div class="nm"><h2>일식당</h2></div><div class="rv"><b>리뷰</b><span class="draft-ph">등록 정보 연동</span></div></div>
+<div class="body" style="padding-bottom:4px;background:#fff"><div class="wai"><div class="wai-t"><span class="sp">✨</span>위쳌 AI<span class="inf">i</span></div><p class="wai-i" data-edit>회와 초밥은 익히지 않고 상에 올라요.<br>그래서 칼과 도마, 보관 온도를 더 꼼꼼하게 관리해요.</p><ul><li><span class="em">✅</span><span data-edit>생선은 0~5℃ 저온에 보관해요.</span></li><li><span class="em">✅</span><span data-edit>회를 써는 칼과 도마는 ATP 측정으로 표면 오염도를 확인해요.</span></li><li><span class="em">✅</span><span data-edit>후드와 튀김기에 쌓인 기름때, 정기 전문 클리닝으로 관리해요.</span></li></ul><div class="wai-h">매장정보</div><ul><li><span class="em">👶</span><span data-edit>유아의자가 있어서 아이가 편안하게 앉을 수 있어요.</span></li><li><span class="em">👥</span><span data-edit>단체석이 있어서 모임이나 회식도 할 수 있어요.</span></li><li><span class="em">🚻</span><span data-edit>매장 내부에 남녀 구분된 화장실이 있어요.</span></li></ul><div class="wai-h">리뷰 한눈에</div><ul><li><span class="em">✅</span><span data-edit>회가 두툼하고 비린내가 안 나요.</span></li><li><span class="em">✅</span><span data-edit>초밥 밥이 따뜻하고 간이 적당해요.</span></li><li><span class="em">✅</span><span data-edit>튀김이 바삭하고 느끼하지 않아요.</span></li></ul></div><div class="binfo"><div class="bi"><span class="ic">📍</span><span class="draft-ph">주소 · 등록 정보 연동</span><b>복사 · 길찾기</b></div><div class="bi"><span class="ic">🕒</span><span class="draft-ph">영업시간 · 등록 정보 연동</span></div><div class="bi"><span class="ic">📞</span><span class="draft-ph">전화 · 등록 정보 연동</span><b>복사</b></div><div class="bi"><span class="ic">💳</span><span class="draft-ph">결제·편의 정보 연동</span></div></div></div>
+<div class="tabs2" role="tablist"><button class="on" data-tab="hy" role="tab" aria-selected="true">위생정보</button><button data-tab="place" role="tab" aria-selected="false">장소정보</button></div>
+<div data-panel="hy"><div class="hc">
+<div class="sh3">세스코 위생 관리 항목<small>세스코 솔루션을 받는 항목</small></div>
+<div class="sw" tabindex="0"><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>IPM</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>기름과 음식물 냄새는<br>바퀴벌레와 파리를 불러요!</div><div class="hl"><span data-edit>월 1회 이상 전문 방제로 점검하고<br>해충이 들어오는 길목부터 막아요.</span><small data-edit>보이지 않는 곳까지 세스코가 확인해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[해충방제 솔루션] 해충 방제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0E8F4A;--mbg:#E8F6EE;--ml:#2FA86A"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Food</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>회 뜬 칼과 도마는 세균 증식 위험!</div><div class="hl"><span data-edit>사용 전후 꼼꼼하게 세척·소독해서<br>오염도 200RLU 이하로 관리해요.</span><small data-edit>식품 공장 권장 기준으로 청결해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[식품안전 솔루션] 화이트 위생진단 안심 · 연 2회 방문</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>MyLab</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>회를 써는 도마에는 식품첨가물 소독제를 써요.</div><div class="hl"><span data-edit>곡물발효 살균소독제는 주성분이 곡물 발효 주정이에요.</span><small data-edit>도마와 수세미에도 쓸 수 있어요. 설거지는 마스터 주방세제, 바닥 살균은 마스터 락스로 해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[마이랩] 마스터 주방세제 · 마스터 락스 · 곡물발효 살균소독제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Cleaning</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>후드에 쌓인 기름때는<br>발암물질이자 화재 원인!</div><div class="hl"><span data-edit>후드부터 배기 덕트까지<br>월 1회 전문 클리닝으로 걷어내요.</span><small data-edit>안 보이는 곳도 깨끗하게 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[전문클리닝 솔루션] 후드·오븐기·튀김기 등</span><i class=draft-memo>적용 설비 확인</i></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div></div>
+<div class="swbar"><button type="button" class="swnav" data-dir="-1" aria-label="이전 카드">‹</button><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><button type="button" class="swnav" data-dir="1" aria-label="다음 카드">›</button></div>
+<div class="hcsum draft-ph">체크 완료 여부·점검일·위생 등급은 실데이터 연동 후 표시</div>
+<div class="tools-wrap in-hc"><div class="tv-b"><div class="bh"><span class="lg"><i class="lgchk">✓</i></span><div><b>세스코 전문 위생 측정</b><small data-edit>이 업종에서 꼭 봐야 할 두 가지를 수치로 확인해요.</small></div></div><div class="gg"><button type="button" class="g on" data-test="0" aria-pressed="true"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">칼·도마 청결<small>칼·도마 ATP 측정</small></div></button><button type="button" class="g" data-test="1" aria-pressed="false"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">냉장·냉동고 온도<small>냉장·냉동고 온도 측정</small></div></button></div><div class="bd"><div class="bp on" data-result="0"><p class="be" data-edit>칼과 도마에 남은 오염을 수치로 확인해요.</p><div class="bxw"><p class="bx" data-edit>씻은 뒤에도 표면에 음식물 찌꺼기나 미생물이 남아 있으면 ATP라는 물질이 검출돼요. ATP는 살아 있는 세포가 에너지를 쓸 때 필요한 물질이에요. 칼과 도마를 면봉으로 닦아 시약에 넣으면 ATP가 빛을 내고, 측정기가 그 빛의 세기를 RLU라는 숫자로 읽어요. 숫자가 낮을수록 깨끗하게 씻겼다는 뜻이에요. 결과는 30초면 나와요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div><div class="bp" data-result="1"><p class="be" data-edit>생선과 해산물을 보관하는 곳의 온도가 기준에 맞는지 확인해요.</p><div class="bxw"><p class="bx" data-edit>법정 보관 온도는 냉장 0~10℃, 냉동 -18℃ 이하예요(식품의 기준 및 규격). 세스코 식품안전 진단은 보관 온도를 실측해요. 온도계로 직접 잰 값을 기준과 비교해요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div></div></div></div></div>
+<div class="dp">
+<div class="hr"><div class="pho">사진 자리 · 조리대·매장 전경</div><div class="ov"><span class="lab">세스코와 함께하는 위생 관리</span><h1 data-edit>회를 써는 칼과 도마,<br>오염도를 수치로 확인해요</h1><div class="sub">일식당</div></div></div>
+<div class="sec"><span class="lab">ABOUT</span><h2 data-edit>익히지 않는 음식이라<br>도구부터 챙겨요</h2><p data-edit>날것을 다루는 칼과 도마가 깨끗한지는 세스코 식품안전 진단 때 ATP 측정으로 수치를 확인받아요. 생선을 넣어 둔 냉장고와 냉동고 온도도 같이 재고요.</p><div class="strip"><div><b>해충방제</b><span>유입 경로 관리</span></div><div><b>식품안전 진단</b><span>연 2회 방문</span></div><div><b>마이랩</b><span>세제·살균소독제</span></div><div><b>전문클리닝</b><span>후드·오븐기·튀김기 등</span></div></div></div>
+<div class="sec alt" style="padding-bottom:10px"><span class="lab">POINT</span><h2>이 매장이 특히<br>신경 쓰는 세 가지</h2></div>
+<div class="pt"><div class="pho">사진 자리 · 칼·도마</div><div class="tx"><div class="num">POINT 01</div><h3 data-edit>생선 칼과 도마는<br>따로 둬요</h3><p data-edit>생선 손질하는 칼과 도마는 따로 둬요. 장사하면서 식중독만큼 무서운 게 없잖아요. 세스코 진단 때 ATP 측정으로 오염도 수치를 받아 봐요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt alt"><div class="pho">사진 자리 · 도마 소독</div><div class="tx"><div class="num">POINT 02</div><h3 data-edit>도마 소독제는<br>성분을 보고 골랐어요</h3><p data-edit>날것이 닿는 도마라 소독제도 가려 써요. 식품첨가물로 만든 곡물발효 살균소독제를 뿌려 소독해요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt"><div class="pho">사진 자리 · 냉장고·냉동고</div><div class="tx"><div class="num">POINT 03</div><h3 data-edit>생선 보관 온도는<br>재서 확인받아요</h3><p data-edit>생선은 보관 온도가 조금만 달라져도 상태가 변해요. 냉장고와 냉동고 온도는 세스코 진단 때 온도계로 재서 확인받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div>
+<div style="height:8px"></div>
+<div class="rep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div class="t">위생점검 리포트<small>세스코 현장 측정·서명 원본</small></div><a class="btn sec" href="#">원본 보기</a></div>
+<p class="fine2">측정값은 점검일 기준이고, 다음 진단 때 새로 바뀌어요. 관리 포인트는 사장님이 알려 주신 내용이라 세스코 측정 결과와 따로 표시해요.</p>
+</div></div>
+<div class="place" data-panel="place" hidden><div class="pl-sec cesco"><div class="pl-t">세스코가 확인한 장소 정보<small>등록 및 현장 확인 후 실제 편의·공간 정보가 표시됩니다.</small></div><div class="tiles"><div class="tile"><span class="ic">🏠</span><b>매장 공간</b></div><div class="tile"><span class="ic">🕒</span><b>이용 정보</b></div><div class="tile"><span class="ic">🛋️</span><b>편의 정보</b></div></div></div></div>
+<div class="actions"><div class="ico">전화</div><div class="ico">저장</div><div class="cta">이 매장 위생 점검 알림 받기</div></div>
+</div></figure>
+<figure class="draft-page" id="chinese"><figcaption>중식당 상세페이지 <small>FS 적용 사업장 · 상세형(C)</small></figcaption><div class="phone">
+<div class="appbar"><button class="back" aria-label="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t">중식당</div></div>
+<div class="head"><div class="pho2">사진 자리 · 화구·매장 전경</div><div class="nm" style="margin-top:12px"><span class="cat">중식</span></div><div class="nm"><h2>중식당</h2></div><div class="rv"><b>리뷰</b><span class="draft-ph">등록 정보 연동</span></div></div>
+<div class="body" style="padding-bottom:4px;background:#fff"><div class="wai"><div class="wai-t"><span class="sp">✨</span>위쳌 AI<span class="inf">i</span></div><p class="wai-i" data-edit>튀기고 볶는 요리가 많은 주방이라 기름때가 끼기 쉬워요.<br>그래서 기름 상태와 주방 위생을 더 꼼꼼하게 관리해요.</p><ul><li><span class="em">✅</span><span data-edit>튀김 기름 산가를 정기 점검해 3.0 이하로 유지해요.</span></li><li><span class="em">✅</span><span data-edit>칼과 도마는 ATP 측정으로 표면 오염도를 확인해요.</span></li><li><span class="em">✅</span><span data-edit>후드와 화구, 주방 바닥의 기름때는 정기 전문 클리닝으로 관리해요.</span></li></ul><div class="wai-h">매장정보</div><ul><li><span class="em">👶</span><span data-edit>유아의자가 있어서 아이가 편안하게 앉을 수 있어요.</span></li><li><span class="em">👥</span><span data-edit>단체석이 있어서 모임이나 회식도 할 수 있어요.</span></li><li><span class="em">🚻</span><span data-edit>매장 내부에 남녀 구분된 화장실이 있어요.</span></li></ul><div class="wai-h">리뷰 한눈에</div><ul><li><span class="em">✅</span><span data-edit>탕수육이 바삭하고 고기가 두툼해요.</span></li><li><span class="em">✅</span><span data-edit>짬뽕 국물이 진하고 해산물이 넉넉해요.</span></li><li><span class="em">✅</span><span data-edit>배달로 받아도 면이 불지 않아요.</span></li></ul></div><div class="binfo"><div class="bi"><span class="ic">📍</span><span class="draft-ph">주소 · 등록 정보 연동</span><b>복사 · 길찾기</b></div><div class="bi"><span class="ic">🕒</span><span class="draft-ph">영업시간 · 등록 정보 연동</span></div><div class="bi"><span class="ic">📞</span><span class="draft-ph">전화 · 등록 정보 연동</span><b>복사</b></div><div class="bi"><span class="ic">💳</span><span class="draft-ph">결제·편의 정보 연동</span></div></div></div>
+<div class="tabs2" role="tablist"><button class="on" data-tab="hy" role="tab" aria-selected="true">위생정보</button><button data-tab="place" role="tab" aria-selected="false">장소정보</button></div>
+<div data-panel="hy"><div class="hc">
+<div class="sh3">세스코 위생 관리 항목<small>세스코 솔루션을 받는 항목</small></div>
+<div class="sw" tabindex="0"><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>IPM</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>기름과 음식물 냄새는<br>바퀴벌레와 파리를 불러요!</div><div class="hl"><span data-edit>월 1회 이상 전문 방제로 점검하고<br>해충이 들어오는 길목부터 막아요.</span><small data-edit>보이지 않는 곳까지 세스코가 확인해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[해충방제 솔루션] 해충 방제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0E8F4A;--mbg:#E8F6EE;--ml:#2FA86A"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Food</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>오래 쓴 기름은 산패돼 독성물질까지 생겨요!</div><div class="hl"><span data-edit>산가 측정기로 튀김유를 재서<br>산가 1.0 이하로 관리해요.</span><small data-edit>법적 기준 3.0보다 훨씬 깐깐한,<br>갓 짠 기름 수준이에요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[식품안전 솔루션] 화이트 위생진단 안심 · 연 2회 방문</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>MyLab</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>식당 주방의 찌든 기름때를 연구해 만든 세정제예요.</div><div class="hl"><span data-edit>화구와 벽에 눌어붙은 기름에 기름때세정제 파워를 써요.</span><small data-edit>그릇과 조리도구는 마스터 주방세제로 닦고, 바닥과 배수구는 마스터 락스로 살균해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[마이랩] 마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Cleaning</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>후드에 쌓인 기름때는<br>발암물질이자 화재 원인!</div><div class="hl"><span data-edit>후드부터 배기 덕트까지<br>월 1회 전문 클리닝으로 걷어내요.</span><small data-edit>안 보이는 곳도 깨끗하게 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[전문클리닝 솔루션] 후드·간택기·주방 바닥 등</span><i class=draft-memo>적용 설비 확인</i></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div></div>
+<div class="swbar"><button type="button" class="swnav" data-dir="-1" aria-label="이전 카드">‹</button><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><button type="button" class="swnav" data-dir="1" aria-label="다음 카드">›</button></div>
+<div class="hcsum draft-ph">체크 완료 여부·점검일·위생 등급은 실데이터 연동 후 표시</div>
+<div class="tools-wrap in-hc"><div class="tv-b"><div class="bh"><span class="lg"><i class="lgchk">✓</i></span><div><b>세스코 전문 위생 측정</b><small data-edit>이 업종에서 꼭 봐야 할 두 가지를 수치로 확인해요.</small></div></div><div class="gg"><button type="button" class="g on" data-test="0" aria-pressed="true"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">튀김 기름 상태<small>산가 측정</small></div></button><button type="button" class="g" data-test="1" aria-pressed="false"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">칼·도마 청결<small>칼·도마 ATP 측정</small></div></button></div><div class="bd"><div class="bp on" data-result="0"><p class="be" data-edit>튀김 요리에 쓰는 기름의 산가를 측정해요.</p><div class="bxw"><p class="bx" data-edit>식품접객업소 튀김 기름의 법정 기준은 산가 3.0 이하예요(식품의 기준 및 규격). 산가는 기름이 산화되면서 생기는 유리지방산의 양을 나타내는 수치로, 기름을 오래 쓸수록 높아져요. 정확히는 기름 1g 속 유리지방산을 중화하는 데 드는 수산화칼륨의 양(mg)이에요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div><div class="bp" data-result="1"><p class="be" data-edit>고기와 채소, 해물을 써는 칼과 도마를 ATP로 측정해요.</p><div class="bxw"><p class="bx" data-edit>씻은 뒤에도 표면에 음식물 찌꺼기나 미생물이 남아 있으면 ATP라는 물질이 검출돼요. ATP는 살아 있는 세포가 에너지를 쓸 때 필요한 물질이에요. 칼과 도마를 면봉으로 닦아 시약에 넣으면 ATP가 빛을 내고, 측정기가 그 빛의 세기를 RLU라는 숫자로 읽어요. 숫자가 낮을수록 깨끗하게 씻겼다는 뜻이에요. 결과는 30초면 나와요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div></div></div></div></div>
+<div class="dp">
+<div class="hr"><div class="pho">사진 자리 · 화구·매장 전경</div><div class="ov"><span class="lab">세스코와 함께하는 위생 관리</span><h1 data-edit>튀김 기름의 산가까지<br>측정하는 중식당</h1><div class="sub">중식당</div></div></div>
+<div class="sec"><span class="lab">ABOUT</span><h2 data-edit>불이 센 만큼<br>기름을 더 살펴요</h2><p data-edit>튀김 기름은 세스코 식품안전 진단 때 산가를 재요. 후드와 화구, 바닥에 쌓인 기름때는 저희 손으로 다 닦기 어려워서 전문클리닝에 맡기고요.</p><div class="strip"><div><b>해충방제</b><span>유입 경로 관리</span></div><div><b>식품안전 진단</b><span>연 2회 방문</span></div><div><b>마이랩</b><span>세제·기름때세정제</span></div><div><b>전문클리닝</b><span>후드·간택기·주방 바닥 등</span></div></div></div>
+<div class="sec alt" style="padding-bottom:10px"><span class="lab">POINT</span><h2>이 매장이 특히<br>신경 쓰는 세 가지</h2></div>
+<div class="pt"><div class="pho">사진 자리 · 튀김 솥·기름</div><div class="tx"><div class="num">POINT 01</div><h3 data-edit>튀김 기름은<br>산가로 확인받아요</h3><p data-edit>기름은 색과 냄새를 보고 갈지만 눈으로 보는 데는 한계가 있더라고요. 세스코 진단 때 산가를 재서 법정 기준 안인지 확인받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt alt"><div class="pho">사진 자리 · 후드·화구·주방 바닥</div><div class="tx"><div class="num">POINT 02</div><h3 data-edit>주방 바닥까지<br>전문클리닝을 받아요</h3><p data-edit>볶다 보면 기름이 바닥까지 튀어요. 저희가 닦는 걸로는 모자라서 후드와 화구, 바닥은 전문클리닝에 맡겨요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt"><div class="pho">사진 자리 · 칼·도마</div><div class="tx"><div class="num">POINT 03</div><h3 data-edit>칼과 도마는<br>재료별로 나눠 써요</h3><p data-edit>고기 써는 도마와 채소 써는 도마를 따로 둬요. 씻은 뒤에도 오염이 남았는지는 ATP 측정으로 확인받아요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div>
+<div style="height:8px"></div>
+<div class="rep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div class="t">위생점검 리포트<small>세스코 현장 측정·서명 원본</small></div><a class="btn sec" href="#">원본 보기</a></div>
+<p class="fine2">측정값은 점검일 기준이고, 다음 진단 때 새로 바뀌어요. 관리 포인트는 사장님이 알려 주신 내용이라 세스코 측정 결과와 따로 표시해요.</p>
+</div></div>
+<div class="place" data-panel="place" hidden><div class="pl-sec cesco"><div class="pl-t">세스코가 확인한 장소 정보<small>등록 및 현장 확인 후 실제 편의·공간 정보가 표시됩니다.</small></div><div class="tiles"><div class="tile"><span class="ic">🏠</span><b>매장 공간</b></div><div class="tile"><span class="ic">🕒</span><b>이용 정보</b></div><div class="tile"><span class="ic">🛋️</span><b>편의 정보</b></div></div></div></div>
+<div class="actions"><div class="ico">전화</div><div class="ico">저장</div><div class="cta">이 매장 위생 점검 알림 받기</div></div>
+</div></figure>
+<figure class="draft-page" id="meat"><figcaption>육류전문점 상세페이지 <small>FS 적용 사업장 · 상세형(C)</small></figcaption><div class="phone">
+<div class="appbar"><button class="back" aria-label="뒤로 가기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t">육류 전문점</div></div>
+<div class="head"><div class="pho2">사진 자리 · 고기 보관·매장 전경</div><div class="nm" style="margin-top:12px"><span class="cat">육류전문점</span></div><div class="nm"><h2>육류 전문점</h2></div><div class="rv"><b>리뷰</b><span class="draft-ph">등록 정보 연동</span></div></div>
+<div class="body" style="padding-bottom:4px;background:#fff"><div class="wai"><div class="wai-t"><span class="sp">✨</span>위쳌 AI<span class="inf">i</span></div><p class="wai-i" data-edit>생고기는 온도에 따라 신선도가 달라질 수 있어요.<br>그래서 고기 보관 온도와 주방 위생을 더 꼼꼼하게 관리해요.</p><ul><li><span class="em">✅</span><span data-edit>고기 냉장고는 -2~10℃ 기준에 맞는지 온도를 재요.</span></li><li><span class="em">✅</span><span data-edit>생고기를 써는 칼과 도마는 ATP 측정으로 표면 오염도를 확인해요.</span></li><li><span class="em">✅</span><span data-edit>후드와 냉장·냉동고, 주방 바닥은 정기 전문 클리닝으로 관리해요.</span></li></ul><div class="wai-h">매장정보</div><ul><li><span class="em">👶</span><span data-edit>유아의자가 있어서 아이가 편안하게 앉을 수 있어요.</span></li><li><span class="em">👥</span><span data-edit>단체석이 있어서 모임이나 회식도 할 수 있어요.</span></li><li><span class="em">🚻</span><span data-edit>매장 내부에 남녀 구분된 화장실이 있어요.</span></li></ul><div class="wai-h">리뷰 한눈에</div><ul><li><span class="em">✅</span><span data-edit>고기가 신선하고 잡내가 안 나요.</span></li><li><span class="em">✅</span><span data-edit>불판을 자주 갈아 줘요.</span></li><li><span class="em">✅</span><span data-edit>반찬이 깔끔하고 금방 채워 줘요.</span></li></ul></div><div class="binfo"><div class="bi"><span class="ic">📍</span><span class="draft-ph">주소 · 등록 정보 연동</span><b>복사 · 길찾기</b></div><div class="bi"><span class="ic">🕒</span><span class="draft-ph">영업시간 · 등록 정보 연동</span></div><div class="bi"><span class="ic">📞</span><span class="draft-ph">전화 · 등록 정보 연동</span><b>복사</b></div><div class="bi"><span class="ic">💳</span><span class="draft-ph">결제·편의 정보 연동</span></div></div></div>
+<div class="tabs2" role="tablist"><button class="on" data-tab="hy" role="tab" aria-selected="true">위생정보</button><button data-tab="place" role="tab" aria-selected="false">장소정보</button></div>
+<div data-panel="hy"><div class="hc">
+<div class="sh3">세스코 위생 관리 항목<small>세스코 솔루션을 받는 항목</small></div>
+<div class="sw" tabindex="0"><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>IPM</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>기름과 음식물 냄새는<br>바퀴벌레와 파리를 불러요!</div><div class="hl"><span data-edit>월 1회 이상 전문 방제로 점검하고<br>해충이 들어오는 길목부터 막아요.</span><small data-edit>보이지 않는 곳까지 세스코가 확인해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[해충방제 솔루션] 해충 방제</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0E8F4A;--mbg:#E8F6EE;--ml:#2FA86A"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Food</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>닦아도 남는 기름막은 세균의 보금자리!</div><div class="hl"><span data-edit>고온 세척·살균으로<br>오염도 200RLU 이하,</span><small data-edit>식품 공장 권장 수준으로 위생을 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[식품안전 솔루션] 화이트 위생진단 안심 · 연 2회 방문</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>MyLab</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>마이랩은 400명 연구원이 수천 번 테스트해 만들어요.</div><div class="hl"><span data-edit>불 주변에 튄 고기 기름은 기름때세정제 파워로 닦아요.</span><small data-edit>설거지에는 마스터 주방세제를 쓰고, 마스터 락스로 바닥과 배수구를 살균해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[마이랩] 마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</span></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div><div class="swc" style="--mc:#0072CE;--mbg:#EAF3FC;--ml:#2F7CE8"><div class="swin"><div class="swt"><span class="logo"><b>CESCO</b><i>Cleaning</i></span><span class="stamp"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="22" cy="22" r="20" fill="none" stroke="#8FA3BF" stroke-width="1.4"/><circle cx="22" cy="22" r="15" fill="none" stroke="#8FA3BF" stroke-width=".8"/><text x="22" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CESCO</text><text x="22" y="28" text-anchor="middle" font-size="6.5" font-weight="800" fill="#6F86A6">CHECK</text></svg></span></div><div class="hk" data-edit>기름때 쌓이는 주방 바닥과 벽!</div><div class="hl"><span data-edit>조리대·바닥·벽면까지<br>하루 1회 이상 집중 세척해요.</span><small data-edit>안 보이는 곳도 깨끗하게 관리해요.</small></div><div class="ck"><span class="bx"></span><span><span data-edit>[전문클리닝 솔루션] 후드·냉장·냉동고·주방 바닥</span><i class=draft-memo>적용 설비 확인</i></span></div><div class="dt">최근 점검일 : <span class="draft-ph">데이터 연동</span></div><div class="rp">ⓘ 점검 리포트 보기</div></div></div></div>
+<div class="swbar"><button type="button" class="swnav" data-dir="-1" aria-label="이전 카드">‹</button><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><button type="button" class="swnav" data-dir="1" aria-label="다음 카드">›</button></div>
+<div class="hcsum draft-ph">체크 완료 여부·점검일·위생 등급은 실데이터 연동 후 표시</div>
+<div class="tools-wrap in-hc"><div class="tv-b"><div class="bh"><span class="lg"><i class="lgchk">✓</i></span><div><b>세스코 전문 위생 측정</b><small data-edit>이 업종에서 꼭 봐야 할 두 가지를 수치로 확인해요.</small></div></div><div class="gg"><button type="button" class="g on" data-test="0" aria-pressed="true"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">칼·도마 청결<small>칼·도마 ATP 측정</small></div></button><button type="button" class="g" data-test="1" aria-pressed="false"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M16 56 A44 44 0 0 1 104 56" fill="none" stroke="#DFE6ED" stroke-width="10" stroke-linecap="round"/><text x="60" y="44" text-anchor="middle" font-size="10" fill="#8493A5">측정값</text></svg><span class="gv ph">결과 연동</span><div class="gk">냉장·냉동고 온도<small>냉장·냉동고 온도 측정</small></div></button></div><div class="bd"><div class="bp on" data-result="0"><p class="be" data-edit>생고기가 닿는 칼과 도마에 오염이 남았는지 측정해요.</p><div class="bxw"><p class="bx" data-edit>씻은 뒤에도 표면에 음식물 찌꺼기나 미생물이 남아 있으면 ATP라는 물질이 검출돼요. ATP는 살아 있는 세포가 에너지를 쓸 때 필요한 물질이에요. 칼과 도마를 면봉으로 닦아 시약에 넣으면 ATP가 빛을 내고, 측정기가 그 빛의 세기를 RLU라는 숫자로 읽어요. 숫자가 낮을수록 깨끗하게 씻겼다는 뜻이에요. 결과는 30초면 나와요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div><div class="bp" data-result="1"><p class="be" data-edit>고기를 넣어 둔 곳의 실제 온도를 재요.</p><div class="bxw"><p class="bx" data-edit>식육의 법정 보관 온도는 냉장 -2~10℃, 냉동 -18℃ 이하예요. 닭고기와 다진 고기는 냉장 -2~5℃로 더 낮아요(식품의 기준 및 규격). 세스코 식품안전 진단은 보관 온도를 실측해요. 온도계로 직접 잰 값을 기준과 비교해요.</p><button type="button" class="bxm">자세히 보기</button></div><div class="bdt draft-ph">점검일·측정값·기준 판정은 실제 결과 연동 후 표시</div></div></div></div></div></div>
+<div class="dp">
+<div class="hr"><div class="pho">사진 자리 · 고기 보관·매장 전경</div><div class="ov"><span class="lab">세스코와 함께하는 위생 관리</span><h1 data-edit>고기 보관 온도부터<br>칼·도마까지 살피는 고깃집</h1><div class="sub">육류 전문점</div></div></div>
+<div class="sec"><span class="lab">ABOUT</span><h2 data-edit>고기는 온도로<br>먹는 거예요</h2><p data-edit>고기 냉장고 온도는 저희도 수시로 봐요. 세스코 식품안전 진단 때는 온도계로 한 번 더 재서 기준 안인지 확인받고, 생고기를 써는 칼과 도마의 오염도도 측정해요.</p><div class="strip"><div><b>해충방제</b><span>유입 경로 관리</span></div><div><b>식품안전 진단</b><span>연 2회 방문</span></div><div><b>마이랩</b><span>세제·기름때세정제</span></div><div><b>전문클리닝</b><span>후드·냉장고·주방 바닥</span></div></div></div>
+<div class="sec alt" style="padding-bottom:10px"><span class="lab">POINT</span><h2>이 매장이 특히<br>신경 쓰는 세 가지</h2></div>
+<div class="pt"><div class="pho">사진 자리 · 고기 냉장고</div><div class="tx"><div class="num">POINT 01</div><h3 data-edit>고기 냉장고 온도를<br>수시로 확인해요</h3><p data-edit>고기 냉장고 온도를 정해 두고 하루에도 몇 번씩 확인해요. 세스코 진단 때는 온도계로 직접 재서 수치를 한 번 더 봐요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt alt"><div class="pho">사진 자리 · 칼·도마</div><div class="tx"><div class="num">POINT 02</div><h3 data-edit>생고기 칼과 도마는<br>따로 써요</h3><p data-edit>생고기 써는 칼과 도마는 익힌 음식에 쓰는 것과 따로 둬요. 씻은 뒤 상태는 ATP 측정 결과로 확인해요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div><div class="pt"><div class="pho">사진 자리 · 냉장고 안쪽·후드</div><div class="tx"><div class="num">POINT 03</div><h3 data-edit>냉장고 안쪽까지<br>전문클리닝을 받아요</h3><p data-edit>냉장고 안쪽은 고기를 다 빼야 닦을 수 있어서 자주 못 하게 되더라고요. 그래서 후드, 주방 바닥과 함께 전문클리닝에 맡겨요.</p><div class="fx"><i><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>사업주 등록 정보 · 예시</div></div></div>
+<div style="height:8px"></div>
+<div class="rep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div class="t">위생점검 리포트<small>세스코 현장 측정·서명 원본</small></div><a class="btn sec" href="#">원본 보기</a></div>
+<p class="fine2">측정값은 점검일 기준이고, 다음 진단 때 새로 바뀌어요. 관리 포인트는 사장님이 알려 주신 내용이라 세스코 측정 결과와 따로 표시해요.</p>
+</div></div>
+<div class="place" data-panel="place" hidden><div class="pl-sec cesco"><div class="pl-t">세스코가 확인한 장소 정보<small>등록 및 현장 확인 후 실제 편의·공간 정보가 표시됩니다.</small></div><div class="tiles"><div class="tile"><span class="ic">🏠</span><b>매장 공간</b></div><div class="tile"><span class="ic">🕒</span><b>이용 정보</b></div><div class="tile"><span class="ic">🛋️</span><b>편의 정보</b></div></div></div></div>
+<div class="actions"><div class="ico">전화</div><div class="ico">저장</div><div class="cta">이 매장 위생 점검 알림 받기</div></div>
+</div></figure>
+</div><aside class="draft-notes"><h2>검토 및 운영 기준</h2><ul><li>고객사 제공 FS 솔루션 매칭 기준: 6개 업종 모두 해충방제 + 화이트 위생진단 안심(연 2회) + 마이랩 사용 + 전문클리닝을 기본 전제로 구성. 치킨집 페이지는 매칭표의 "치킨/피자/햄버거 용" 구성.</li><li>전문클리닝의 실제 적용 설비, 마이랩 제품의 실제 사용 여부 및 용도는 개별 매장의 계약·운영 정보 확인 후 노출.</li><li>위생 관리 항목 카드의 체크 완료 상태, 점검일, 위생 등급, 실측값 및 판정과 리포트 번호는 실제 데이터 연동 후 표시. 가상의 점검 결과를 입력하지 않음.</li><li>위쳌 AI는 앱 체험판(11/18 보고본)의 구성과 문구 기준. 치킨집은 체험판 원문, 나머지 업종은 같은 형식으로 작성. 매장정보와 리뷰 한눈에는 예시이며 실제 등록 정보·리뷰 연동 후 교체.</li><li>위생 관리 항목 카드는 위생정보 개선안(10/23 전달본, 12/17 디자인 시안) 2안과 앱 체험판 치킨집 카드 문구 기준. 마이랩 카드, 카페·디저트의 식품안전·전문클리닝 카드는 해당 문구가 없어 FS 구성에 맞춰 작성.</li><li>카드의 산가 1.0 이하, 해충방제 월 1회 이상, 후드 클리닝 월 1회는 앱 체험판 초안의 수치로 세스코 확인 필요. 위쳌 AI와 전문 측정 영역의 수치는 법정 기준.</li><li>ATP는 표면의 잔류 오염 정도를 확인하는 지표로 설명하며 특정 세균 수나 식중독 안전 판정으로 해석하지 않음.</li><li>ABOUT과 POINT는 사업주 등록 문안 예시(사장님 말투). 실측 정보와 구분되며 사업주의 실제 관리 여부 확인 후 사용. 실제 매장 사진·위치·리뷰·등록 기능은 원본 앱에서 연동.</li></ul>
+<h3>업종별 FS 구성 (12/17 고객사 매칭표)</h3><div class="tw"><table class="cmp"><tr><th>업종</th><th>마이랩</th><th>전문클리닝</th><th>전문 측정</th></tr><tr><td>카페·디저트</td><td>마스터 주방세제 · 마스터 배수관세정제 · 곡물발효 살균소독제</td><td>제빙기 · 쇼케이스 등</td><td>얼음 미생물 검사 · 제빙기 ATP 측정</td></tr><tr><td>치킨·피자·햄버거</td><td>마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</td><td>후드 · 그릴 · 튀김기 등</td><td>산가 측정 · 칼·도마 ATP 측정</td></tr><tr><td>한식당</td><td>마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</td><td>후드 · 간택기 등</td><td>칼·도마 ATP 측정 · 냉장·냉동고 온도 측정</td></tr><tr><td>일식당</td><td>마스터 주방세제 · 마스터 락스 · 곡물발효 살균소독제</td><td>후드 · 오븐기 · 튀김기 등</td><td>칼·도마 ATP 측정 · 냉장·냉동고 온도 측정</td></tr><tr><td>중식당</td><td>마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</td><td>후드 · 간택기 · 주방 바닥 등</td><td>산가 측정 · 칼·도마 ATP 측정</td></tr><tr><td>육류전문점</td><td>마스터 주방세제 · 마스터 락스 · 기름때세정제 파워</td><td>후드 · 냉장·냉동고 · 주방 바닥</td><td>칼·도마 ATP 측정 · 냉장·냉동고 온도 측정</td></tr></table></div></aside>
+<aside class="draft-notes" id="draft-src"><h2>수치 출처</h2><div class="tw"><table class="src"><tr><th>문구에 쓴 수치·사실</th><th>쓰인 곳</th><th>출처</th></tr><tr><td>식용얼음 세균수 1mL당 1,000 이하, 대장균·살모넬라 250mL에서 불검출</td><td>카페</td><td>식품의 기준 및 규격(식품접객업소의 조리식품 등에 대한 기준), 식약처 법령해석 「식용얼음 실험법」(2026-03-30)</td></tr><tr><td>튀김 기름 산가 3.0 이하, 산가의 뜻</td><td>치킨집 · 중식당</td><td>식품의 기준 및 규격, <a href="https://www.kca.go.kr/webzine/board/view?div=kca_2301&linkId=494&menuId=MENU00307">한국소비자원 프랜차이즈 치킨 조사</a></td></tr><tr><td>냉장 0~10℃, 냉동 -18℃ 이하. 식육 냉장 -2~10℃, 닭고기·다진 고기 -2~5℃</td><td>한식당 · 일식당 · 육류전문점</td><td>식품의 기준 및 규격(보존 및 유통기준)</td></tr><tr><td>ATP 측정 결과 30초, 보관 온도 실측</td><td>전문 측정</td><td>세스코 외식업 식품안전 솔루션 소개자료(2023 Ver.2)의 ATP 표면청결도 측정, 7대 식품안전 관리항목</td></tr><tr><td>오염도 200RLU 이하(식품 공장 권장 기준)</td><td>한식당 · 일식당 · 육류전문점</td><td>위생정보 개선안(10/23 전달본)의 세스코 위생포인트 원문과 2안 문구</td></tr><tr><td>수산물 0~5℃ 저온 보관</td><td>일식당</td><td>위생정보 개선안(10/23 전달본)의 세스코 위생포인트 원문</td></tr><tr><td>조리대·바닥·벽면 하루 1회 이상 세척</td><td>육류전문점</td><td>위생정보 개선안(10/23 전달본) 고기집 2안</td></tr><tr><td>산가 1.0 이하</td><td>치킨집 · 중식당</td><td>앱 체험판 치킨집 카드(11/18 보고본). 세스코 확인 필요</td></tr><tr><td>후드·배기 덕트 월 1회 클리닝</td><td>치킨집 · 한식당 · 일식당 · 중식당</td><td>앱 체험판 치킨집 카드(11/18 보고본). 주기는 세스코 확인 필요</td></tr><tr><td>ATP와 RLU의 뜻</td><td>전문 측정</td><td><a href="https://www.nias.go.kr/front/soboarddown.do?boardSeqNum=3560&cmCode=M090814150850297&fileSeqNum=2491">농촌진흥청 보도자료(2019-07-17) 참고자료</a></td></tr><tr><td>식품안전 3,021가지 기준</td><td>카페</td><td><a href="https://www.cesco.co.kr/solution/service/food">세스코 식품안전 솔루션</a></td></tr><tr><td>당 성분이 많은 식재료를 쓰는 카페의 초파리·파리 발생</td><td>카페</td><td>12/17 고객사 메일의 카페 공간 POP 예시</td></tr><tr><td>해충방제 월 1회 이상 점검, 유입 길목 차단</td><td>해충방제 카드 전체</td><td>앱 체험판 치킨집 카드(11/18 보고본). 방문 주기는 세스코 확인 필요</td></tr><tr><td>세스코 과학연구소, 120만 개 주방, 연구원 400명과 수천 번의 기능 테스트, 업장용 마스터 제품군</td><td>마이랩 카드 전체</td><td><a href="https://www.cesco.co.kr/solution/service/mylab">세스코 마이랩</a></td></tr><tr><td>곡물발효 살균소독제: 식품첨가물 100%, 곡물 발효 주정, 도마·수세미 사용</td><td>카페 · 일식당</td><td>세스코몰 상품 페이지(곡물발효 살균소독제 500ml)</td></tr><tr><td>마스터 주방세제: 기름기와 눌어붙은 음식물</td><td>한식당</td><td><a href="https://www.ilovepcbang.com/news/articleView.html?idxno=103678">마이랩 마스터 출시 기사(2024-03-13)</a></td></tr><tr><td>식품 접촉·비접촉 구역 구분, 세정제와 세척제 구분</td><td>카페</td><td><a href="https://www.cesco.co.kr/solution/service/ihm">세스코 전문클리닝 솔루션</a></td></tr><tr><td>제빙기 내부 부품 분해 세척, 얼음주걱 하루 1회 이상 세척·소독</td><td>카페</td><td><a href="https://www.korea.kr/news/healthView.do?newsId=148931632">식약처 제빙기 위생관리 안내서(정책브리핑)</a></td></tr></table></div></aside>
+</main><script>
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+let editing=false;
+const edit=q('#draft-edit');
+function setEdit(v){editing=v;document.body.classList.toggle('draft-edit',v);edit.setAttribute('aria-pressed',String(v));edit.textContent=v?'문구 편집 완료':'문구 직접 편집';qa('[data-edit]').forEach(el=>{if(v)el.setAttribute('contenteditable','plaintext-only');else el.removeAttribute('contenteditable')})}
+edit.addEventListener('click',()=>setEdit(!editing));
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+qa('.draft-page').forEach(page=>{
+ const sc=q('.sw',page), cards=qa('.swc',page), dots=qa('.dots i',page);
+ function show(n){n=Math.max(0,Math.min(cards.length-1,n));sc.scrollTo({left:cards[n].offsetLeft-sc.offsetLeft-(sc.clientWidth-cards[n].offsetWidth)/2,behavior:'smooth'})}
+ function active(){const center=sc.getBoundingClientRect().left+sc.clientWidth/2;return cards.map(c=>Math.abs(c.getBoundingClientRect().left+c.offsetWidth/2-center)).reduce((a,b,i,arr)=>b<arr[a]?i:a,0)}
+ sc.addEventListener('scroll',()=>dots.forEach((d,i)=>d.classList.toggle('on',i===active())));
+ qa('[data-dir]',page).forEach(b=>b.addEventListener('click',()=>show(active()+Number(b.dataset.dir))));
+ dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+ /* 체험판과 같이 옆 카드를 누르면 그 카드로, 가운데 카드를 누르면 다음 카드로 (편집 중에는 끔) */
+ cards.forEach((c,i)=>c.addEventListener('click',()=>{if(!editing)show(i===active()?i+1:i)}));
+ qa('.bxm',page).forEach(b=>b.addEventListener('click',()=>{const o=b.closest('.bxw').classList.toggle('open');b.textContent=o?'접기':'자세히 보기'}));
+ qa('[data-test]',page).forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.test;qa('[data-test]',page).forEach(x=>{x.classList.toggle('on',x.dataset.test===n);x.setAttribute('aria-pressed',String(x.dataset.test===n))});qa('[data-result]',page).forEach(x=>x.classList.toggle('on',x.dataset.result===n))}));
+ qa('[data-tab]',page).forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.tab;qa('[data-tab]',page).forEach(x=>{x.classList.toggle('on',x.dataset.tab===n);x.setAttribute('aria-selected',String(x.dataset.tab===n))});qa('[data-panel]',page).forEach(x=>x.hidden=x.dataset.panel!==n)}));
+});
+q('#draft-copy').addEventListener('click',async()=>{const txt=qa('.draft-page').map(page=>q('figcaption',page).innerText+'\n'+qa('[data-edit]',page).map(x=>x.innerText).join('\n\n')).join('\n\n────────\n\n');try{await navigator.clipboard.writeText(txt);q('#draft-status').textContent='문안이 복사됐습니다.'}catch{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();q('#draft-status').textContent='복사 명령을 실행했습니다.'}});
+q('#draft-save').addEventListener('click',()=>{setEdit(false);const root=document.documentElement.cloneNode(true);root.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));root.querySelector('#draft-status').textContent='';const u=URL.createObjectURL(new Blob(['<!doctype html>\n'+root.outerHTML],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='세스코_위쳌_FS_사업장상세페이지_6업종_편집본.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)});
+</script></body></html>
