@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FS 업종별 특화 진단 공간 POP 초안</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#111;--ink2:#444;--ink3:#777;--line:#e3e3e3;--soft:#f5f7fa;--blue:#0072CE;--navy:#1d2b4f;--magenta:#C2185B;--violet:#7E6BC4;--amber:#b35c00;--amber-soft:#fff4e5;--green:#1b7f3b;--green-soft:#e8f5ec}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.65;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:44px 24px 80px}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:24px}
+.kicker{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:6px}
+h1{font-size:26px;margin:0 0 8px;font-weight:800;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--ink2);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:19px;margin:40px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:800;display:flex;gap:10px;align-items:baseline}
+h2 .num{color:var(--blue);font-size:14px;min-width:2ch}
+h3{font-size:15.5px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 10px}
+.lead{font-size:16px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:13px;color:var(--ink2);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+.tag.b{background:#e6f1fb;color:var(--blue)}.tag.a{background:var(--amber-soft);color:var(--amber)}.tag.g{background:var(--green-soft);color:var(--green)}.tag.k{background:#eee;color:var(--ink2)}
+.box{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;background:var(--soft);padding:12px 16px;margin:12px 0}
+.box.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+.small{font-size:13px;color:var(--ink2)}
+code{font-family:inherit;background:#f1f1f1;padding:1px 5px;border-radius:3px;font-size:13px}
+
+/* ---- POP 카드: 실제 mm 치수 ---- */
+.board{display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-start;margin:14px 0 6px}
+.popwrap{display:flex;flex-direction:column;gap:8px}
+.poplabel{font-size:12.5px;color:var(--ink2)}
+.poplabel b{color:var(--ink)}
+.pop{position:relative;background:#fff;border:1px solid #cfd4da;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:4.5mm 5mm 4mm 5mm;display:flex;flex-direction:column;justify-content:space-between;border-radius:3mm 3mm 3mm 0;overflow:hidden}
+.pop.cut{border-radius:3mm 3mm 3mm 0}
+.pop .lockup{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pop .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em;line-height:1}
+.pop .brand .c{font-size:1em}
+.pop .brand .sub{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:600;margin-left:.3em}
+.pop .icon{width:5mm;height:5mm;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:2.6mm;font-weight:800;flex:none}
+.pop .sci{font-size:2.9mm;font-weight:600;color:var(--ink2);margin-top:1.2mm}
+.pop .head{font-weight:800;line-height:1.22;letter-spacing:-.02em;margin-top:.6mm}
+.pop .head em{font-style:normal}
+.pop .note{font-size:2.1mm;line-height:1.35;color:#333;margin-top:1.6mm}
+.pop .sup{font-size:2.3mm;color:var(--ink2);margin-top:1.4mm;line-height:1.35}
+.pop .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.5mm}
+.pop .foot .tag2{font-size:2.1mm;color:var(--ink3)}
+.pop .foot .logo{font-family:Georgia,serif;font-weight:700;font-size:3.2mm;color:var(--blue)}
+/* 컬러스킴 */
+.pop.magenta{color:var(--navy)} .pop.magenta .brand .c,.pop.magenta .brand .sub,.pop.magenta .icon,.pop.magenta .head em{color:var(--magenta)}
+.pop.violet{color:var(--navy)} .pop.violet .brand .c,.pop.violet .brand .sub,.pop.violet .icon,.pop.violet .head em{color:var(--violet)}
+.pop.blue{color:var(--navy)} .pop.blue .brand .c,.pop.blue .brand .sub,.pop.blue .icon,.pop.blue .head em{color:var(--blue)}
+.pop.dark{background:#141414;color:#fff;border-color:#141414}
+.pop.dark .sci,.pop.dark .note,.pop.dark .sup{color:#ddd}
+/* 치수 */
+.s75{width:75mm;height:66mm}
+.s85{width:85mm;height:56mm}
+.s120{width:120mm;height:66mm}
+.s56{width:56mm;height:50mm}
+.s75 .brand{font-size:4.4mm}.s75 .head{font-size:5.6mm}
+.s85 .brand{font-size:3.6mm}.s85 .head{font-size:3.9mm}
+.s120 .brand{font-size:4.6mm}.s120 .head{font-size:6.2mm}
+.s56 .brand{font-size:3.4mm}.s56 .head{font-size:4.3mm}
+.rule{position:absolute;right:2mm;bottom:1mm;font-size:2mm;color:#bbb}
+.pos{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+@media print{.wrap{padding:0;max-width:none}h2{break-after:avoid}.board{break-inside:avoid}.noprint{display:none}}
+
+.pop.s85 .head{font-size:13.5px;line-height:1.42}.pop .foot{margin-top:0}.nav{font-size:13.5px;color:var(--ink2);margin:14px 0 0}.nav a{color:var(--blue);text-decoration:none}.box ol{margin:6px 0 0;padding-left:20px}.box li{margin:2px 0}.pop.long{width:118mm;height:auto;min-height:0;display:block;border-radius:3mm}.pop.long .sit{font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);margin:3mm 0 0;letter-spacing:-.01em;word-break:keep-all}.pop.long .ces{font-size:14.5px;line-height:1.5;font-weight:800;color:var(--blue);margin:2mm 0 0;letter-spacing:-.02em;word-break:keep-all}.pop.violet.long .ces{color:var(--violet)}.pop.long .foot{margin-top:3mm}.pop.long .top{font-size:12px;line-height:1.45;color:var(--ink);margin:3mm 0 0;padding-bottom:2.6mm;border-bottom:1px solid #222;letter-spacing:-.01em}.pop.long .top b{font-weight:800}.pop.long.apt{width:92mm}.pop.long .ces.big{font-size:19px;line-height:1.3}.pop.long .chk{list-style:none;margin:3mm 0 0;padding:0;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:500}.pop.long .chk li{padding-left:1.3em;text-indent:-1.3em;margin-top:1mm}.pop.long .chk li::before{content:'✓ '}.subl{margin:18px 0 0;color:var(--ink3)}.pop.long .cau{font-size:10.5px;color:var(--ink3);background:var(--soft);margin:3mm 0 0;padding:1.4mm 2mm}.box.how ol{margin:6px 0 0;padding-left:20px}@media print{.nav{display:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">세스코 제품 POP 가이드 v.4 준용 · 공간 부착용 POP · 업종 공통용</div>
+  <h1>FS 업종별 특화 진단 공간 POP 초안</h1>
+  <div class="meta"><span><b>작성</b> 2026-12-23</span><span><b>기준</b> 덕평자연휴게소 공간 POP 12/18 전달본 형식</span><span><b>받은 자료</b> 12/17 이숙현 팀장님 메일 (FS 상품 기준 WeCheck 사업장 상세페이지 기획 + 공간 POP 기획)</span></div>
+</header>
+
+<p class="lead">12/17 메일의 6개 업종 구성표 기준 초안입니다. 업종마다 한 지면이고, 그 업종의 진단 항목 2개를 한 카드에 담았습니다. 공통용이라 상호와 브랜드 로고는 없습니다.</p>
+
+<div class="box amber"><b>확인이 필요한 것</b>
+<ol>
+<li>서비스명. 카드에는 홈페이지 명칭인 "세스코 식품안전 솔루션"을 썼습니다. 구성표의 상품명은 "화이트 위생진단 안심"입니다. 방문객 지면에 어느 이름을 쓸지 정해야 합니다.</li>
+<li>맨 위 문장. 예시의 상호 자리를 "이 매장은"으로 옮겼습니다. 공통용에도 이 문장을 두는지, FS 상품 매장에 "토탈 위생케어 솔루션" 명칭을 쓰는지 봐야 합니다.</li>
+<li>얼음 미생물 검사. 구성표에는 항목명만 있습니다. 검사하는 균의 종류와 검사 방식(현장, 시험분석연구원)을 받으면 문장에 넣을 수 있습니다.</li>
+<li>"30초 만에 수치로 확인". 외식업 소개자료(2023 Ver.2)의 ATP 표면청결도 측정 설명입니다. 지금 쓰는 장비에도 맞는지 봐야 합니다.</li>
+<li>"산가 3.0 이하". 식약처 기준(사용 중인 튀김용 유지)의 숫자입니다. 세스코 진단 기준과 같은지, 카드에 숫자를 써도 되는지 봐야 합니다.</li>
+<li>"칼·도마 용도별 구분 사용", "보관 방법 진단". 외식업 소개자료의 위생진단 항목입니다. 화이트 위생진단 안심의 진단 범위에 들어가는지 봐야 합니다.</li>
+<li>업종의 특성 문장(제빙기 오염, 기름 산패, 보관 온도)은 일반적인 사실로 썼습니다. 업종별 진단 근거 자료가 있으면 그 표현으로 바꾸겠습니다.</li>
+<li>"세균", "산패", "오염" 같은 말을 방문객 지면에 그대로 써도 되는지.</li>
+</ol></div>
+
+<p class="nav"><a href="#cafe">카페·디저트</a> › <a href="#fried">치킨·피자·햄버거</a> › <a href="#korean">한식당</a> › <a href="#japanese">일식당</a> › <a href="#chinese">중식당</a> › <a href="#meat">육류전문점</a></p>
+
+<h2 id="cafe"><span class="num">01</span>카페·디저트</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션 (구성표 상품명: 화이트 위생진단 안심)<br>받은 기획안: Testing: 얼음 미생물 검사 / 제빙기 ATP 측정</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">얼음 사용량이 많은 카페,<br>제빙기가 오염되면 얼음에서도 세균이 검출될 수 있습니다.</p>
+        <p class="ces">이곳은 제빙기 표면의 오염도를 수치로 측정하고<br>얼음의 미생물까지 검사하는<br>세스코 식품안전 솔루션으로 관리 중입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">아이스 음료를 찾는 분이 많은 카페,<br>제빙기가 오염되면 얼음에서도 세균이 검출될 수 있습니다.</p>
+        <p class="ces">이곳은 제빙기 표면의 오염도를 수치로 측정하고<br>얼음의 미생물까지 검사하는<br>세스코 식품안전 솔루션으로 관리 중입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">시원하고 깨끗한 얼음,<br>마지막 한 모금까지 기분 좋게 드실 수 있도록<br>미생물까지 검사합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>얼음 미생물 검사, 제빙기 표면 청결도 측정</li><li>3,021가지 식품안전 관리 기준 적용</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="fried"><span class="num">02</span>치킨·피자·햄버거</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션 (구성표 상품명: 화이트 위생진단 안심)<br>받은 기획안: Testing: 산가 측정 / 칼도마 ATP 측정</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">튀김 메뉴가 많은 매장,<br>동일한 기름으로 여러 번 튀기면 산패될 수 있습니다.</p>
+        <p class="ces">이곳은 세스코 식품안전 솔루션으로<br>튀김 기름이 얼마나 산패했는지 산가를 측정하고,<br>칼과 도마에 남은 오염까지 수치로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">튀김 메뉴가 많은 매장,<br>기름을 갈지 않고 계속 쓰면 산패될 수 있습니다.</p>
+        <p class="ces">갓 튀긴 맛 그대로 즐기실 수 있도록<br>이곳은 세스코 식품안전 솔루션으로<br>튀김 기름이 얼마나 산패했는지 산가를 측정하고,<br>칼과 도마에 남은 오염까지 수치로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">매일 쓰는 튀김 기름,<br>산패 정도까지 측정합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>튀김 기름 산가 측정, 칼·도마 표면 청결도 측정</li><li>사용 중인 튀김 기름 산가 3.0 이하 기준</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="korean"><span class="num">03</span>한식당</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션 (구성표 상품명: 화이트 위생진단 안심)<br>받은 기획안: Testing: 칼도마 ATP 측정 / 냉장, 냉동고 온도 측정</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">반찬과 양념을 미리 만들어 두는 한식당은<br>식재료의 보관 온도 관리가 중요합니다.</p>
+        <p class="ces">이곳은 세스코 식품안전 솔루션으로<br>냉장·냉동고 속 실제 온도를 측정하고,<br>칼과 도마는 표면 청결도까지 수치로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">반찬과 양념을 미리 만들어 두는 한식당은<br>식재료의 보관 온도 관리가 중요합니다.</p>
+        <p class="ces">집밥처럼 편히 드실 수 있도록<br>이곳은 세스코 식품안전 솔루션으로<br>냉장·냉동고 속 실제 온도를 측정하고,<br>칼과 도마는 표면 청결도까지 수치로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">미리 만들어 두는 반찬, 신선하게 드실 수 있도록<br>냉장고 속 온도까지 측정합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>냉장·냉동고 온도 측정, 칼·도마 표면 청결도 측정</li><li>칼·도마 용도별 구분 사용 여부 진단</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="japanese"><span class="num">04</span>일식당</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션 (구성표 상품명: 화이트 위생진단 안심)<br>받은 기획안: Testing: 칼도마 ATP 측정 / 냉장, 냉동고 온도 측정</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">날생선을 손질해야 하는 메뉴가 많은 일식당은<br>칼과 도마를 통한 교차오염 관리가 중요합니다.</p>
+        <p class="ces">이곳은 칼과 도마의 표면 오염도를 30초 만에 수치로 확인하는<br>세스코 식품안전 솔루션이 적용되어 있습니다.<br>냉장·냉동고 속 실제 온도도 함께 측정합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">날것 그대로 드시는 메뉴가 많은 일식당은<br>칼과 도마를 통한 교차오염 관리가 중요합니다.</p>
+        <p class="ces">이곳은 칼과 도마의 표면 오염도를 30초 만에 수치로 확인하는<br>세스코 식품안전 솔루션이 적용되어 있습니다.<br>냉장·냉동고 속 실제 온도도 함께 측정합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">신선한 회와 초밥을 즐기실 수 있도록<br>칼과 도마의 청결도까지 측정합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>칼·도마 표면 청결도 측정, 냉장·냉동고 온도 측정</li><li>측정 결과는 30초 만에 수치로 확인</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="chinese"><span class="num">05</span>중식당</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션 (구성표 상품명: 화이트 위생진단 안심)<br>받은 기획안: Testing: 산가 측정 / 칼도마 ATP 측정</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">튀기고 볶는 요리가 많은 중식당은<br>조리에 쓰는 기름의 상태 관리가 중요합니다.</p>
+        <p class="ces">이곳은 오래된 기름을 쓰지 않는지 산가를 측정하고<br>칼과 도마의 청결 상태까지 수치로 확인하는<br>세스코 식품안전 솔루션으로 관리 중입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">튀기고 볶는 요리가 많은 중식당은<br>조리에 쓰는 기름의 상태 관리가 중요합니다.</p>
+        <p class="ces">이곳은 편히 식사하실 수 있도록<br>오래된 기름을 쓰지 않는지 산가를 측정하고<br>칼과 도마의 청결 상태까지 수치로 확인하는<br>세스코 식품안전 솔루션으로 관리 중입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">튀김과 볶음 요리가 많은 식당,<br>깨끗한 기름으로 조리한 요리를 드실 수 있도록<br>기름 상태까지 측정합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>튀김 기름 산가 측정, 칼·도마 표면 청결도 측정</li><li>오래된 기름 사용 여부 진단</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="meat"><span class="num">06</span>육류전문점</h2>
+<p class="small">서비스명: 세스코 식품안전 솔루션 (구성표 상품명: 화이트 위생진단 안심)<br>받은 기획안: Testing: 칼도마 ATP 측정 / 냉장, 냉동고 온도 측정</p>
+<div class="board">
+  <div class="popwrap">
+    <div class="poplabel"><b>1안</b> 카페 예시 형식 · 문제 → 솔루션</div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">생고기를 보관하고 손질하는 육류전문점은<br>보관 온도에 따라 고기의 신선도가 달라질 수 있습니다.</p>
+        <p class="ces">이곳은 냉장·냉동고 속 실제 온도와 보관 방법까지 진단하는<br>세스코 식품안전 솔루션이 적용되어 있습니다.<br>칼과 도마가 깨끗하게 세척되었는지도 수치로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>1안 다정한 버전</b></div>
+    <div class="pop blue s85 long">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">생고기를 직접 손질하는 육류전문점은<br>고기의 신선도를 지키는 보관 온도 관리가 중요합니다.</p>
+        <p class="ces">이곳은 냉장·냉동고 속 실제 온도와 보관 방법까지 진단하는<br>세스코 식품안전 솔루션이 적용되어 있습니다.<br>칼과 도마가 깨끗하게 세척되었는지도 수치로 확인합니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="popwrap">
+    <div class="poplabel"><b>2안</b> 아파트 커뮤니티 예시 형식 · 2행 + 솔루션명 + 근거 2줄</div>
+    <div class="pop blue s85 long apt">
+      <div>
+        <div class="lockup"><span class="brand"><span class="c">CESCO</span></span><span class="icon">C</span></div>
+        <p class="top"><b>이 매장</b>은<br>공간 전체를 세스코 토탈 위생케어 솔루션으로 관리 중입니다.</p>
+        <p class="sit">고기 본연의 맛을 즐기실 수 있도록<br>냉장고 온도와 보관 방법까지 진단합니다</p>
+        <p class="ces big">세스코 식품안전 솔루션<br>적용 중</p>
+        <ul class="chk"><li>냉장·냉동고 온도 측정, 칼·도마 표면 청결도 측정</li><li>3,021가지 식품안전 관리 기준 적용</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>
