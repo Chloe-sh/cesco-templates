@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세스코 12/23 보고 자료</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#111;--ink2:#444;--ink3:#777;--line:#e3e3e3;--soft:#f5f7fa;--blue:#0072CE;--blue-soft:#e6f1fb;--amber:#b35c00;--amber-soft:#fff4e5;--green:#1b7f3b;--green-soft:#e8f5ec}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.65;word-break:keep-all}
+.wrap{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+.kicker{font-size:13px;letter-spacing:.02em;color:var(--blue);font-weight:700;margin-bottom:6px}
+h1{font-size:28px;line-height:1.3;margin:0 0 10px;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--ink2);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:20px;margin:44px 0 12px;padding-top:18px;border-top:1px solid var(--line);font-weight:800;display:flex;align-items:baseline;gap:10px}
+h2 .num{color:var(--blue);font-size:15px;font-weight:800;min-width:2ch}
+h3{font-size:16px;margin:24px 0 8px;font-weight:700}
+p{margin:0 0 10px}
+.lead{font-size:16px;color:var(--ink2)}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13px;color:var(--ink2);white-space:nowrap}
+td.c,th.c{text-align:center;white-space:nowrap}
+.box{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;background:var(--soft);padding:14px 18px;margin:14px 0}
+.box.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+.box b.h{display:block;margin-bottom:6px}
+.small{font-size:13px;color:var(--ink2)}
+.foot{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+@media (max-width:720px){.wrap{padding:28px 16px 60px}h1{font-size:23px}table{font-size:13px}th,td{padding:7px 6px}}
+@media print{.wrap{padding:0;max-width:none}h2{break-after:avoid}table,.box{break-inside:avoid}a{color:inherit;text-decoration:none}}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:4px;white-space:nowrap}
+.st.done{background:var(--green-soft);color:var(--green)}
+.st.run{background:var(--blue-soft);color:var(--blue)}
+.st.todo{background:#f1f1f1;color:var(--ink2)}
+.st.hold{background:var(--amber-soft);color:var(--amber)}
+td ul{margin:0;padding-left:18px}
+td li{margin:2px 0}
+.lnk{font-size:12.5px;color:var(--blue);white-space:nowrap}
+.today{background:#fffbe6;padding:0 4px;border-radius:3px}
+.strip{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 4px;font-size:14px;color:var(--ink2)}
+.strip b{color:var(--ink)}
+.out a{font-weight:600}
+.out .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.25;padding:5px 11px;border:1px solid var(--blue);border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip .type{font-size:10px;font-weight:600;color:var(--blue);opacity:.75;letter-spacing:.02em}
+.chip.old{background:#fff;border-color:var(--line);color:var(--ink2)}
+.chip.old .type{color:var(--ink3);opacity:1}
+.chip:hover{border-color:var(--blue)}
+.chip .bdg{font-size:10px;padding:0 6px;margin:1px 0 2px}
+@media print{.chip{border-color:#bbb}}
+/* 최신판 총정리 */
+.latest td:first-child{white-space:nowrap}
+.latest .v{display:flex;flex-direction:column;gap:4px}
+.latest .v a{font-weight:700;color:var(--blue);text-decoration:none}
+.latest .v a:hover{text-decoration:underline}
+.latest .v .d{font-size:12px;color:var(--ink3)}
+.latest .hist{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.latest .hist a{color:var(--ink2);text-decoration:underline dotted;text-underline-offset:3px}
+.latest .hist s{color:var(--ink3)}
+.latest .hist .arr{color:var(--ink3);padding:0 3px}
+.grp td{background:var(--soft);font-weight:800;font-size:13px;color:var(--ink2);padding:6px 10px}
+.need{color:var(--amber);font-weight:700}
+details.fold{margin:44px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:800}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .num{color:var(--blue);font-size:15px;font-weight:800;min-width:2ch}
+details.fold>summary .hint{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted,#6b7280)}
+details.fold[open]>summary .hint .c{display:none}details.fold:not([open])>summary .hint .o{display:none}
+details.fold h2{display:none}
+@media print{details.fold{display:block}details.fold>summary .hint{display:none}details.fold:not([open])>*:not(summary){display:block}}
+.fb b.h{margin-top:14px}.fb b.h:first-child{margin-top:0}.fb .flow{font-weight:600;margin:0 0 6px}
+h3 .small{font-weight:500;margin-left:6px}
+/* 11/18 회의 후 올린 자료 */
+.upd{margin:0 0 8px}
+.upd h2{margin:0 0 6px;padding-top:0;border-top:0}
+.ops h2{margin-top:32px}
+.upd td:first-child{white-space:nowrap}
+.upd td:first-child a{font-weight:700;color:var(--blue);text-decoration:none}
+.upd td:first-child a:hover{text-decoration:underline}
+.upd td.c{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">세스코 콘텐츠 템플릿 · 시하</div>
+  <h1>12/23(수) 보고 자료</h1>
+  <div class="meta">
+    <span><b>기준일</b> 2026-12-23 (수)</span>
+    <span><b>마스터 템플릿</b> <a href="https://chloe-sh.github.io/cesco-templates/" target="_blank" rel="noopener">chloe-sh.github.io/cesco-templates</a></span>
+    <span><b>작성</b> 김선희</span>
+  </div>
+</header>
+
+<section class="upd" id="upd">
+<h2>12/23 컨펌 요청 자료</h2>
+<p class="small">12/23 정기 미팅은 서면 보고로 대신합니다. 이번 주에 준비한 자료이며, 파란색 텍스트를 누르시면 시안을 확인하실 수 있습니다.</p>
+<table>
+<thead><tr><th style="width:22%">자료</th><th class="c" style="width:10%">업데이트 날짜</th><th>바뀐 점</th></tr></thead>
+<tbody>
+<tr><td><a href="%EC%9C%84%EC%B3%8C_FS%EC%86%94%EB%A3%A8%EC%85%98%EB%A7%A4%EC%B9%AD_%EC%B2%B4%ED%97%98%ED%8C%90_%EC%B9%B4%ED%8E%98_%EC%B9%98%ED%82%A8%EC%A7%91_261222.html" target="_blank">위쳌 사업장 상세 · FS 솔루션 매칭 (앱 체험판)</a><br><span class="small">카페 · 디저트, 치킨집</span></td><td class="c">12/22</td><td>12/17 이숙현 팀장님 메일 기준으로, 기존 앱 체험판 틀에 FS 상품 구성을 넣었습니다. 해충방제는 기본으로 받는 사업장으로 두고 식품안전, 마이랩, 전문클리닝을 더했으며, 맨 아래 Testing에는 업종별 식품안전 진단(카페: 얼음 미생물 검사 · 제빙기 ATP 측정, 치킨집: 튀김유 산가 측정 · 칼 · 도마 ATP 측정)을 넣었습니다. 상단에서 업종과 화면 유형(상세페이지형 · 수치형 · 인터뷰형)을 바꿔 보실 수 있습니다. 매장명 · 측정값 · 리뷰 · 사업주 답변은 화면 확인용 예시 값입니다.</td></tr>
+<tr><td><a href="%EC%84%B8%EC%8A%A4%EC%BD%94_FS%EC%97%85%EC%A2%85%EB%B3%84_%EA%B3%B5%EA%B0%84POP_%EC%B4%88%EC%95%88_261222.html" target="_blank">FS 업종별 특화 진단 공간 POP 초안</a><br><span class="small">6개 업종 · 1안 · 1안 다정한 버전 · 2안</span></td><td class="c">12/22</td><td>12/17 메일의 6개 업종 구성표 기준 초안입니다. 카페 · 디저트, 치킨 · 피자 · 햄버거, 한식당, 일식당, 중식당, 육류전문점을 업종마다 한 지면으로 만들고, 그 업종의 진단 항목 2개를 한 카드에 담았습니다. 형식은 덕평자연휴게소 공간 POP 전달본과 같습니다. 여러 매장에 함께 쓰는 공통용이라 상호와 브랜드 로고는 뺐습니다. 서비스명 표기와 수치 기준처럼 확인이 필요한 항목은 페이지 맨 위에 모아 두었습니다.</td></tr>
+<tr><td><a href="%EC%84%B8%EC%8A%A4%EC%BD%94%EB%AA%B0_%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_%ED%8E%98%EC%9D%B4%EC%A7%80_%EC%83%98%ED%94%8C3%EC%A2%85_%EC%9B%90%EC%95%88%EB%B9%84%EA%B5%90_v5_261222.html" target="_blank">세스코몰 프로모션 페이지 샘플 3종 (원안 비교 v5)</a><br><span class="small">기간형 · 상시형 · 신제품 출시형</span></td><td class="c">12/22</td><td>12/16 미팅 의견대로 지금 운영 중인 세스코몰 이벤트 페이지를 기준으로 만든 템플릿 샘플입니다. 위생케어, 센스미, 에어 솔루션을 기간형 · 상시형 · 신제품 출시형으로 나눠 원안과 개선안을 나란히 보실 수 있고, 유형마다 개선한 점과 확인이 필요한 항목을 표로 정리했습니다.</td></tr>
+<tr><td><a href="%EA%B8%B0%ED%9A%8D%EC%A0%84_%EB%A1%9C%EC%BC%93_%EC%8B%A0%EA%B7%9C%EA%B5%AC%EC%A1%B0_B%EC%95%88_261222.html" target="_blank">로켓 기획전 신규 구조 시안 (B안)</a><br><span class="small">영유아 가정 · 어린이집 · 산후조리원</span></td><td class="c">12/22</td><td>12/16 미팅에서 요청하신 고객 관점의 새 구조 시안입니다. 꼭 살펴야 할 위생 관리 포인트 네 가지를 상단에 요약하고, 포인트마다 생길 수 있는 문제와 세스코 솔루션을 이어 붙였으며, 세부 정보는 '자세히 보기'로 펼쳐 보는 방식입니다. 기존 기획전과 길이 · 구성을 같은 축척으로 비교하실 수 있도록 <a href="%EA%B8%B0%ED%9A%8D%EC%A0%84_%EB%A1%9C%EC%BC%93_%EC%8B%A0%EA%B7%9C%EA%B5%AC%EC%A1%B0_B%EC%95%88_%EC%9B%90%EB%AC%B8%EB%B9%84%EA%B5%90_261222.html" target="_blank">원문과 B안 나란히 보기</a> 페이지를 함께 올렸습니다. 헤드라인은 더 다듬고 있습니다.</td></tr>
+<tr><td><a href="../261214/%EC%84%B8%EC%8A%A4%EC%BD%94_%EB%8D%95%ED%8F%89%ED%9C%B4%EA%B2%8C%EC%86%8C_%EA%B3%B5%EA%B0%84POP_%EC%B4%88%EC%95%88_261217.html" target="_blank">덕평자연휴게소 공간 POP 초안</a></td><td class="c">12/17</td><td>12/17 구글챗, 12/18 메일(PPT · HTML)로 보내드린 초안입니다. 의견을 기다리고 있습니다.</td></tr>
+<tr><td>2026 결과 보고 · 2027 운영 계획 장표 최종본<br><span class="small">PPT · HTML</span></td><td class="c">12/21</td><td>12/16 미팅 의견을 반영한 최종본을 12/21 메일로 보내드렸습니다(이숙현 팀장님, 김정민 부문장님). 2027년 운영 견적은 12/17 메일로 먼저 보내드렸습니다. 결과 보고 일정은 따로 잡아 주시기로 했습니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="ops" id="ops">
+<h2>운영</h2>
+<table class="latest">
+<thead><tr><th style="width:18%">항목</th><th style="width:30%">최신판</th><th>비고</th><th class="c" style="width:11%">상태</th></tr></thead>
+<tbody>
+<tr><td>위쳌 사업장 상세</td><td><div class="v"><a href="%EC%9C%84%EC%B3%8C_FS%EC%86%94%EB%A3%A8%EC%85%98%EB%A7%A4%EC%B9%AD_%EC%B2%B4%ED%97%98%ED%8C%90_%EC%B9%B4%ED%8E%98_%EC%B9%98%ED%82%A8%EC%A7%91_261222.html" target="_blank">FS 솔루션 매칭 앱 체험판 · 카페 · 치킨집</a><span class="d">12/22</span><a href="../261207/%EC%9C%84%EC%B3%8C_%EB%A1%9C%EC%BC%93%EB%B3%84_QA_%EC%B5%9C%EC%A2%85%EB%AC%B8%EC%95%88_261208.html" target="_blank">로켓별 Q&amp;A 문안 114개 항목</a><span class="d">12/8 · 12/9 보고본</span><a href="../261109/wecheck_app_261113.html" target="_blank">앱 체험판 · 치킨집 · 산후조리원</a><span class="d">11/16 수정 · 11/18 보고본</span></div></td><td class="hist"><b>12/16 결정:</b> FS 리뉴얼 상품 기준으로 다시 만듭니다. FS 스탠다드 · 프리미엄 계약 사업장에 실제 제공되는 서비스로 구성합니다. 12/17 메일로 받은 구성에 따라 카페 · 디저트, 치킨집 2개 업종을 먼저 만들었습니다.</td><td class="c"><span class="st todo">컨펌 요청</span></td></tr>
+<tr><td>소비자 질문 수집 시스템</td><td><div class="v"><a href="../261130/소비자질문아카이브_화면시안_v6_261123.html" target="_blank">고객사 화면 · 관리자 화면 시안 (6차, 화제 이슈 추가)</a><span class="d">12/1</span></div></td><td class="hist"></td><td class="c"><span class="st run">개발 중</span></td></tr>
+<tr><td>SR리포트 템플릿</td><td><div class="v"><a href="../261207/SR%EB%A6%AC%ED%8F%AC%ED%8A%B8_%EC%A0%9C%EC%95%88_%EC%88%98%EC%A0%95%EC%95%88_261203.html" target="_blank">SR리포트 수정안 1안 · 2안</a><span class="d">12/3 수정안</span></div></td><td class="hist"><b>12/9 결정:</b> 사업장 · 가정집을 나눈 12/3 수정안으로 확정했습니다. 템플릿 파일 전달 방식(GitHub 연동 또는 MD 파일)은 협의가 남아 있습니다.</td><td class="c"><span class="st done">확정</span></td></tr>
+<tr><td>블로그 운영 범위 · 프로세스</td><td><div class="v"><a href="../261116/블로그운영범위_프로세스안_261117.html" target="_blank">블로그 운영 범위 및 프로세스(안)</a><span class="d">11/17</span></div></td><td class="hist"><b>12/16 논의:</b> 원천소스 발굴과 콘텐츠 제작부터 게시 · 운영까지 시하가 맡는 방향으로 검토합니다. 2027년 운영 견적(12/17 메일)에 넣었습니다.</td><td class="c"><span class="st todo">세스코 검토 중</span></td></tr>
+<tr><td>2026 결과 보고 · 2027 운영 계획</td><td><div class="v"><span>장표 최종본 (PPT · HTML)</span><span class="d">12/21 메일 전달</span><span>2027년 운영 견적</span><span class="d">12/17 메일 전달</span><a href="../261215/deck/" target="_blank">결과 보고 장표 12/15 수정본</a><span class="d">12/16 보고본 · 비밀번호</span></div></td><td class="hist"><b>12/16 논의:</b> 핵심 결과와 성과를 먼저 전하고 실제 사례로 설명하는 구조로 고쳤습니다. 구체적인 운영 범위 · 제작 물량 · 비용은 견적 검토 뒤 협의합니다. 결과 보고(본부장 보고) 일정은 따로 잡아 주시기로 했습니다.</td><td class="c"><span class="st todo">세스코 검토 중</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ───────────────────────── 0 ───────────────────────── -->
+<h2 id="s0"><span class="num">00</span>제작물 최신판 총정리</h2>
+<p class="small">11/18 보고 표에 11/18 회의 결과와 그 뒤 진행을 더했습니다. 수정본이 나오면 이 표에서 바꾸며, 이번 주에 바뀐 행은 12/23 기준입니다. 이전 표는 <a href="../261116/index.html#s0" target="_blank">11/18 보고 자료</a>에 있습니다.</p>
+
+<table class="latest">
+<thead><tr><th style="width:18%">포맷</th><th style="width:30%">최신판</th><th>비고</th><th class="c" style="width:11%">상태</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">리플릿 템플릿</td></tr>
+<tr><td>제품 리플릿 1P</td><td><div class="v"><a href="../261214/%EC%84%B8%EC%8A%A4%EC%BD%94_1P%EB%A6%AC%ED%94%8C%EB%A6%BF_%EA%B2%80%ED%86%A0%EC%9A%94%EC%B2%AD_71%EC%A2%85_261215.html" target="_blank">1P 리플릿 검토본 71종 · 담당자별</a><span class="d">12/15 통합본</span><a href="../261207/index.html#upd" target="_blank">1P 리플릿 1차 시안 21건</a><span class="d">12/8 · 12/9 보고본</span><a href="../261123/제품리플릿_1P_4종_V8_261124.html" target="_blank">1P 리플릿 4종</a><span class="d">11/24 수정본</span></div></td><td class="hist"><b>12/9 의견:</b> 추천 영역 제목은 고객 말로 통일하고, 의미 없는 항목명과 영문 표기는 뺍니다. 서비스형은 서비스마다 따로 만들고, 현장에서 급한 상품부터 진행합니다. 12/10 · 12/14에 담당자별 초안을, 12/15에 통합본을 드렸습니다. <b>12/16 논의:</b> 담당자별로 차례로 검수해 의견을 주시기로 했습니다. 확인되지 않은 가격 · 제원은 임의로 쓰지 않고, 제품별 핵심 마케팅 포인트를 먼저 뽑은 뒤 만들도록 작성 지침을 보완합니다.</td><td class="c"><span class="st todo">피드백 대기</span></td></tr>
+<tr><td>프로모션 리플릿</td><td><div class="v"><a href="../261123/프로모션리플릿_261124.html" target="_blank">프로모션 리플릿</a><span class="d">11/24 버전</span><a href="../261116/1P리플릿_프로모션/index.html" target="_blank">프로모션 리플릿 5종</a><span class="d">11/17 · 11/18 보고본</span></div></td><td class="hist"><b>11/18 결정:</b> 제품형과 같은 1P 구조를 쓰고, 헤드카피와 가격 영역 카피만 프로모션에 맞게 바꿉니다.</td><td class="c"><span class="st run">정리 중</span></td></tr>
+<tr><td>제품 리플릿 2P</td><td><div class="v"><a href="../261214/2P%EB%A6%AC%ED%94%8C%EB%A6%BF_%EC%83%98%ED%94%8C4%EC%A2%85_v14_%ED%94%BC%EB%93%9C%EB%B0%B1%EB%B0%98%EC%98%81_261215.html" target="_blank">2P 리플릿 샘플 4종 (v14 피드백 반영)</a><span class="d">12/15 · 템플릿 가이드 V2.0 적용</span><a href="../261207/2P%EB%A6%AC%ED%94%8C%EB%A6%BF_%EC%83%98%ED%94%8C4%EC%A2%85_v13_261209.html" target="_blank">2P 리플릿 샘플 4종 (v13)</a><span class="d">12/9 보고본</span></div></td><td class="hist"><b>12/9 의견:</b> 앞 · 뒷면 구조는 그대로 두고, 특장점은 다른 회사도 쓸 만한 설명 대신 세스코만의 차별점으로 고칩니다. <b>12/16:</b> 냉난방기 클리닝 특장점과 브랜드 언어 보완 내용을 공유했고, 이 수정 기준을 작성 지침에 넣습니다.</td><td class="c"><span class="st run">지침 반영 중</span></td></tr>
+<tr><td>정수기 1P 리플릿</td><td><div class="v"><a href="../261130/정수기_1P리플릿_THE슬림_THE맥스_2차시안_261202.html" target="_blank">THE슬림 · THE맥스 스탠드 정수기 2차 시안 1장 · 2장</a><span class="d">12/2 · <a href="../261130/정수기_1P리플릿_THE슬림_THE맥스_2차시안_261202_SiHAW.pptx" download="정수기_1P리플릿_THE슬림_THE맥스_2차시안_261202_SiHAW.pptx" style="font-weight:400;font-size:12px">PPT 원본</a></span><a href="../261130/정수기_1P리플릿_THE슬림_THE맥스_시안_261201.html" target="_blank">THE슬림 · THE맥스 스탠드 정수기 1차 시안 1안 · 2안 · 3안 · 4안</a><span class="d">12/1 시안</span></div></td><td class="hist"></td><td class="c"><span class="st run">초안</span></td></tr>
+<tr class="grp"><td colspan="4">POP</td></tr>
+<tr><td>공간 POP</td><td><div class="v"><a href="%EC%84%B8%EC%8A%A4%EC%BD%94_FS%EC%97%85%EC%A2%85%EB%B3%84_%EA%B3%B5%EA%B0%84POP_%EC%B4%88%EC%95%88_261222.html" target="_blank">FS 업종별 특화 진단 공간 POP 초안 · 6개 업종</a><span class="d">12/22</span><a href="../261214/%EC%84%B8%EC%8A%A4%EC%BD%94_%EB%8D%95%ED%8F%89%ED%9C%B4%EA%B2%8C%EC%86%8C_%EA%B3%B5%EA%B0%84POP_%EC%B4%88%EC%95%88_261217.html" target="_blank">덕평자연휴게소 공간 POP 초안</a><span class="d">12/17 · 12/18 메일 전달</span><a href="../261130/공간POP_공간별_카피초안_8공간_261201.html" target="_blank">공간별 헤드라인 초안 8개 공간</a><span class="d">12/1</span></div></td><td class="hist"><b>12/17 요청:</b> 사업장 유형 6개별 특화 진단 항목을 매장에 알리는 공간 POP입니다(이숙현 팀장님). 공간에서 생길 수 있는 문제를 먼저 쓰고, 그에 맞는 세스코 솔루션을 함께 씁니다.</td><td class="c"><span class="st todo">컨펌 요청</span></td></tr>
+<tr><td>제품 POP</td><td><div class="v"><a href="../261130/제품POP_신제품테스트_슬림온_261201.html" target="_blank">신제품 테스트 · 트루살균 정수기 슬림온</a><span class="d">12/1</span></div></td><td class="hist"><b>10/28 의견:</b> 기존 공식 카피를 여러 버전으로 다시 만들기보다, 신제품을 넣었을 때 가이드 기준에 맞게 나오는지 확인합니다. 테스트 제품은 슬림온 정수기입니다.</td><td class="c"><span class="st run">초안</span></td></tr>
+<tr class="grp"><td colspan="4">페이지 템플릿</td></tr>
+<tr><td>장소별 추천 페이지</td><td><div class="v"><a href="../261123/장소별추천_시안_가정집_외식업장_유통시설_v22_261124.html" target="_blank">가정집 · 외식업장 · 유통시설 (v22)</a><span class="d">11/24 수정본</span><a href="../261116/장소별추천_시안_가정집_외식업장_유통시설_v16_261118.html" target="_blank">가정집 · 외식업장 · 유통시설 (v16)</a><span class="d">11/18 보고본</span></div></td><td class="hist"><b>11/18 의견:</b> 도면 영역을 공간별 위해 요소 중심으로 바꾸고, 연구소 영역을 실제 연구소 분류에 맞춥니다. 하단 CTA는 무료 상담 신청 / 전화 문의로 통일합니다.</td><td class="c"><span class="st run">수정 중</span></td></tr>
+<tr><td>솔루션 페이지</td><td><div class="v"><a href="../261109/솔루션페이지_뼈대/서비스형_뼈대_261110.html" target="_blank">서비스형 뼈대</a><a href="../261109/솔루션페이지_뼈대/렌탈형_뼈대_261110.html" target="_blank">렌탈형 뼈대</a><a href="../261109/솔루션페이지_뼈대/환경위생용품형_뼈대_261110.html" target="_blank">환경위생용품형 뼈대</a><span class="d">11/10</span></div></td><td class="hist">11/18 보고 자료와 같습니다.</td><td class="c"><span class="st todo">세스코 검토 대기</span></td></tr>
+<tr><td>카케어 솔루션 페이지</td><td><div class="v"><a href="../261214/%EC%B9%B4%EC%BC%80%EC%96%B4_%EC%86%94%EB%A3%A8%EC%85%98%ED%8E%98%EC%9D%B4%EC%A7%80_3%EC%95%88_%ED%94%BC%EB%93%9C%EB%B0%B1%EB%B0%98%EC%98%81_261214.html" target="_blank">3안 (피드백 반영 · 용어 검수)</a><span class="d">12/14</span><a href="../261207/%EC%84%B8%EC%8A%A4%EC%BD%94_%EC%B9%B4%EC%BC%80%EC%96%B4_%EC%86%94%EB%A3%A8%EC%85%98%ED%8E%98%EC%9D%B4%EC%A7%80_3%EC%95%88_261208.html" target="_blank">3안</a><span class="d">12/8 · 12/9 보고본</span></div></td><td class="hist"><b>12/9 의견:</b> 카케어 전체를 아우르는 상위 키카피를 더하고, 도입부에 렌터카 · 신차 · 중고차 · 영업용 차량까지 넣습니다. Why CESCO는 기존 브랜드 키메시지로, 문의 · 견적 창구는 잘 보이게 합니다. <b>12/16 의견:</b> 소비자 설문 결과는 전문성과 신뢰도가 드러나는 항목 · 수치 중심으로 다시 보고, 세스코 마이랩은 풀네임으로 적습니다.</td><td class="c"><span class="st run">수정 중</span></td></tr>
+<tr><td>프로모션 · 기획전 페이지</td><td><div class="v"><a href="%EC%84%B8%EC%8A%A4%EC%BD%94%EB%AA%B0_%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_%ED%8E%98%EC%9D%B4%EC%A7%80_%EC%83%98%ED%94%8C3%EC%A2%85_%EC%9B%90%EC%95%88%EB%B9%84%EA%B5%90_v5_261222.html" target="_blank">세스코몰 프로모션 샘플 3종 (원안 비교 v5)</a><span class="d">12/22</span><a href="%EA%B8%B0%ED%9A%8D%EC%A0%84_%EB%A1%9C%EC%BC%93_%EC%8B%A0%EA%B7%9C%EA%B5%AC%EC%A1%B0_B%EC%95%88_261222.html" target="_blank">로켓 기획전 신규 구조 시안 (B안)</a><span class="d">12/22</span><a href="%EA%B8%B0%ED%9A%8D%EC%A0%84_%EB%A1%9C%EC%BC%93_%EC%8B%A0%EA%B7%9C%EA%B5%AC%EC%A1%B0_B%EC%95%88_%EC%9B%90%EB%AC%B8%EB%B9%84%EA%B5%90_261222.html" target="_blank">로켓 기획전 원문 · B안 나란히 보기</a><span class="d">12/22</span><a href="../261214/%EC%83%81%EC%8B%9C%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_%ED%8E%98%EC%9D%B4%EC%A7%803%EC%A2%85_%EC%88%98%EC%A0%95%EC%95%88_v4_261215.html" target="_blank">상시 프로모션 3종 (수정안 v4)</a><span class="d">12/15</span><a href="../261214/%EA%B8%B0%ED%9A%8D%EC%A0%84_%EB%A1%9C%EC%BC%93_%EC%9C%84%EC%83%9D%EA%B0%80%EC%9D%B4%EB%93%9C_%ED%86%B5%ED%95%A9%EC%8B%9C%EC%95%88_261215.html" target="_blank">로켓 기획전 통합 시안</a><span class="d">12/15</span><a href="../261214/%EA%B8%B0%ED%9A%8D%EC%A0%84_%EB%A1%9C%EC%BC%93_%EC%9B%90%EB%AC%B8_%EC%8B%9C%EC%95%88_%EB%82%98%EB%9E%80%ED%9E%88%EB%B3%B4%EA%B8%B0_261215.html" target="_blank">로켓 기획전 원문 · 새 시안 나란히 보기</a><span class="d">12/15</span></div></td><td class="hist"><b>12/16 의견:</b> 상시 프로모션은 홈페이지 개편을 기다리지 않고 지금 이벤트 페이지 기준으로 템플릿을 만듭니다. 로켓 기획전은 기존 페이지를 줄이는 안 말고 고객 관점의 새 구조도 만들고, 1차 확정 뒤 병원 같은 다른 업종에 적용해 봅니다.</td><td class="c"><span class="st todo">컨펌 요청</span></td></tr>
+<tr><td>SR리포트</td><td><div class="v"><a href="../261207/SR%EB%A6%AC%ED%8F%AC%ED%8A%B8_%EC%A0%9C%EC%95%88_%EC%88%98%EC%A0%95%EC%95%88_261203.html" target="_blank">SR리포트 수정안 1안 · 2안</a><span class="d">12/3 수정안</span><a href="../261123/SR리포트_샘플시안_1안2안_261124.html" target="_blank">SR리포트 샘플 시안 1안 · 2안</a><span class="d">11/24 · 첫 시안</span></div></td><td class="hist"><b>12/9 결정:</b> 사업장 · 가정집을 나눈 12/3 수정안으로 확정했습니다. 템플릿 파일 전달 방식은 협의가 남아 있습니다. 고객 정보는 가상 값이고, 매트리스 점검항목과 월간 콘텐츠 원고는 승인 자료 확인이 필요한 가안입니다.</td><td class="c"><span class="st done">확정</span></td></tr>
+<tr class="grp"><td colspan="4">SNS · 메시지</td></tr>
+<tr><td>인스타그램 캐릭터형 카드뉴스</td><td><div class="v"><a href="../261123/캐릭터_카드뉴스_화자형_261125.html" target="_blank">캐릭터 카드뉴스 화자형 시안</a><span class="d">11/25 버전</span><a href="../261123/캐릭터_카드뉴스_화자형_261124.html" target="_blank">캐릭터 카드뉴스 화자형 시안</a><span class="d">11/24 버전</span><a href="../261116/캐릭터_카드뉴스_통합시안_261117.html" target="_blank">매트리스 케어 · 주방후드</a><a href="../261116/캐릭터_카드뉴스_세탁세제_AB_261117.html" target="_blank">마이랩 세탁세제 A/B</a><span class="d">11/17</span></div></td><td class="hist"><b>11/19 피드백:</b> 복혜미 책임님께 전화와 메일로 의견을 받았습니다. 11/25에 수정본 2개 안을 전달드렸습니다. <a href="#igfb">피드백 내용</a></td><td class="c"><span class="st todo">회신 대기</span></td></tr>
+<tr><td>세탁세제 프리미엄 인스타그램 콘텐츠</td><td><div class="v"><a href="../261130/카드뉴스_귤즙얼룩_세탁세제프리미엄_시안_261201.html" target="_blank">귤즙 얼룩 편 시안 9장</a><span class="d">12/1 시안</span></div></td><td class="hist"></td><td class="c"><span class="st run">초안</span></td></tr>
+<tr><td>마이랩 카케어 카드뉴스</td><td><div class="v"><a href="../261130/카드뉴스_카케어_수정본_추가자료_261201.html" target="_blank">12/1 수정본 1안 · 2안 + 추가 자료</a><span class="d">12/1 수정본</span></div></td><td class="hist"></td><td class="c"><span class="st run">초안</span></td></tr>
+<tr><td>살균소독제 70 카드뉴스</td><td><div class="v"><a href="../261130/카드뉴스_살균소독제70_산후조리원_초안_261201.html" target="_blank">산후조리원(B2B) 편 초안 9장</a><span class="d">12/1 초안</span></div></td><td class="hist"></td><td class="c"><span class="st run">초안</span></td></tr>
+<tr><td>1월 카드뉴스 소재 제안</td><td><div class="v"><a href="../261130/세스코_2027년%201월_카드뉴스_소재제안_SiHAW_261130.html" target="_blank">2027년 1월 소재 2건 · 선정 과정 · 원천소스</a><span class="d">11/30 메일 전달 · 김정민 부문장님</span></div></td><td class="hist"></td><td class="c"><span class="st done">전달</span></td></tr>
+<tr><td>마케팅포털 카드뉴스 (27년 1월 · 2월)</td><td><div class="v"><span>1월 초안 · 살균소독제70, 트루에어 공기청정기</span><span class="d">12/15 원천소스 수령 · 장재혁 책임매니저님</span></div></td><td class="hist">1월 소재부터 초안을 내부 검토하고 있으며, 차례로 보내드립니다.</td><td class="c"><span class="st run">작성 중</span></td></tr>
+<tr><td>CRM 메시지</td><td><div class="v"><a href="../261116/고객메시지_가이드라인확인_261116.html" target="_blank">고객 메시지 · 가이드라인 적용 확인</a><span class="d">11/18 엑셀 내용 모두 반영</span></div></td><td class="hist">'완료'는 엑셀 파일의 문안, '신규 제안'은 새로 제안하는 문안입니다. 11/18 문의드린 내용의 답을 받으면 최종 HTML로 드립니다.</td><td class="c"><span class="st todo">세스코 확인 대기</span></td></tr>
+<tr><td>매트리스케어 카드뉴스 비교본</td><td><div class="v"><a href="../261123/매트리스케어_초안비교_Sonnet5_vs_Fable_261118.html" target="_blank">Sonnet 5 초안 vs Fable 초안</a><span class="d">11/18 메일 첨부</span></div></td><td class="hist">데이터전략운영팀에서 만든 Sonnet 버전과 기존 Claude 세션에서 Fable로 만든 초안을 한 파일에 나란히 놓았습니다.</td><td class="c"><span class="st done">전달</span></td></tr>
+<tr class="grp"><td colspan="4">요청 건</td></tr>
+<tr><td>마이랩 기름때세정제 500ml 라벨</td><td><div class="v"><a href="../261214/%EB%A7%88%EC%9D%B4%EB%9E%A9_%EA%B8%B0%EB%A6%84%EB%95%8C%EC%84%B8%EC%A0%95%EC%A0%9C_500ml_%EB%9D%BC%EB%B2%A8_%EC%B4%88%EC%95%88_1%EC%95%882%EC%95%88_261215.html" target="_blank">라벨 초안 1안 · 2안</a><span class="d">12/14 요청 · 12/15 초안 · 김정민 부문장님</span><a href="../261214/%EC%84%B8%EC%8A%A4%EC%BD%94_%EB%A7%88%EC%9D%B4%EB%9E%A9_%EA%B8%B0%EB%A6%84%EB%95%8C%EC%84%B8%EC%A0%95%EC%A0%9C_500ml_%EB%9D%BC%EB%B2%A8_%EA%B2%80%EC%88%98%EC%9A%94%EC%B2%AD_%EC%B4%88%EC%95%88_1%EC%95%882%EC%95%88_v13.pptx" download>라벨 초안 PPT</a></div></td><td class="hist">인허가 확정 전 항목은 「확인 필요」로 표시했습니다. <b>12/16 의견:</b> '고밀도 폼' 표현을 쓸 수 있는지 확인한 뒤 반영합니다. 기존 기름때세정제 · 파워 · 다목적세정제와 쓰임새를 비교하고, 삼겹살 기름이나 에어프라이어처럼 실제 조리 상황으로 카피를 씁니다.</td><td class="c"><span class="st run">수정 중</span></td></tr>
+<tr><td>시설보완 서비스 통합 카탈로그</td><td><div class="v"><a href="../261214/261216_SiHAW_%EC%8B%9C%EC%84%A4%EB%B3%B4%EC%99%84_%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8_%ED%94%BC%EB%93%9C%EB%B0%B1%EB%B0%98%EC%98%81.html" target="_blank">통합 카탈로그 피드백 반영본 (13P)</a><span class="d">12/16</span><span>수정본</span><span class="d">12/21 메일 전달 · 구규연 매니저님</span><span>제품 8종 통합 카탈로그 초안</span><span class="d">11/18 요청 · 11/25 초안 전달 · 구규연 매니저님</span></div></td><td class="hist"><b>12/14 피드백:</b> 전체 12P 내외로 맞추도록 내용과 페이지를 줄입니다. HTML 메모로 표시해 주신 삭제 영역을 반영합니다. <b>12/16 의견:</b> 현장 SC가 들고 다니기 좋게 분량을 줄이고, 방충필름은 1P로, 앞쪽 펼침면만으로 기본 소개가 되게 합니다.</td><td class="c"><span class="st todo">회신 대기</span></td></tr>
+<tr><td>카케어 리플릿 오토바이 버전</td><td><div class="v"><span>초안 · 추가 제안 시안</span><span class="d">12/9 구글챗 전달 · 김정민 부문장님</span></div></td><td class="hist"></td><td class="c"><span class="st todo">회신 대기</span></td></tr>
+<tr><td>카케어 선물세트 상세페이지 상단</td><td><div class="v"><span>5종 · 3종 A · 3종 B</span><span class="d">11/12 메일 전달(PPT)</span></div></td><td class="hist">메시지 구조가 확정되면 상단 문안을 최종 윤문합니다.</td><td class="c"><span class="st todo">구조 확정 후</span></td></tr>
+<tr><td>에어퍼퓸 750 리플릿</td><td><div class="v"><span>1안 · 2안</span><span class="d">11/17 전달 · 한수진 책임님</span></div></td><td class="hist"></td><td class="c"><span class="st todo">회신 대기</span></td></tr>
+<tr><td>퍼퓸웨딩 솔루션 페이지</td><td><div class="v"><span>v3</span><span class="d">11/17 전달 · 이숙현 팀장님</span></div></td><td class="hist"></td><td class="c"><span class="st todo">회신 대기</span></td></tr>
+<tr><td>냉난방기 클리닝 리플릿</td><td><div class="v"><span>수정안</span><span class="d">11/16 전달 · 권재연 책임님</span></div></td><td class="hist"></td><td class="c"><span class="st todo">회신 대기</span></td></tr>
+</tbody>
+</table>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<details class="fold" id="s1" open><summary><span class="num">01</span>템플릿<span class="hint"><span class="c">펼치기 ▾</span><span class="o">접기 ▴</span></span></summary>
+<p class="small">상태는 11/19 기준입니다. 11/18 미팅 리포트 「오늘 회의 주요 내용」 [템플릿] 1~6번입니다.</p>
+<table>
+<thead><tr><th>포맷</th><th class="c">상태</th><th>11/18 회의 · 진행</th><th>산출물</th></tr></thead>
+<tbody>
+
+<tr><td><b>제품 리플릿 1P</b></td><td class="c"><span class="st run">수정 중</span></td><td><ul>
+<li><b>11/18 결정: 영업 현장에서 쓰기 쉽게, 1P 안에서 제품 정보가 완결되는 구조로 정리합니다.</b></li>
+<li>구성은 헤드카피 / 제품 이미지 / 추천 대상 / 핵심 특장점 / 가격 / 제원 · 주요 정보 / CTA입니다.</li>
+<li>핵심 특장점은 3개를 기본으로 하고 제품에 따라 늘립니다.</li>
+<li>환경가전은 제원표를 넣고, 자리가 부족하면 간략한 텍스트로 대신합니다.</li>
+<li>명함 부착 영역은 빼고 하단 CTA로 통일합니다.</li>
+<li>표준 구조를 다시 정리하면서 상품군별 가격 · 제원 정보를 넣고 있습니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261123/제품리플릿_1P_4종_V8_261124.html" target="_blank"><span class="type">11/24 수정본</span>제품 리플릿 1P 4종</a><a class="chip old" href="../261116/1P리플릿_5종/index.html" target="_blank"><span class="type">11/17 · 11/18 보고본</span>제품 리플릿 1P 5종</a></div></td></tr>
+
+<tr><td><b>프로모션 리플릿</b></td><td class="c"><span class="st run">정리 중</span></td><td><ul>
+<li><b>11/18 결정: 제품형과 레이아웃을 따로 나누지 않고 같은 1P 구조를 씁니다.</b></li>
+<li>프로모션형은 가격 · 혜택이 체감되도록 헤드카피와 가격 영역 카피를 바꿉니다.</li>
+<li>1일 기준 비용, 제휴카드 적용 금액처럼 가격 메리트를 전하는 표현을 유형으로 정리해 씁니다.</li>
+<li>프로모션형 카피를 바꾸는 기준을 정리하고 있습니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261123/프로모션리플릿_261124.html" target="_blank"><span class="type">11/24 버전</span>프로모션 리플릿</a><a class="chip old" href="../261116/1P리플릿_프로모션/index.html" target="_blank"><span class="type">11/17 · 11/18 보고본</span>프로모션 리플릿 5종</a></div></td></tr>
+
+<tr><td><b>2P 리플릿</b></td><td class="c"><span class="st hold">재검토</span></td><td><ul>
+<li><b>11/18 의견: 첫 페이지에서 제품이 충분히 보이지 않는 지금 구조는 표준 템플릿으로 쓰기 어렵습니다.</b></li>
+<li>1P에서 제품과 핵심 특장점을 충분히 보여 주고, 2P에서 추천 대상 · 부가 특장점 · 가격 · 제원을 설명하는 방향으로 다시 봅니다.</li>
+<li>센스미 공기살균기처럼 완성도가 높았던 기존 리플릿을 기준으로 템플릿을 다시 정리하고 있습니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261123/2P리플릿_샘플4종_v3_261124.html" target="_blank"><span class="type">11/24</span>2P 리플릿 샘플 4종</a><a class="chip old" href="../261109/통합베리에이션_세탁세제/02_리플릿_2P.html" target="_blank"><span class="type">11/13 · 11/18 보고본</span>제품 리플릿 2P</a></div></td></tr>
+
+<tr><td><b>인스타그램 캐릭터형 카드뉴스</b><br><span class="small">박사 · 요원</span></td><td class="c"><span class="st todo">회신 대기</span></td><td><ul>
+<li>11/18 회의: 지금은 디자인보다 콘텐츠 구조와 캐릭터 활용 방식을 먼저 확정합니다. 텍스트와 템플릿이 확정되면 Claude에서 디자인까지 고치고 출력할 수 있게 발전시킵니다.</li>
+<li><b>11/19 복혜미 책임님 피드백: 비유로 쉽게 푸는 B안 방향이 좋고, 전문성은 유지하면서 더 쉽고 친근하게 전달해야 한다는 의견입니다.</b> <a href="#igfb">피드백 내용</a></li>
+<li>11/25에 수정본 2개 안을 전달드렸고 의견을 기다리고 있습니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261123/캐릭터_카드뉴스_화자형_261125.html" target="_blank"><span class="type">11/25 버전</span>캐릭터 카드뉴스 화자형 시안</a><a class="chip old" href="../261123/캐릭터_카드뉴스_화자형_261124.html" target="_blank"><span class="type">11/24 버전</span>캐릭터 카드뉴스 화자형 시안</a><a class="chip old" href="../261116/캐릭터_카드뉴스_통합시안_261117.html" target="_blank"><span class="type">11/17 · 시안 v2.3</span>매트리스 케어 · 주방후드</a><a class="chip old" href="../261116/캐릭터_카드뉴스_세탁세제_AB_261117.html" target="_blank"><span class="type">11/17 · 시안 v1.2</span>마이랩 세탁세제</a></div></td></tr>
+
+<tr><td><b>장소별 추천 페이지</b><br><span class="small">가정집 · 외식업장 · 유통시설</span></td><td class="c"><span class="st run">수정 중</span></td><td><ul>
+<li><b>11/18 의견: 도면 영역은 공간별 솔루션을 바로 연결하지 않고, 각 공간에서 생길 수 있는 위해 요소를 보여 주는 방식으로 고칩니다.</b></li>
+<li>공간별 위해 요소 → 핵심 솔루션 → 추천 상품 순서로 잇습니다.</li>
+<li>상품 · 서비스 · 시설보완 위계는 계속 정리합니다.</li>
+<li>연구소 영역은 실제 연구소 분류에 맞춥니다. 가정집 시설보완 영역은 우선 그대로 둡니다.</li>
+<li>모든 페이지 하단 CTA는 무료 상담 신청 / 전화 문의로 통일합니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261123/장소별추천_시안_가정집_외식업장_유통시설_v22_261124.html" target="_blank"><span class="type">11/24 수정본</span>장소별 추천 v22</a><a class="chip old" href="../261116/장소별추천_시안_가정집_외식업장_유통시설_v16_261118.html" target="_blank"><span class="type">11/18 보고본</span>장소별 추천 v16</a></div></td></tr>
+
+<tr><td><b>CRM 메시지</b><br><span class="small">발송 상황 기준</span></td><td class="c"><span class="st todo">세스코 확인 대기</span></td><td><ul>
+<li>11/18 보고: 지난 회의 의견대로 발송 상황을 1차 기준으로 나누고, 메시지 가이드라인이 문안마다 어떻게 반영됐는지 함께 볼 수 있게 했습니다.</li>
+<li>11/18 갱신: 확인판에 엑셀 내용을 모두 올렸습니다. '완료'는 엑셀 파일의 문안, '신규 제안'은 새로 제안하는 문안입니다.</li>
+<li>기존 엑셀의 발송 유형이 빠짐없이 들어갔는지 다시 확인하고, 빠진 홍보성 · 프로모션 메시지를 더합니다.</li>
+<li>7/31 버전과 8/6 수정본을 기준으로 최종 메시지를 다시 확인합니다. 11/18에 문의드린 내용의 답을 받으면 엑셀과 HTML에 반영합니다.</li>
+<li>내부에서 참고하실 수 있게 버전을 적은 최종 HTML 파일로 드립니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261116/고객메시지_가이드라인확인_261116.html#done" target="_blank"><span class="st done bdg">완료</span><span class="type">8/6 완료본 · AS IS → TO BE</span>고객 정기 발송 문자 62건</a><a class="chip" href="../261116/고객메시지_가이드라인확인_261116.html#test" target="_blank"><span class="st hold bdg">신규 제안</span><span class="type">11/16 · 가이드라인 대조</span>고객 메시지 105건 확인판</a></div></td></tr>
+</tbody>
+</table>
+
+<h3 id="igfb">인스타그램 캐릭터형 피드백<span class="small">11/19 복혜미 책임님 · 전화 · 메일</span></h3>
+<div class="box fb">
+  <b class="h">콘텐츠 방향</b>
+  <ul>
+    <li><b>B2C 관점 강화</b> 소비자가 일상에서 겪는 상황과 불편함을 중심으로, 더 쉽고 친근하게 전달합니다.</li>
+    <li><b>전문성 유지</b> 캐릭터의 개성을 살리되, 세스코의 과학적 근거와 전문성은 놓치지 않습니다.</li>
+    <li><b>캐릭터 활용</b> 캐릭터가 등장만 하는 것이 아니라, 캐릭터의 성격과 말투가 콘텐츠 전반에 드러나게 기획합니다.</li>
+  </ul>
+  <b class="h">콘텐츠 전개 순서</b>
+  <p class="flow">일상의 불편함 → 공감과 흥미 → 과학적 근거 → 해결책</p>
+  <ul>
+    <li><b>도입</b> 소비자가 "아, 나도 이거 불편했었지!"라고 느낄 만한 일상 속 페인포인트로 시작합니다.</li>
+    <li><b>전개</b> 친숙한 상황이나 흥미로운 비유로 자연스럽게 관심을 끕니다.</li>
+    <li><b>근거</b> 문제의 원인과 과학적 사실을 쉽고 명확하게 설명합니다.</li>
+    <li><b>해결</b> 소비자가 실천할 수 있는 관리 방법이나 세스코 솔루션을 제시합니다.</li>
+  </ul>
+  <b class="h">톤앤매너</b>
+  <ul>
+    <li><b>정중하지만 위트 한 스푼</b> 지나치게 가볍지 않으면서 지루하지 않은 말투.</li>
+    <li><b>비유적 표현</b> 전문적인 내용을 소비자가 쉽게 이해하게 전달하는 B안 방향을 선호하십니다.</li>
+    <li><b>AI스럽거나 과장된 표현은 피함</b> 억지스러운 유머보다 자연스러운 재치와 친근함.</li>
+  </ul>
+  <b class="h">11/19 메일로 정리해 주신 내용</b>
+  <ul>
+    <li><b>캐릭터를 쓰는 이유</b> 전문적이라 다소 딱딱할 수 있는 세스코 정보를 친근하게 전하기 위해서입니다. 캐릭터를 많이 활용한 B안으로 디벨롭합니다.</li>
+    <li><b>전개 순서 전환</b> 지금은 논문 수치나 설비 구조 설명이 앞에 있어 설명서처럼 보입니다. 소비자가 일상에서 겪는 불편으로 먼저 시선을 끌어 "나 이게 불편했구나!", "이런 위생 문제가 있구나" 하고 공감하게 하고, 과학적 근거는 이를 뒷받침하는 구조로 정리합니다.</li>
+    <li><b>톤앤매너 보완</b> 세스코답게 가볍지 않고 정중한 톤은 유지하면서, 중반 이후에도 지루하지 않도록 비유와 말풍선 호흡을 다듬어 담백한 위트와 친근함을 전합니다.</li>
+    <li><b>캐릭터 보이스</b> 두 캐릭터의 성향(성격)을 고정해 보이스를 설정하는 방향을 제안하셨습니다. 참고 파일로 이전에 잡았던 세라드 · 석세스 캐릭터 파일을 보내 주셨습니다. 한 캐릭터는 독백톤, 다른 캐릭터는 팔로워에게 대화하듯 말하는 문체가 특징이었고, 캐릭터 특징을 반영한 표현법만 참고합니다.</li>
+    <li><b>디자인 보완</b> 함축된 문장으로 메시지를 짧게 잡은 점은 좋았고, 디자인도 함께 보완합니다.</li>
+  </ul>
+  <b class="h">이후 진행</b>
+  <ul>
+    <li>위 내용을 반영한 수정본 2개 안을 11/25에 전달드렸습니다.</li>
+    <li>캐릭터 참고 파일(세라드 · 석세스)은 11/19 메일로 받았습니다. 표현법을 참고해 두 캐릭터의 성격과 말투를 고정합니다.</li>
+  </ul>
+</div>
+</details>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<details class="fold" id="s2" open><summary><span class="num">02</span>위쳌 · 운영 · 요청 건<span class="hint"><span class="c">펼치기 ▾</span><span class="o">접기 ▴</span></span></summary>
+<p class="small">11/18 미팅 리포트 [위쳌] · [기타] · [내부 AI 환경] · [운영 및 결과 보고]와 11/18 이후 들어온 요청입니다.</p>
+<table>
+<thead><tr><th>항목</th><th class="c">상태</th><th>11/18 회의 · 진행</th><th>산출물</th></tr></thead>
+<tbody>
+
+<tr><td><b>위쳌(WeCheck)</b><br><span class="small">치킨집 · 산후조리원</span></td><td class="c"><span class="st run">수정 중</span></td><td><ul>
+<li><b>11/18 의견: 인터뷰형에서 사업주가 실제로 말하기 어려운 전문적인 답변은 뺍니다.</b></li>
+<li>세스코의 전문 위생 정보와 사업주 인터뷰를 나누고, 인터뷰는 실제 관리 방식과 진정성이 드러나는 생활 언어로 고칩니다.</li>
+<li>업종별 질문 항목을 마련하고, 사업주가 자신 있는 2~3개를 골라 답하는 방식으로 구성합니다. 공통 위생 항목과 업종별 특화 항목을 나눕니다.</li>
+<li>타 부서 공유용 화면에는 사업주가 항목을 고르는 과정까지 예시로 넣습니다. 상세페이지형 / 수치형 / 인터뷰형 3개 유형은 유지합니다.</li>
+<li>소비자 언어 윤문은 지금 방향이 자연스럽고 AI 티가 크지 않다는 의견이었습니다. 어디까지 쉽게 풀지는 전체 페이지 기준 이사님 의견을 받아 최종 조정합니다.</li>
+<li>블루 · 화이트 멤버스 아이콘은 지웁니다.</li>
+<li>치킨집 · 산후조리원 인터뷰 답변부터 사업주 말투로 다시 쓰고 있습니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261109/wecheck_app_261113.html" target="_blank"><span class="type">앱 체험판 · 11/18 보고본</span>치킨집 · 산후조리원</a></div></td></tr>
+
+<tr><td><b>블로그 운영</b></td><td class="c"><span class="st run">비용 산정 중</span></td><td><ul>
+<li><b>11/18 확인: 세스코가 원하시는 방향은 원천소스 발굴 → 월별 콘텐츠 캘린더 → 원고 작성 → 검수 → 업로드까지 맡는 통합 운영 · 관리형에 가깝습니다.</b></li>
+<li>기존 블로그 이미지 템플릿을 쓸 수 있고, 필요하면 디자인 템플릿을 Claude에 적용해 제작 효율을 높이는 방법을 검토합니다.</li>
+<li>월 8건 통합 운영 · 관리 기준으로 업무 범위와 비용을 산정합니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261116/블로그운영범위_프로세스안_261117.html" target="_blank"><span class="type">11/17 · 협의용 안</span>블로그 운영 범위 · 프로세스</a></div></td></tr>
+
+<tr><td><b>세스코 내부 AI 환경</b><br><span class="small">Bedrock</span></td><td class="c"><span class="st run">진행</span></td><td><ul>
+<li>Bedrock 환경은 보안 설정으로 외부 웹 검색이 막혀 있어, 신규 소재 발굴과 외부 근거 검색에 한계가 있습니다. 같은 하네스 · 스킬을 써도 결과물 품질에 차이가 날 수 있습니다.</li>
+<li><b>11/18 전달: 매트리스케어 카드뉴스 비교본.</b> 데이터전략운영팀의 Sonnet 버전과 기존 Claude 세션에서 Fable로 만든 초안을 한 파일에 나란히 놓았습니다. Fable 쪽은 상세 프롬프트 없이 "매트리스케어 카드뉴스 초안을 만들어 달라"고만 요청한 결과입니다.</li>
+<li>같은 원천소스를 현재 환경과 Bedrock 환경에서 각각 생성해, 근거 · 과학적 표현 · 카피 완성도 차이를 볼 수 있는 비교본을 만듭니다.</li>
+<li>설치 후에는 실제로 쓰면서 스킬 · 하네스를 더 조정합니다.</li>
+<li>GitHub 연동과 지속 업데이트가 가능한지 확인하고, 직접 연동이 어려우면 정기적으로 파일을 드려 내부에서 반영하는 방식을 검토합니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261123/매트리스케어_초안비교_Sonnet5_vs_Fable_261118.html" target="_blank"><span class="type">11/18 · 메일 첨부</span>매트리스케어 초안 비교</a></div></td></tr>
+
+<tr><td><b>콘텐츠 운영 · 결과 보고</b></td><td class="c"><span class="st run">진행</span></td><td><ul>
+<li>시즈널 주제와 상품을 연결한 월별 콘텐츠 캘린더를 구성하고, 소비자 발화와 원천소스 발굴 내용도 함께 관리합니다.</li>
+<li>파일 · 일정 · 담당자 · 진행 히스토리를 아젠다별로 볼 수 있는 운영 화면을 검토합니다.</li>
+<li>LLM 구축 결과 보고는 기존보다 무엇이 나아졌는지 분명히 보이게 보강하고, 내년도 운영 계획과 이어서 설명합니다.</li>
+<li>운영 제안서는 더 다듬고 있습니다.</li>
+</ul></td>
+<td class="out"><div class="chips"><a class="chip" href="../261116/2027운영제안서_초안_261117.html" target="_blank"><span class="type">11/17 · 초안</span>2027 운영 제안서</a></div></td></tr>
+
+<tr><td><b>요청 건</b></td><td class="c"><span class="st run">진행</span></td><td><ul>
+<li><b>시설보완 서비스 통합 카탈로그(11/18 신규, 구규연 매니저님):</b> 청정 · 안전 · 방범 방충망, 실내 · 실외 배수구트랩, 방충필름, 도어씰, 스피드도어를 FIC 통합 카탈로그처럼 상품군 메시지 → 전체 소개 → 제품별 소개(1~2p) → Outro로 묶는 초안입니다. 11/25에 초안을 전달드렸고 의견을 기다리고 있습니다.</li>
+<li>카케어 선물세트 상세페이지 상단: 메시지 구조가 확정되면 상단 문안을 최종 윤문합니다.</li>
+<li>에어퍼퓸 750 리플릿 1 · 2안(11/17), 퍼퓸웨딩 솔루션 페이지 v3(11/17), 냉난방기 리플릿 수정안(11/16)은 전달드렸고 의견을 기다리고 있습니다.</li>
+</ul></td>
+<td class="out"><span class="small">메일 첨부</span></td></tr>
+</tbody>
+</table>
+</details>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<h2 id="s3"><span class="num">03</span>세스코 대기 · 결정</h2>
+
+<h3>세스코에서 받을 것</h3>
+<p class="small">12/23 기준입니다. ①~⑧은 12/16 미팅 리포트 「세스코 확인 및 전달 요청 사항」이고, 나머지는 보내드린 자료에 대한 의견입니다.</p>
+<table>
+<thead><tr><th>항목</th><th class="c">상태</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td>① 결과 보고(본부장 보고) 일정</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/22 구글챗에서 일정을 따로 잡아 주시기로 했습니다.</td></tr>
+<tr><td>② 2027년 운영 견적 검토 · 세부 업무 범위</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/17 메일로 견적을, 12/21 메일로 장표 최종본을 보내드렸습니다.</td></tr>
+<tr><td>③ 세스코 내부 부서 · 시하 · 채널별 대행사 역할 정리</td><td class="c"><span class="st todo">세스코 정리 예정</span></td><td>12/16 미팅에서 세스코가 따로 정리하기로 하셨습니다.</td></tr>
+<tr><td>④ 제품 리플릿 1P 71종 담당자별 검수 의견</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/15 통합본 · 권은경 매니저님.</td></tr>
+<tr><td>⑤ POD 없는 제품 · 출시 예정 3종 · 퍼퓸웨딩 자료</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/15 메일로 다시 요청드렸습니다.</td></tr>
+<tr><td>⑥ 서비스형 1P 구성 · 핵심 소구점 검토</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/16 미팅.</td></tr>
+<tr><td>⑦ 카케어 솔루션 페이지 설문 항목 · 수치</td><td class="c"><span class="st todo">회신 대기</span></td><td>쓸 수 있는 조사 항목과 수치 확인. SK렌터카 이용 고객 만족도 조사는 나오면 공유해 주시기로 했습니다.</td></tr>
+<tr><td>⑧ 위쳌 FS 스탠다드 · 프리미엄별 제공 범위, 전체 제작 범위</td><td class="c"><span class="st todo">회신 대기</span></td><td>카페 · 디저트, 치킨집 구성은 12/17 메일로 받았습니다.</td></tr>
+<tr><td>⑨ FS 업종별 공간 POP · 위쳌 FS 체험판 의견</td><td class="c"><span class="st todo">컨펌 요청</span></td><td>이번 주 자료. 서비스명 표기와 수치 기준은 아래 「결정이 필요한 것」에 있습니다.</td></tr>
+<tr><td>⑩ 덕평자연휴게소 공간 POP 의견</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/18 메일 전달 · 이숙현 팀장님.</td></tr>
+<tr><td>⑪ 시설보완 카탈로그 수정본 의견</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/21 메일 전달 · 구규연 매니저님.</td></tr>
+<tr><td>⑫ 살균소독제70 식기 소독 표현</td><td class="c"><span class="st todo">확인 요청</span></td><td>세스코몰 POINT1에는 '식품이 닿는 곳의 살균소독'에 쓸 수 있다고 되어 있고, 주의사항에는 '식기에 닿지 않도록 할 것'이 있습니다. 식기 소독 원천소스는 확인 전까지 보류합니다.</td></tr>
+<tr><td>⑬ 마이랩 마스터 영업 리플릿 기준 · 참고 자료</td><td class="c"><span class="st todo">회신 대기</span></td><td>김정민 부문장님.</td></tr>
+<tr><td>⑭ 카케어 리플릿 오토바이 버전 의견 · 표시용품 적용 기준</td><td class="c"><span class="st todo">회신 대기</span></td><td>12/9 초안 · 추가 제안 시안 전달 · 김정민 부문장님.</td></tr>
+<tr><td>⑮ 12월 카드뉴스 3종 · 정수기 1P 리플릿 2차 시안 의견</td><td class="c"><span class="st todo">회신 대기</span></td><td>장재혁 책임매니저님(11/26 · 12/2 전달), 구규연 매니저님(12/2 전달).</td></tr>
+<tr><td>이전부터 기다리는 것</td><td class="c"><span class="st todo">이월</span></td><td>1월 카드뉴스 소재 제안(11/30), 결과 보고에 넣을 세스코 내부 사례, 인스타그램 캐릭터형 수정본(11/25) · 캐릭터 톤 파일, 위쳌 풀페이지 이사님 의견, CRM 최종 메시지 · 계약 단계 발송 기준, 에어퍼퓸 750, 퍼퓸웨딩 v3, 냉난방기 리플릿, 카케어 선물세트 메시지 구조, 솔루션 페이지 뼈대, 2027 신제품 · 시즈널 일정, 11월 카드뉴스 · 카케어 키카피, 주방후드 상세페이지. 항목별 메모는 <a href="../261207/index.html#s3" target="_blank">12/9 보고 자료</a>에 있습니다.</td></tr>
+<tr><td>이번 주에 받은 것</td><td class="c"><span class="st done">받음</span></td><td>12/16 미팅 의견, FS 상품 기준 위쳌 상세페이지 · 공간 POP 기획(12/17, 이숙현 팀장님), 27년 1월 · 2월 마케팅포털 카드뉴스 원천소스(12/15, 장재혁 책임매니저님).</td></tr>
+</tbody>
+</table>
+
+<h3>결정이 필요한 것</h3>
+<div class="box amber">
+  <ol>
+    <li><b>결과 보고 일정</b> 본부장 보고 날짜. 시연 영상 준비 일정이 여기에 맞춰집니다.</li>
+    <li><b>2027년 운영 범위 · 견적</b> 운영 범위와 제작 물량, 비용.</li>
+    <li><b>위쳌 제작 범위</b> FS 스탠다드 · 프리미엄별 제공 서비스와 제작할 업종 유형.</li>
+    <li><b>공간 POP 서비스명 표기</b> 방문객 지면에 홈페이지 명칭 「세스코 식품안전 솔루션」과 구성표 상품명 「화이트 위생진단 안심」 중 어느 쪽을 쓸지. 산가 3.0 이하 같은 수치를 카드에 써도 되는지도 함께 확인이 필요합니다.</li>
+    <li><b>SR리포트 템플릿 전달 방식</b> GitHub 연동이 어려우면 MD 파일 묶음으로 드릴지. 권은경 매니저님 담당입니다.</li>
+    <li><b>살균소독제70 식기 소독 표현</b> 식기 소독을 원천소스로 쓸 수 있는지.</li>
+    <li><b>CRM 최종 기준</b> 7/31 버전과 8/6 수정본 중 최종으로 볼 문안, 계약 단계에서 보내는 메시지의 발송 기준.</li>
+  </ol>
+</div>
+
+<div class="foot">
+  산출물은 표의 버튼으로 열립니다. 웹 주소: <a href="https://chloe-sh.github.io/cesco-templates/reports/261221/" target="_blank">chloe-sh.github.io/cesco-templates/reports/261221/</a> · 이전 보고: <a href="../261214/index.html" target="_blank">12/16 보고 자료</a> · <a href="../261207/index.html" target="_blank">12/9 보고 자료</a> · <a href="../261130/index.html" target="_blank">12/2 보고 자료</a> · <a href="../261123/index.html" target="_blank">11/25 보고 자료</a> · <a href="../261116/index.html" target="_blank">11/18 보고 자료</a> · <a href="../261109/index.html" target="_blank">11/11 보고 자료</a> · 모든 시안 캡처: <a href="../../index.html#d103" target="_blank">마스터 템플릿 시안 갤러리</a></div>
+
+</div>
+</body>
+</html>
