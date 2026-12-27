@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세스코 · 이번 주 할 일 · 12/28(월) 기준</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1b1e23; --sub:#646b78; --line:#e4e7ec; --soft:#f2f4f7;
+    --me:#1f5eff; --me-bg:#e8eeff;
+    --dh:#7a3fd6; --dh-bg:#f1e9ff;
+    --sy:#0f8a5f; --sy-bg:#e3f5ec;
+    --js:#0b7f9e; --js-bg:#e1f3f8;
+    --cs:#c0391b; --cs-bg:#fdebe6;
+    --team:#4b5563; --team-bg:#eceef2;
+    --done:#2e7d32; --done-bg:#e6f4e8;
+    --warn:#b26a00; --warn-bg:#fff3dc;
+    --wait:#6b7280; --wait-bg:#eef0f3;
+    --today:#fff8e8; --today-line:#f1c86f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+  a{color:var(--me);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* header */
+  .top h1{font-size:22px;line-height:1.25;margin:0 0 6px;letter-spacing:-.3px}
+  .top h1 small{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:4px}
+  .top .src{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 8px}
+  .glance div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+  .glance b{display:block;font-size:26px;line-height:1.05;margin-bottom:2px}
+  .glance span{font-size:12px;color:var(--sub);line-height:1.35;display:block}
+  .glance .a b{color:var(--cs)} .glance .b b{color:var(--warn)} .glance .c b{color:var(--wait)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:12px;color:var(--sub);align-items:center}
+
+  /* chips */
+  .chip{display:inline-block;font-size:11.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+  .chip.me{background:var(--me-bg);color:var(--me)}
+  .chip.dh{background:var(--dh-bg);color:var(--dh)}
+  .chip.sy{background:var(--sy-bg);color:var(--sy)}
+  .chip.js{background:var(--js-bg);color:var(--js)}
+  .chip.cs{background:var(--cs-bg);color:var(--cs)}
+  .chip.team{background:var(--team-bg);color:var(--team)}
+  .chip.na{background:var(--soft);color:var(--sub);border:1px dashed #c9ced6}
+  .st{display:inline-block;font-size:11.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}
+  .st.done{background:var(--done-bg);color:var(--done)}
+  .st.warn{background:var(--warn-bg);color:var(--warn)}
+  .st.wait{background:var(--wait-bg);color:var(--wait)}
+  .st.cs{background:var(--cs-bg);color:var(--cs)}
+  .st.hot{background:var(--cs);color:#fff}
+
+  /* sections */
+  h2{font-size:18px;margin:34px 0 4px;display:flex;align-items:center;gap:9px;letter-spacing:-.2px}
+  h2 .n{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:12.5px;align-items:center;justify-content:center;flex:none}
+  .lead{margin:0 0 12px;color:var(--sub);font-size:13.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card + .card{margin-top:10px}
+  .head{padding:12px 14px;border-bottom:1px solid var(--line);background:#fafbfc;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14.5px}
+  .head .sp{flex:1}
+  .head small{font-weight:500;color:var(--sub);font-size:12.5px}
+  ul{margin:0;padding:0;list-style:none}
+  ul.items li{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
+  ul.items li:last-child{border-bottom:0}
+  ul.items li .chip{flex:none;margin-top:1px}
+  ul.items li.done{color:var(--sub)}
+  ul.items li.done .txt::before{content:"✔ ";color:var(--done)}
+  ul.items li .txt{flex:1}
+  ul.items li .txt small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+  ul.items li.fixed .txt{font-weight:700;color:var(--cs)}
+  ul.items li.fixed .txt::before{content:"● "}
+
+  /* week */
+  .week{display:grid;grid-template-columns:1fr;gap:10px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .day.today{background:var(--today);border-color:var(--today-line)}
+  .day.today .head{background:transparent;border-color:var(--today-line)}
+  .day.next{opacity:.88}
+
+  /* owner task cards */
+  .task{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .task:last-child{border-bottom:0}
+  .task .t{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .task .t b{font-size:15px;line-height:1.35;flex:1 1 180px}
+  .task .t .due{font-size:12.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .task .t .due.hot{color:var(--cs)}
+  .task .pri{display:inline-flex;width:20px;height:20px;border-radius:5px;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:var(--cs);flex:none;margin-top:1px}
+  .task .pri.b{background:var(--warn)} .task .pri.c{background:var(--wait)}
+  .task ul.b{padding-left:0}
+  .task ul.b li{font-size:14px;padding:3px 0 3px 14px;position:relative;color:#2a2e35}
+  .task ul.b li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:#a4aab5}
+  .task ul.b li.q::before{background:var(--cs)}
+  .task .src{font-size:12px;color:var(--sub);margin-top:6px}
+  .prilegend{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:0 0 10px}
+  .prilegend span i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:3px}
+
+  /* report */
+  .kpi4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 14px}
+  .kpi4 div{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--sub)}
+  .kpi4 div b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:1px}
+  .fmt li{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+  .fmt li:last-child{border-bottom:0}
+  .fmt li .r{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .fmt li .r b{font-size:14.5px}
+  .fmt li .r .st{flex:none}
+  .fmt li .d{color:var(--sub);font-size:13px;margin-top:3px}
+  .links{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+  .links a{font-size:13px;background:var(--me-bg);padding:7px 11px;border-radius:8px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+  details summary{cursor:pointer;padding:13px 14px;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"펼치기";color:var(--sub);font-weight:500;font-size:12.5px;flex:none}
+  details[open] summary::after{content:"접기"}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .body{padding:4px 14px 14px;font-size:14px}
+  details .body h4{margin:14px 0 6px;font-size:14px}
+  details .body h4:first-child{margin-top:10px}
+  details .body ul li{padding:3px 0 3px 14px;position:relative}
+  details .body ul li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:#a4aab5}
+  details .body ul ul{margin-top:2px}
+  details .body ul ul li{font-size:13.5px;color:#3a3f48;padding-left:14px}
+  details .body ul ul li::before{width:4px;height:4px;background:#c9ced6}
+  details .body p.note{color:var(--sub);font-size:13px;margin:10px 0 0}
+  .foot{color:var(--sub);font-size:12.5px;margin-top:28px;line-height:1.7}
+
+  @media (min-width:720px){
+    .wrap{padding:32px 24px 72px}
+    .top h1{font-size:26px}
+    .top h1 small{display:inline;margin-left:10px;font-size:15px}
+    .week{grid-template-columns:repeat(3,1fr)}
+    .week .day:nth-child(4),.week .day:nth-child(5){grid-column:span 1}
+    .kpi4{grid-template-columns:repeat(4,1fr)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+    .two .card + .card{margin-top:0}
+  }
+  @media print{body{background:#fff}.day,.card,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 헤더 -->
+<div class="top">
+  <h1>세스코 · 이번 주 할 일 <small>12/28(월) ~ 12/31(목) · 12/28(월) 기준 · 1/1(금) 신정</small></h1>
+  <div class="src">
+    기준 자료 ① 세스코와 오간 메일 (12/21~12/27) · 12/23 미팅은 취소돼서 미팅 리포트 없음 ·
+    ② 보고 자료 <a href="https://chloe-sh.github.io/cesco-templates/reports/261221/" target="_blank">reports/261221</a> (12/23 서면 보고) ·
+    ③ Slack #208-세스코, 구글챗, Asana
+  </div>
+  <div class="glance">
+    <div class="a"><b>10</b><span>이번 주(12/31 목)까지 할 것</span></div>
+    <div class="b"><b>3</b><span>다음 미팅(12/30 수 · 미정) 전까지</span></div>
+    <div class="c"><b>14</b><span>세스코 답을 기다리는 것 (이월 별도)</span></div>
+  </div>
+  <div class="legend">담당
+    <span class="chip me">실장</span><span class="chip dh">다해</span><span class="chip sy">소연</span><span class="chip js">진선</span><span class="chip cs">세스코</span><span class="chip team">팀</span>
+  </div>
+</div>
+
+<!-- 1. 이번 주 마감 -->
+<h2><span class="n">1</span>이번 주 마감</h2>
+<p class="lead">세스코가 정한 마감은 없어요. 1P 검수 의견 반영이랑 1월 카드뉴스 나머지 보내기가 먼저예요. 1/1(금)이 신정이라 목요일까지예요.</p>
+<div class="week">
+
+  <div class="day today">
+    <div class="head">12/28 (월) <small>오늘</small></div>
+    <ul class="items">
+      <li><span class="chip dh">다해</span><div class="txt">보고서 작업<small>12/26에 월요일에 하기로 함</small></div></li>
+      <li><span class="chip dh">다해</span><div class="txt">1월 카드뉴스 트루에어 · 정수기 보내기<small>Asana 마감 12/24 지남 · 살균소독제70만 12/23에 나감</small></div></li>
+      <li><span class="chip team">팀</span><div class="txt">Asana 12/24 마감 5건 정리<small>1월 3건 · 2월 2건 · 아직 미완료로 남아 있음</small></div></li>
+    </ul>
+  </div>
+
+  <div class="day next">
+    <div class="head">12/30 (수) <small>미팅 자리 · 미정</small></div>
+    <ul class="items">
+      <li><span class="chip team">팀</span><div class="txt">세스코 정기 미팅<small>보통 수요일 · 확정 소식은 못 봄 · 12/23은 취소</small></div></li>
+      <li><span class="chip me">실장</span><div class="txt">12/23 보고 자료 의견 확인<small>위쳌 FS · 공간 POP · 프로모션 · 로켓</small></div></li>
+      <li><span class="chip me">실장</span><div class="txt">1P 권재연 9종 반영본 정리<small>12/27에 배관 · 오탈자 반영본 2개 올림</small></div></li>
+    </ul>
+  </div>
+
+  <div class="day next">
+    <div class="head">이번 주 안 <small>12/31(목)까지 · 마감 미정</small></div>
+    <ul class="items">
+      <li><span class="chip sy">소연</span><div class="txt">1P 권은경 · 권재연 9종 고치기<small>다해 12/24 비교본 오른쪽 기준</small></div></li>
+      <li><span class="chip dh">다해</span><div class="txt">1P 구규연 15종 반영 담당 정하기<small>정수기 비교 3종은 빼기로 함</small></div></li>
+      <li><span class="chip js">진선</span><div class="txt">2월 카드뉴스 2건<small>가정집 S-IPM · 트루에어 (어린이집)</small></div></li>
+      <li><span class="chip sy">소연</span><div class="txt">2월 카드뉴스 카케어 (설 귀성길)<small>12/24 수정본 올림 · 다해 확인</small></div></li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- 2. 담당자별 -->
+<h2><span class="n">2</span>담당자별 할 일</h2>
+<p class="lead">실장은 1P 권재연 9종이랑 12/23 보고 의견 챙기기가 먼저예요. 다해는 1월 카드뉴스 보내기, 소연은 1P 9종, 진선은 2월 카드뉴스가 있어요.</p>
+<div class="prilegend">
+  <span><i style="background:var(--cs)"></i>A 다음 미팅(12/30 예상) 전</span>
+  <span><i style="background:var(--warn)"></i>B 이번 주 안</span>
+  <span><i style="background:var(--wait)"></i>C 결과 보고 · 2027 협의용</span>
+</div>
+
+<div class="card">
+  <div class="head"><span class="chip me">실장</span> 7건 <span class="sp"></span><small>A 3 · B 2 · C 2</small></div>
+
+  <div class="task">
+    <div class="t"><span class="pri">A</span><b>1P 권재연 9종 반영본 정리</b><span class="due hot">이번 주</span><span class="st warn">진행</span></div>
+    <ul class="b">
+      <li>권은경 매니저 12/22 메일 의견 반영</li>
+      <li>위생해충 관리는 두 상품으로 나눠서 소개</li>
+      <li>나눌 상품: 위생해충 서식제어 솔루션, 위생해충 배관 솔루션</li>
+      <li>배관 솔루션은 12/22 메일에 온 상품 소개서 기준</li>
+      <li>12/27 채널에 배관 반영본, 배관 · 오탈자 반영본 2개 올림</li>
+      <li class="q">세스코에 보냈다는 기록은 아직 못 봄</li>
+    </ul>
+    <div class="src">권은경 매니저 메일 12/22 · Slack #208-세스코 12/27</div>
+  </div>
+
+  <div class="task">
+    <div class="t"><span class="pri">A</span><b>12/23 보고 자료 의견 챙기기</b><span class="due hot">미팅 전</span><span class="st wait">대기</span></div>
+    <ul class="b">
+      <li>12/23 미팅 대신 09:30 메일로 보냄</li>
+      <li>받는 사람: 이숙현 팀장, 김정민 부문장</li>
+      <li>위쳌 FS 상세페이지 6개 업종 · 카페 · 치킨집 체험판</li>
+      <li>FS 업종별 공간 POP 6개 업종</li>
+      <li>세스코몰 프로모션 샘플 v5 · 로켓 기획전 B안</li>
+      <li class="q">의견은 아직 못 받음</li>
+      <li>의견이 없어도 더 다듬을 것 있는지 보기로 함 (다해 12/26)</li>
+    </ul>
+    <div class="src">reports/261221 · Slack #208-세스코 12/23</div>
+  </div>
+
+  <div class="task">
+    <div class="t"><span class="pri">A</span><b>다음 미팅 날짜 확인</b><span class="due hot">12/30 수</span><span class="st wait">미정</span></div>
+    <ul class="b">
+      <li>12/23 정기 미팅은 취소 (12/22 구글챗)</li>
+      <li>급한 건은 메일로 주고받기로 함</li>
+      <li class="q">12/30 미팅 소식은 아직 못 봄</li>
+    </ul>
+    <div class="src">구글챗 12/22</div>
+  </div>
+
+  <div class="task">
+    <div class="t"><span class="pri b">B</span><b>결과 보고 일정 기다리기</b><span class="due">이번 주</span><span class="st wait">대기</span></div>
+    <ul class="b">
+      <li>세스코가 일정을 따로 잡기로 함</li>
+      <li>장표 최종본은 12/21 메일로 보냄 (PPT · HTML)</li>
+      <li>이숙현 팀장이 12/24에 보고서 비밀번호 다시 요청</li>
+      <li>다해가 12/24 구글챗으로 다시 보냄</li>
+    </ul>
+    <div class="src">구글챗 12/22 · 12/24 · Slack #208-세스코 12/23 ~ 12/25</div>
+  </div>
+
+  <div class="task">
+    <div class="t"><span class="pri b">B</span><b>공간 POP 의견 받기</b><span class="due">이번 주</span><span class="st wait">대기</span></div>
+    <ul class="b">
+      <li>덕평휴게소 초안: 12/18 메일로 보냄</li>
+      <li>FS 업종별 6개: 12/23 보고 자료에 넣음</li>
+      <li>형식은 3가지 (카페 형식, 다정한 버전, 아파트 형식)</li>
+      <li class="q">둘 다 의견은 아직 못 받음 (아래 ①, ⑨)</li>
+    </ul>
+    <div class="src">reports/261221 · Slack #208-세스코 12/22</div>
+  </div>
+
+  <div class="task">
+    <div class="t"><span class="pri c">C</span><b>시연 영상</b><span class="due">보고 전</span><span class="st warn">준비</span></div>
+    <ul class="b">
+      <li>다해 12/19 녹화본 있음</li>
+      <li>녹화 방식 · 결과물 품질은 같이 정하기</li>
+      <li>12/16 의견: 원천소스 엑셀 넣는 것부터 초안 나오는 것까지</li>
+    </ul>
+    <div class="src">Slack DM 12/20 · 12/16 미팅 리포트</div>
+  </div>
+
+  <div class="task">
+    <div class="t"><span class="pri c">C</span><b>2027 견적 · 업무 범위 협의</b><span class="due">세스코 검토 뒤</span><span class="st wait">대기</span></div>
+    <ul class="b">
+      <li>견적은 12/17 메일로 보냄</li>
+      <li>세스코가 검토한 뒤 범위 · 물량 · 비용 협의</li>
+      <li>블로그는 시하가 게시 · 운영까지 맡는 쪽으로 검토</li>
+      <li>세스코 안 역할 · 대행사 운영은 세스코가 정리</li>
+    </ul>
+    <div class="src">12/16 미팅 리포트 · reports/261221</div>
+  </div>
+</div>
+
+<div class="two" style="margin-top:10px">
+  <div class="card">
+    <div class="head"><span class="chip dh">다해</span> 차장</div>
+    <ul class="items">
+      <li><span class="st hot">12/28</span><div class="txt">보고서 작업<small>12/26에 월요일에 하기로 함</small></div></li>
+      <li><span class="st hot">이번 주</span><div class="txt">1월 카드뉴스 트루에어 · 정수기 보내기<small>트루에어는 4페이지 안 · 정수기는 진선 12/24 수정안</small></div></li>
+      <li><span class="st warn">이번 주</span><div class="txt">1P 구규연 15종 반영 담당 정하기<small>정수기 비교 3종 빼고 · 12/24 메일</small></div></li>
+      <li><span class="st warn">이번 주</span><div class="txt">1P 수정본 세스코에 차례로 보내기<small>권은경 · 권재연 · 구규연 분</small></div></li>
+      <li><span class="st warn">이번 주</span><div class="txt">Asana 12/24 마감 5건 정리<small>완료 처리하거나 날짜 다시 잡기</small></div></li>
+      <li><span class="st wait">미정</span><div class="txt">기름때세정제 '고밀도 폼' 표현 확인<small>12/16 미팅에서 나온 것</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">카케어 솔루션 페이지 수정본<small>12/24 · 김정민 부문장</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">1월 카드뉴스 살균소독제70 초안 2안<small>12/23 · 장재혁 책임</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">1P 권은경 · 권재연 9종 비교본<small>12/24 채널</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">2월 원천소스 다듬은 엑셀<small>12/23 채널</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">템플릿 구성안 URL · 보고서 비밀번호 다시 전달<small>12/24 · 이숙현 팀장</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">세스코몰 프로모션 샘플 v5 · 로켓 기획전 B안<small>12/22</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">시설보완 카탈로그 수정본<small>12/21 · 구규연 매니저</small></div></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="head"><span class="chip sy">소연</span> 과장</div>
+      <ul class="items">
+      <li><span class="st hot">이번 주</span><div class="txt">1P 권은경 · 권재연 9종 고치기<small>다해 12/24 비교본 오른쪽 기준</small></div></li>
+      <li><span class="st warn">확인</span><div class="txt">2월 카드뉴스 카케어 (설 귀성길)<small>12/24 수정본 올림 · Asana 마감 없음</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">1월 카드뉴스 살균소독제70 (영유아)<small>12/22 반영 · 12/23 세스코로 나감</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">1P 권재연 검토본 정리<small>12/24 Asana</small></div></li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="head"><span class="chip js">진선</span> 과장</div>
+      <ul class="items">
+      <li><span class="st hot">이번 주</span><div class="txt">2월 카드뉴스 2건<small>가정집 S-IPM · 트루에어 (어린이집) · 어린이집 초안 12/22</small></div></li>
+      <li><span class="st warn">확인</span><div class="txt">1월 정수기 (사업장) 수정안<small>12/24 다해에게 전달 · 세스코에는 아직</small></div></li>
+      <li><span class="st wait">대기</span><div class="txt">카케어 오토바이 버전 의견 오면 반영<small>김정민 부문장 · 12/9 보냄</small></div></li>
+      <li><span class="st wait">대기</span><div class="txt">살균소독제70 식기 소독 원천소스<small>세스코 확인 뒤 다시</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">원천소스 재료에 상품 연결 고리 추가<small>12/22 채널</small></div></li>
+      <li class="done"><span class="st done">완료</span><div class="txt">공기청정기 위해요소 조사<small>12/22 ~ 12/23 채널</small></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 세스코 대기 -->
+<h2><span class="n">3</span>세스코에서 받아야 하는 것</h2>
+<p class="lead">①, ③, ⑦, ⑩, ⑪은 지난주에 보낸 것에 대한 의견이에요. 나머지는 예전부터 기다리는 거예요.</p>
+<div class="card">
+  <ul class="items">
+      <li><span class="chip cs">세스코</span><div class="txt">① 12/23 보고 자료 의견<small>위쳌 FS · FS 공간 POP · 프로모션 v5 · 로켓 B안 · 이숙현 팀장 · 김정민 부문장</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">② 결과 보고 일정<small>세스코가 따로 잡기로 함</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">③ 결과 보고 · 2027 장표 최종본 의견<small>12/21 메일</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">④ 2027 견적 · 업무 범위, 세스코 안 역할 · 대행사 운영 정리<small>견적은 12/17 메일</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑤ 1P 나머지 담당자 검수 의견<small>권은경 · 권재연 · 구규연 분은 받음</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑥ 1P 자료: POD 없는 제품 · 출시 예정 3종 · 퍼퓸웨딩, 서비스형 구성 검토<small>12/15 메일 · 12/16 미팅</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑦ 카케어 솔루션 페이지 수정본 의견<small>김정민 부문장 · 12/24 두 번째 메일 기준</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑧ 위쳌 FS 스탠다드 · 프리미엄 제공 범위, 전체 제작 범위<small>카페 · 디저트, 치킨집은 12/17 메일로 받음</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑨ 덕평휴게소 공간 POP 의견<small>이숙현 팀장 · 12/18 보냄</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑩ 1월 카드뉴스 살균소독제70 초안 의견<small>장재혁 책임 · 12/23 보냄</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑪ 시설보완 카탈로그 수정본 의견<small>구규연 매니저 · 12/21 보냄</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑫ 살균소독제70 식기 소독 표현<small>세스코몰 설명과 주의사항이 서로 안 맞음</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑬ 마이랩 마스터 리플릿 기준 · 자료<small>김정민 부문장</small></div></li>
+      <li><span class="chip cs">세스코</span><div class="txt">⑭ 카케어 오토바이 버전 의견 · 표시용품 기준<small>김정민 부문장 · 12/9</small></div></li>
+      <li><span class="st wait">이월</span><div class="txt">예전부터 답 없는 것: 12월 카드뉴스 3종 · 정수기 1P 2차 시안 (11/26 ~ 12/2) / 1월 카드뉴스 소재 제안 (11/30) / 결과 보고에 세스코 내부 사례 / 인스타 캐릭터 수정본 (11/25) · 톤 파일 / 장소별 추천 사업장 CTA / 성과 비교 자료 / 로켓 카테고리 묶는 기준 / CRM 문자 플로우 · 계약 단계 기준 / 고객 메시지 가이드라인 / 위쳌 풀페이지 이사님 의견 / 에어퍼퓸 750 / 퍼퓸웨딩 v3 / 냉난방기 리플릿 / 카케어 선물세트 메시지 구조 / 환경위생용품형 뼈대 / 2027 신제품 · 시즈널 일정 / 11월 카드뉴스 · 카케어 키카피 · 주방후드<small>12/23 보고 자료 · 지난 판 3번</small></div></li>
+      <li class="done"><span class="st done">받음</span><div class="txt">1P 1차 검수 의견<small>12/22 · 권은경 매니저 · 권재연 9종 · 권은경 1~6번</small></div></li>
+      <li class="done"><span class="st done">받음</span><div class="txt">1P 추가 검수 의견<small>12/24 · 구규연 15종 · 권은경 7~9번</small></div></li>
+      <li class="done"><span class="st done">받음</span><div class="txt">위생해충 배관 솔루션 상품 소개서<small>12/22 메일 첨부</small></div></li>
+      <li class="done"><span class="st done">받음</span><div class="txt">카케어 소비자 조사 원본<small>12/23 · 김정민 부문장</small></div></li>
+      <li class="done"><span class="st done">받음</span><div class="txt">12/23 미팅 취소 · 결과 보고 일정은 따로<small>12/22 구글챗</small></div></li>
+  </ul>
+</div>
+
+<!-- 4. 참고 -->
+<h2><span class="n">4</span>참고</h2>
+<p class="lead">급하지 않은 것. 필요할 때 펼쳐 보기.</p>
+
+<details>
+  <summary>보고 자료 · reports/261221 (12/23 서면 보고) · 결과 보고 최종본</summary>
+  <div class="body" style="padding:0">
+    <p style="margin:10px 14px 0;font-size:13px;color:var(--sub)">12/23 미팅 대신 메일로 보낸 판. 결과 보고 장표 최종본도 같은 폴더에 있어요 (비밀번호).</p>
+    <div class="kpi4">
+      <div><b>위쳌 FS 6개 업종</b>상세페이지 초안 · 12/22</div>
+      <div><b>FS 공간 POP 6개 업종</b>3가지 형식 · 12/23</div>
+      <div><b>1P 검수 의견</b>3명분 받음</div>
+      <div><b>세스코 대기 14</b>위 3번과 같음</div>
+    </div>
+    <ul class="fmt" style="border-top:1px solid var(--line)">
+      <li><div class="r"><b>제품 리플릿 1P</b><span class="st warn">반영 중</span></div><div class="d">권은경 · 권재연 · 구규연 검수 의견 · 정수기 비교 3종 빼기</div></li>
+      <li><div class="r"><b>위쳌 FS 상세페이지</b><span class="st cs">컨펌 요청</span></div><div class="d">6개 업종 초안 · 카페 · 치킨집 체험판</div></li>
+      <li><div class="r"><b>FS 업종별 공간 POP</b><span class="st cs">컨펌 요청</span></div><div class="d">6개 업종 · 12/23판</div></li>
+      <li><div class="r"><b>프로모션 · 로켓 기획전</b><span class="st cs">컨펌 요청</span></div><div class="d">프로모션 샘플 v5 · 로켓 B안 · 12/22</div></li>
+      <li><div class="r"><b>카케어 솔루션 페이지</b><span class="st wait">회신 대기</span></div><div class="d">12/24 수정본 · 소비자 조사 수치</div></li>
+      <li><div class="r"><b>시설보완 카탈로그</b><span class="st wait">회신 대기</span></div><div class="d">12/21 수정본</div></li>
+      <li><div class="r"><b>1월 카드뉴스</b><span class="st warn">진행</span></div><div class="d">살균소독제70 보냄 · 트루에어 · 정수기 남음</div></li>
+      <li><div class="r"><b>결과 보고 · 2027</b><span class="st warn">최종본</span></div><div class="d">12/21 메일 · 일정은 세스코가 잡기로</div></li>
+    </ul>
+    <div class="links">
+      <a href="https://chloe-sh.github.io/cesco-templates/reports/261221/" target="_blank">12/23 보고 자료</a>
+      <a href="https://chloe-sh.github.io/cesco-templates/reports/261221/deck/" target="_blank">결과 보고 장표 최종본 (비밀번호)</a>
+      <a href="https://chloe-sh.github.io/cesco-templates/reports/261214/" target="_blank">12/16 보고 자료</a>
+      <a href="https://chloe-sh.github.io/cesco-templates/" target="_blank">마스터 템플릿</a>
+      <a href="https://chloe-sh.github.io/cesco-templates/links/" target="_blank">작업물 링크 모음</a>
+      <a href="https://chloe-sh.github.io/cesco-templates/weekly/261221.html" target="_blank">지난 판 (12/21)</a>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>지난주에 정해진 것 (미팅 대신 메일 · 구글챗)</summary>
+  <div class="body">
+    <h4>미팅 · 일정</h4>
+    <ul>
+      <li>12/23 정기 미팅은 취소</li>
+      <li>그 주 보고는 12/23 메일로 대신</li>
+      <li>결과 보고 일정은 세스코가 따로 잡기로</li>
+      <li>그래서 이번 주엔 미팅 리포트 메일이 없어요</li>
+    </ul>
+    <h4>1P 리플릿 (권은경 매니저 메일)</h4>
+    <ul>
+      <li>위생해충 관리는 서식제어 솔루션, 배관 솔루션 두 상품으로 나눠서</li>
+      <li>배관 솔루션은 12/22에 받은 상품 소개서 기준</li>
+      <li>에어컨 클리닝 가정집: 하단에 고객센터 칸</li>
+      <li>주방후드 클리닝 가정집: 하단에 전후 사진</li>
+      <li>무료 · 긴급진단: 신청 QR 2개 (세스코몰, 홈페이지)</li>
+      <li>구서 솔루션: 하단은 '세스코의 확실한 솔루션' 디바이스로</li>
+      <li>디스클레이머는 홈페이지 기준으로</li>
+      <li>정수기 비교 3종 (필터, 가정용 직수, 사업장용 탱크)은 이번에 빼기</li>
+      <li>이 3종은 나중에 다른 형식으로 다시 기획</li>
+    </ul>
+    <h4>카케어</h4>
+    <ul>
+      <li>김정민 부문장이 소비자 조사 원본을 보내 줌 (12/23)</li>
+      <li>12/24 수정본은 두 번째 메일로 봐 달라고 함</li>
+    </ul>
+    <h4>카드뉴스</h4>
+    <ul>
+      <li>1월 살균소독제70 초안 2안 보냄 (12/23)</li>
+      <li>1안: 노로바이러스 위험과 예방 · 관리</li>
+      <li>2안: 일상 속 접촉 감염과 경로별 위생 관리</li>
+      <li>트루에어 · 정수기는 아직 안 나감</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>지난주(12/21~12/27)에 끝난 것</summary>
+  <div class="body">
+    <ul>
+      <li>결과 보고 · 2027 장표 최종본 발송 (실장, 12/21)</li>
+      <li>시설보완 카탈로그 수정본 발송 (다해, 12/21)</li>
+      <li>1월 트루에어 (원룸) 카드뉴스 수정본 (진선, 12/21)</li>
+      <li>위쳌 FS 상세페이지 6개 업종 · 체험판 (실장, 12/22)</li>
+      <li>FS 업종별 공간 POP v1 · v2 (실장, 12/22)</li>
+      <li>세스코몰 프로모션 샘플 v5 · 로켓 기획전 B안 (다해 · 실장, 12/22 ~ 12/23)</li>
+      <li>원천소스 재료 연결 고리 추가 · 공기청정기 위해요소 조사 (진선, 12/22 ~ 12/23)</li>
+      <li>12/23 보고 자료 메일 (실장, 12/23)</li>
+      <li>1월 살균소독제70 카드뉴스 초안 발송 (다해 · 소연, 12/23)</li>
+      <li>2월 원천소스 다듬은 엑셀 (다해, 12/23)</li>
+      <li>카케어 솔루션 페이지 수정본 발송 (다해, 12/24)</li>
+      <li>1P 권은경 · 권재연 9종 비교본 (다해, 12/24)</li>
+      <li>템플릿 구성안 URL · 보고서 비밀번호 다시 전달 (다해, 12/24)</li>
+      <li>1P 권재연 9종 배관 · 오탈자 반영본 (실장, 12/27)</li>
+    </ul>
+  </div>
+</details>
+
+<p class="foot">
+  매주 월요일 07:00에 새로 바뀌어요. 이 판은 12/28(월) 오전까지 들어온 메일 · Slack · 구글챗 · Asana 기준이에요.<br>
+  12/25(금)부터 12/27(일)까지 세스코 쪽 새 메일 · 메시지는 없었어요.
+</p>
+
+</div>
+</body>
+</html>
