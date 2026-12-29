@@ -23,6 +23,8 @@ const items = manifest.items;
 const groups = manifest.groups.map((g, i) => ({ ...g, n: i + 1, items: items.filter(it => it.group === g.key) })).filter(g => g.items.length);
 const total = items.length;
 const capDate = manifest.captured;
+const updDate = manifest.updated || capDate;
+const docNotes = manifest.docNotes || {};
 const [cy, cm, cd] = capDate.split('-');
 
 function card(it, skipTpl) {
@@ -49,9 +51,9 @@ function card(it, skipTpl) {
 
 // ---------- 본문 ----------
 let body = '';
-body += `<article class="doc" id="d103" hidden><header class="dochead"><div class="crumb"><span class="cr-code">··</span><span class="cr-name">개요</span><span class="cr-sep">/</span><span class="cr-label">시안 갤러리</span><span class="stat s-ok">${capDate} 캡처</span></div><div class="path">${capDir}/ · reports/ 폴더의 시안 ${total}건을 ${capDate}에 캡처 · 재생성은 scripts/capture_reports.mjs → scripts/build_gallery.mjs</div></header>`;
+body += `<article class="doc" id="d103" hidden><header class="dochead"><div class="crumb"><span class="cr-code">··</span><span class="cr-name">개요</span><span class="cr-sep">/</span><span class="cr-label">시안 갤러리</span><span class="stat s-ok">${updDate} 갱신</span></div><div class="path">${capDir}/ · reports/ 폴더의 시안 ${total}건 · 캡처 ${capDate} ~ ${updDate} · 재생성은 scripts/capture_reports.mjs → scripts/build_gallery.mjs</div></header>`;
 body += `<h1>시안 갤러리 — 템플릿별 시안 ${total}건 한눈에 보기</h1>`;
-body += `<p class="idx-lead">만든 시안을 채널별로 모았습니다. ★ 표시는 최종본입니다. 채널 칩을 누르면 주소가 <code>#d103/채널키</code>로 바뀌어 그 채널만 보이는 링크를 공유할 수 있습니다(카드뉴스 유형 고르기: <code>#d103/cardnews</code>). 템플릿을 고를 때 글로 된 규칙보다 완성된 모습부터 보고 싶을 때 씁니다. <strong>썸네일을 누르면 전체 캡처</strong>가 크게 열리고, <strong>열기 ↗</strong>는 탭·스와이프가 그대로 움직이는 실제 페이지를 새 창에 엽니다. 카드 아래 칩은 그 시안이 따른 템플릿 문서입니다.</p>`;
+body += `<p class="idx-lead">만든 시안을 채널별로 모았습니다. ★ 표시는 포맷별 최신판입니다(${updDate} 기준). 확정 · 회신 대기 · 초안 같은 상태는 카드의 날짜 옆에 적었습니다. 채널 칩을 누르면 주소가 <code>#d103/채널키</code>로 바뀌어 그 채널만 보이는 링크를 공유할 수 있습니다(카드뉴스 유형 고르기: <code>#d103/cardnews</code>). 템플릿을 고를 때 글로 된 규칙보다 완성된 모습부터 보고 싶을 때 씁니다. <strong>썸네일을 누르면 전체 캡처</strong>가 크게 열리고, <strong>열기 ↗</strong>는 탭·스와이프가 그대로 움직이는 실제 페이지를 새 창에 엽니다. 카드 아래 칩은 그 시안이 따른 템플릿 문서입니다.</p>`;
 body += `<div class="wide gal-filter" role="tablist" aria-label="채널 필터"><button type="button" class="gal-chip on" data-gal="all">전체 <b>${total}</b></button>`;
 for (const g of groups) body += `<button type="button" class="gal-chip" data-gal="${g.key}">${esc(g.label)} <b>${g.items.length}</b></button>`;
 body += `</div>`;
@@ -61,12 +63,12 @@ for (const g of groups) {
   body += `<h2 id="d103-s${g.n}"><span class="secnum">${String(g.n).padStart(2, '0')}</span>${esc(g.label)} <span class="gal-count">${g.items.length}건</span></h2>`;
   body += `<p class="gal-desc">${esc(g.desc)}`;
   if (g.tpl.length) body += ` <span class="gal-tpl">템플릿: ${g.tpl.map(t => `<button type="button" class="xref" data-goto="${t.id}">${esc(t.label)}</button>`).join(' · ')}</span>`;
-  else body += ` <span class="gal-tpl">템플릿 문서 없음 (콘텐츠·기능 트랙 — 보고 자료 <a href="reports/261028/index.html" target="_blank" rel="noopener">10/28 위쳌 9종 비교 ↗</a>)</span>`;
+  else body += ` <span class="gal-tpl">${g.noTpl || '템플릿 문서 없음'}</span>`;
   body += `</p><div class="gal-grid">`;
   for (const it of g.items) body += card(it);
   body += `</div></section>`;
 }
-body += `<h2 id="d103-s${groups.length + 1}"><span class="secnum">${String(groups.length + 1).padStart(2, '0')}</span>근거와 이력</h2><ul><li>${capDate}: reports/261020·261022·261026·261028 폴더의 시안 HTML ${total}건을 Edge 헤드리스(1280px 폭)로 캡처. 썸네일은 상단 1600px, 전체 캡처는 5200px까지 찍고 아래 빈 여백을 잘랐습니다. 탭·스와이프·버튼이 있는 시안은 첫 화면 기준이라 실제 페이지와 다를 수 있습니다.</li><li>2026-11-24: 최종본 3건(제품 리플릿 1P 4종 V8 · 2P 샘플 4종 v3 · SR리포트 샘플 시안 1안·2안)을 reports/261123에서 캡처해 추가하고, SR리포트 그룹을 새로 만들었습니다. 이 3건의 캡처일은 11/24입니다.</li><li>2026-11-02: 리플릿은 전부 실물 디자인형(A4 2면, 원고는 v2 그대로)으로 캡처했습니다. 코드 초안형은 카드의 "초안" 링크로 볼 수 있습니다.</li><li>포함하지 않은 파일: 보고 자료 2건(reports/261026/index.html · reports/261028/index.html), 옛 주소 안내 페이지, 엑셀·이미지·스크립트.</li><li>시안이 늘면 <code>${capDir}/manifest.json</code>에 항목을 추가하고 <code>node scripts/capture_reports.mjs</code> → <code>node scripts/build_gallery.mjs</code> 순서로 다시 만듭니다. 캡처 1건당 2초쯤 걸립니다.</li></ul>`;
+body += `<h2 id="d103-s${groups.length + 1}"><span class="secnum">${String(groups.length + 1).padStart(2, '0')}</span>근거와 이력</h2><ul><li>${capDate}: reports/261020·261022·261026·261028 폴더의 시안 HTML ${total}건을 Edge 헤드리스(1280px 폭)로 캡처. 썸네일은 상단 1600px, 전체 캡처는 5200px까지 찍고 아래 빈 여백을 잘랐습니다. 탭·스와이프·버튼이 있는 시안은 첫 화면 기준이라 실제 페이지와 다를 수 있습니다.</li><li>2026-12-29: 12/30 보고 자료의 「제작물 최신판」에 있는 28건(리플릿 4 · 상품 상세페이지 1 · 솔루션 페이지 4 · 카드뉴스 4 · 장소별 추천페이지 1 · 프로모션 페이지 1 · 로켓 기획전 1 · POP 4 · SR리포트 1 · 위쳌 4 · 고객 메시지 1 · 요청 건 2)을 캡처해 추가했습니다. ★는 최종본이 아니라 포맷별 최신판 표시로 바꾸고, 11/24본 · 10/30 채택본의 ★는 내렸습니다. 각 템플릿 문서의 시안 띠에는 그 뒤 회의에서 정한 내용을 함께 적었습니다. 비밀번호로 여는 결과 보고 장표와 PPT · PDF로만 드린 자료는 넣지 않았습니다.</li><li>2026-11-24: 최종본 3건(제품 리플릿 1P 4종 V8 · 2P 샘플 4종 v3 · SR리포트 샘플 시안 1안·2안)을 reports/261123에서 캡처해 추가하고, SR리포트 그룹을 새로 만들었습니다. 이 3건의 캡처일은 11/24입니다.</li><li>2026-11-02: 리플릿은 전부 실물 디자인형(A4 2면, 원고는 v2 그대로)으로 캡처했습니다. 코드 초안형은 카드의 "초안" 링크로 볼 수 있습니다.</li><li>포함하지 않은 파일: 보고 자료 2건(reports/261026/index.html · reports/261028/index.html), 옛 주소 안내 페이지, 엑셀·이미지·스크립트.</li><li>시안이 늘면 <code>${capDir}/manifest.json</code>에 항목을 추가하고 <code>node scripts/capture_reports.mjs</code> → <code>node scripts/build_gallery.mjs</code> 순서로 다시 만듭니다. 캡처 1건당 2초쯤 걸립니다.</li></ul>`;
 const lbHtml = `<div class="gal-lb" id="gal-lb" hidden><div class="gal-lb-bar"><span id="gal-lb-title"></span><a id="gal-lb-open" href="#" target="_blank" rel="noopener">실제 페이지 열기 ↗</a><button type="button" id="gal-lb-close" aria-label="닫기">닫기 ✕</button></div><div class="gal-lb-scroll"><img id="gal-lb-img" src="" alt=""></div></div>`;
 body += `</article>`;
 
@@ -119,6 +121,10 @@ const css = `
 .gal-grid-s{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:.65rem;margin:0}
 .gal-grid-s .gal-title{font-size:.84rem}
 .gal-grid-s .gal-card figcaption{padding:.5rem .65rem .6rem}
+.gal-note{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--rule);font-size:.86rem;color:var(--ink-2)}
+.gal-note b{display:block;font-size:.8rem;font-weight:800;color:var(--ink);margin-bottom:.3rem}
+.gal-note ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.25rem}
+.gal-note li{line-height:1.6}
 .gal-lb{position:fixed;inset:0;z-index:50;background:rgba(10,16,21,.86);display:flex;flex-direction:column}
 .gal-lb[hidden]{display:none!important}
 .gal-lb-bar{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;background:var(--surface);border-bottom:1px solid var(--rule);color:var(--ink);font-size:.86rem}
@@ -191,7 +197,7 @@ const byDoc = {};
 for (const it of items) for (const t of it.tpl) (byDoc[t] = byDoc[t] || []).push(it);
 let stripped = 0;
 for (const [doc, list] of Object.entries(byDoc)) {
-  const strip = `<div class="wide gal-strip" data-gal-strip="${doc}"><div class="gal-strip-head"><b>이 템플릿으로 만든 시안 <span>${list.length}건</span></b><span class="gal-strip-hint">썸네일 = 전체 캡처 · 열기 ↗ = 실제 페이지 · ${capDate} 캡처</span><button type="button" class="xref" data-goto="d103">시안 갤러리 전체 →</button></div><div class="gal-grid gal-grid-s">${list.map(it => card(it, doc)).join('')}</div></div>`;
+  const strip = `<div class="wide gal-strip" data-gal-strip="${doc}"><div class="gal-strip-head"><b>이 템플릿으로 만든 시안 <span>${list.length}건</span></b><span class="gal-strip-hint">썸네일 = 전체 캡처 · 열기 ↗ = 실제 페이지 · ★ = 최신판 · ${updDate} 갱신</span><button type="button" class="xref" data-goto="d103">시안 갤러리 전체 →</button></div><div class="gal-grid gal-grid-s">${list.map(it => card(it, doc)).join('')}</div>${docNotes[doc] ? `<div class="gal-note"><b>회의에서 정한 내용 · 12/30 보고 자료 기준</b><ul>${docNotes[doc].map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}</div>`;
   const start = `<!-- GALLERY:DOC:${doc}:START -->`, end = `<!-- GALLERY:DOC:${doc}:END -->`;
   const a = html.indexOf(start), b = html.indexOf(end);
   if (a !== -1 && b !== -1) { html = html.slice(0, a + start.length) + strip + html.slice(b); stripped++; continue; }

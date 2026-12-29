@@ -1,0 +1,221 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--background:#141416;--foreground:#f5f5f4;--muted-foreground:rgba(245,245,244,.58);--surface-primary:rgba(245,245,244,.08);--border:rgba(245,245,244,.12);--chart-1:#38bdf8;--chart-3:#fbbf24;--chart-4:#c084fc;--radius:.625rem;--font-sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:Consolas,Menlo,monospace}
+html{background:var(--background);color:var(--foreground);font:14px/1.5 var(--font-sans)}
+body{margin:0 auto;max-width:820px;padding:40px 24px 64px}
+html.emb body{padding:28px 24px 36px}html.emb .top{display:none}
+.top{margin-bottom:26px}.top h1{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0}.top p{margin:6px 0 0;font-size:13px;color:var(--muted-foreground)}
+</style>
+<title>세스코 스킬 · 하네스 워크플로우</title>
+<style>
+.g-a{--g:var(--chart-4)}.g-b{--g:var(--chart-1)}.g-c{--g:var(--chart-3)}
+button{font:inherit;font-size:12px;color:var(--foreground);background:transparent;border:1px solid var(--border);border-radius:999px;padding:4px 11px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{background:var(--surface-primary)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.tabs button.on{background:var(--g);border-color:var(--g);color:var(--background);font-weight:600}
+.kick{font-size:11px;font-weight:600;color:var(--g);font-variant-numeric:tabular-nums}
+h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:2px 0 0}
+.pat{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-top:14px}
+.pat b{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--g)}
+.pat span{font-size:13px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 28px;margin-top:14px}
+.two span{display:block;font-size:11px;color:var(--muted-foreground);margin-bottom:3px}
+.two p{margin:0;font-size:13px;line-height:1.65}
+.two .j p{color:var(--muted-foreground)}
+.flow{position:relative;display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:30px;padding-bottom:4px}
+.wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.w{fill:none;stroke:color-mix(in oklab,var(--g) 60%,transparent);stroke-width:1.2;stroke-dasharray:3 5;opacity:0;animation:show .4s ease-out forwards,run 1.5s linear infinite}
+.w.loop{stroke:var(--g);stroke-dasharray:5 4;stroke-width:1.3}
+.lt{font-size:10.5px;fill:var(--g);font-weight:600;opacity:0;animation:show .4s ease-out forwards}
+@keyframes show{to{opacity:1}}
+@keyframes run{to{stroke-dashoffset:-16}}
+.nd,.pl{position:relative;z-index:1;box-sizing:border-box;opacity:0;animation:drop .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.nd{width:min(420px,calc(100% - 104px));padding:9px 14px 10px;border-radius:12px;border:1px solid color-mix(in oklab,var(--g) 50%,transparent);background:color-mix(in oklab,var(--g) 12%,var(--background))}
+.tm{display:flex;flex-wrap:wrap;gap:1px 10px;align-items:baseline}
+.tm code{font-family:var(--font-mono);font-size:10.5px;color:var(--g)}
+.tm i{font-style:normal;font-size:12px}
+.nd b{display:block;font-size:13px;font-weight:600;letter-spacing:-.01em;margin-top:5px}
+.nd .s{display:block;font-size:11px;line-height:1.45;color:var(--muted-foreground);margin-top:1px}
+.nd.io{background:var(--background);border:1px dashed color-mix(in oklab,var(--foreground) 34%,transparent)}
+.nd.io code{color:var(--muted-foreground)}
+.nd.gate{background:var(--g);border-color:var(--g)}
+.nd.gate code,.nd.gate i,.nd.gate b,.nd.gate .s{color:var(--background)}
+.nd.gate code,.nd.gate .s{opacity:.78}
+.par{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;width:min(100%,calc(var(--n)*132px))}
+.pl{display:flex;align-items:center;justify-content:center;text-align:center;min-height:36px;padding:5px 6px;border-radius:10px;font-size:11px;font-weight:500;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border:1px solid color-mix(in oklab,var(--g) 42%,transparent);background:color-mix(in oklab,var(--g) 7%,var(--background))}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px;margin-top:30px;padding-top:18px;border-top:1px solid var(--border)}
+.meta b{display:block;font-size:13px;font-weight:600;margin-top:3px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="top"><h1>스킬 · 하네스 워크플로우</h1><p>세스코 콘텐츠를 만들고 검수하는 스킬 · 하네스 8개의 실행 흐름입니다. 전문 용어 오른쪽에 쉬운 설명을 붙였습니다.</p></div>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+</div>
+<script>
+const G={
+'Trigger':'여기서 시작','Artifact':'최종 결과물','Artifact · Clean Output':'점검 흔적을 뺀 최종 결과물',
+'Context Refresh':'참고 자료가 최신인지 다시 확인','Normalization':'검사하기 좋은 형식으로 정리','Input Normalization':'검사하기 좋은 형식으로 저장',
+'Deterministic Lint':'몇 번을 돌려도 결과가 같은 스크립트 검사','Rule-based Lint':'규칙에 어긋난 곳을 스크립트가 찾음','Style Lint':'문체 규칙 검사',
+'Fan-out · Critic Agents':'지적만 하는 AI 여럿에게 동시에 맡김','Fan-out · Writer Agents':'글 쓰는 AI 여럿에게 동시에 맡김','Fan-in · Merge':'흩어진 지적을 하나로 모음',
+'Re-judge':'고친 것을 다시 판정','Re-judge · Rollback':'다시 판정하고, 새 문제가 생기면 되돌림','Scoped Proofreading':'정해진 범위만 고치는 맞춤법 교정',
+'Release Gate':'통과해야 내보내는 마지막 관문','Quantitative Gate':'숫자 기준으로 통과 여부 판정','Post-build Verification':'만든 뒤에 한 번 더 대조',
+'Intent Classification':'무슨 요청인지 판별','Signal-based Classification':'단서를 보고 종류를 정함','Channel Detection':'어느 채널 글인지 판별',
+'Conditional Pre-step':'정보가 부족할 때만 거치는 준비 단계','Skill Dispatch':'맞는 작업 절차로 넘김','Auto-chaining':'다음 작업을 자동으로 이어 실행',
+'SSOT Lookup':'하나뿐인 기준 자료에서 확인','Shared Context':'모든 AI가 함께 보는 기준 문서','Cross-review · Reviewer Agents':'쓴 AI와 다른 AI가 검사',
+'Minimal-diff Edit':'지적된 곳만 최소한으로 고침','Post-edit · Invariant Check':'다듬은 뒤, 바뀌면 안 되는 값이 그대로인지 확인','Render':'실제 모양으로 만들어 봄',
+'Exemplar Retrieval':'본보기로 삼을 실제 사례 찾기','Fact Lock':'틀리면 안 되는 정보를 먼저 고정','Template-slot Generation':'빈칸이 정해진 틀을 순서대로 채움','Partial Reuse':'다른 하네스의 일부 단계만 빌려 씀',
+'Input Binding':'재료로 쓸 정보를 불러와 고정','Baseline':'비교 기준이 되는 원래 문구','Diversity-constrained Generation':'안마다 성격이 겹치지 않게 강제','Claim-footnote Binding':'숫자마다 근거를 붙임','Constraint Validation':'정해 둔 조건을 지켰는지 확인','Human-in-the-loop':'최종 선택은 사람이 함',
+'Verbatim Read':'원문을 글자 그대로 읽음','Schema Extraction · Provenance Gate':'정해진 칸에 맞춰 정리하고, 출처 없는 내용은 걸러냄','Format Variants':'같은 내용을 형식만 달리해 여러 벌','Layout Pass':'줄 나눔 다듬기','Versioned Build':'덮어쓰지 않고 새 버전으로 저장',
+'Blinding':'누가 썼는지 가림','Per-criterion Judging':'한 번에 기준 하나만 채점','Self-consistency ×3':'세 번 채점해 가장 많이 나온 값','Computed Metric':'AI 판단 없이 계산으로 내는 점수','Weighted Aggregation':'중요한 항목에 배점을 더 줘 합산',
+'Evidence-quoted Checklist':'원문을 인용해야 답할 수 있는 점검표','Fix':'걸린 곳 수정',
+'Retry budget':'다시 고칠 수 있는 횟수','Severity':'지적의 심각도 등급','Batching':'한 번에 맡기는 묶음 크기','Fail-closed':'확인 못 하면 통과시키지 않음',
+'Source precedence':'자료끼리 다를 때 믿는 순서','Change budget':'원문을 바꿔도 되는 한도','No fabrication':'없는 근거를 지어내지 않음','Fallback':'판단이 애매할 때의 기본 처리',
+'Agent runs':'AI 실행 횟수','Incremental re-run':'바뀐 부분만 다시 실행','Fast mode':'속도 우선 모드','Hand-off':'다음 절차로 넘김',
+'Precedence':'기준끼리 부딪힐 때 우선순위','Grounding':'지적의 근거를 실제 자료에서 가져옴','Lint policy':'검사에서 걸린 것의 처리 방침','Verdict':'최종 판정','Variant policy':'여러 안을 낼 때의 규칙','Compliance':'법으로 정해진 표기 준수',
+'Length':'분량 제한','Single message':'한 번에 한 가지만 말함','Tense':'시제','Ranking':'순위 매기기',
+'Provenance':'출처','Fixed slot':'자리가 정해진 문장','Sentence cap':'문장 길이 상한','Media policy':'이미지를 다루는 규칙',
+'Weight':'배점 가중치','Judge isolation':'쓴 AI와 채점하는 AI를 분리','Tie-break':'결과가 갈릴 때 정하는 법','Status':'현재 상태',
+'Exit criterion':'끝내는 조건','Audience mode':'읽는 사람에 맞춘 검사','Interview mode':'말투 답변용 검사','Side channel':'본문과 따로 알리는 내용'};
+const H=[
+{g:'c',grp:'라우팅',tab:'콘텐츠 스튜디오',n:'콘텐츠 스튜디오',
+ p:'Intent Router + Skill Dispatch',pe:'요청 종류를 판별해 맞는 작업 절차로 보내는 입구',
+ d:'요청을 여섯 가지 intent로 분류해 도착지 스킬로 dispatch하는 thin router입니다. 규칙의 정본은 도착지 스킬 한 곳에만 두고, 라우터의 요약과 다르면 도착지를 따르게 해 규칙 drift를 막습니다. 브리프의 slot이 비면 인터뷰나 소스 팩을 선행시키고, 어느 루트를 탔든 출고 게이트와 자동 검수가 붙는 cross-cutting guardrail을 겁니다.',
+ e:'무슨 요청인지 여섯 가지 중 하나로 판별하고, 그 일을 맡은 절차로 넘깁니다. 규칙은 넘겨받는 쪽 한 곳에만 있어 서로 어긋나지 않습니다. 어느 길로 가든 마지막 점검은 빠지지 않습니다.',
+ st:[['Trigger','콘텐츠 요청','어느 절차인지 지목하지 않은 요청',0,'io'],
+  ['Intent Classification','요청 분류','분류 결과와 스킬 체인을 한 줄로 고지',['작성','캠페인','검수','윤문','정보 확인','레퍼런스']],
+  ['Conditional Pre-step','브리프 보강','주제·채널·목적 중 2개 이상 비면 기획 인터뷰. 소스가 얇으면 소스 팩'],
+  ['Skill Dispatch','도착지 스킬 실행','정본 워크플로우를 요약 없이 그대로 실행'],
+  ['Release Gate','출고 게이트','위임한 스킬이 자체 검수를 마쳐도 생략 없음',0,'gate'],
+  ['Auto-chaining','검수 자동 실행','초안이 끝나면 카피 검수 하네스로 연결'],
+  ['Artifact','초안 + 게이트 결과표','',0,'io']],
+ sp:[['Source precedence','라벨 > POD·시험성적서 > 코퍼스 관행 > 카피 판단'],['Change budget','수정 폭 30% 초과 시 알림, 50% 초과 시 중단'],['No fabrication','코퍼스·성적서에 없는 인증·수치 금지'],['Fallback','가장 가까운 유형으로 진행하고 판별 근거 고지']]},
+{g:'b',grp:'생성',tab:'OSMU 캠페인',n:'OSMU 캠페인',
+ p:'Shared-context Fan-out 생산 + Writer-Reviewer 분리',pe:'기준 문서 한 장으로 여러 채널 글을 동시에 쓰고, 검사는 다른 AI가 맡는 방식',
+ d:'브리프 하나를 공통 메시지 시트로 정규화하고, 그 시트를 유일한 컨텍스트로 삼아 채널별 writer 에이전트를 동시에 스폰합니다. 서브에이전트는 대화를 볼 수 없어 시트를 self-contained로 쓰고, 작성자와 검수자를 분리해 확증 편향을 교차 검증으로 걸러냅니다. 기본값으로 채운 항목은 가정으로 기록해, 가정을 바꾸면 영향받는 채널만 다시 돌리는 incremental re-run을 지원합니다.',
+ e:'브리프를 한 장짜리 기준 문서로 정리한 뒤, 채널마다 AI를 하나씩 붙여 동시에 씁니다. 쓴 AI는 자기 글에 후하기 때문에 검사는 다른 AI가 합니다. 조건이 바뀌면 영향받는 채널만 다시 돌립니다.',
+ st:[['Trigger','캠페인 브리프 1건','채널을 2~3개만 지정해도 이 루트',0,'io'],
+  ['SSOT Lookup','공식몰 표기 확인','상품명과 가격. AI를 띄우기 전에 직접 확인'],
+  ['Shared Context','공통 메시지 시트','원 소스 메시지 · 톤 가이드 · 가정'],
+  ['Fan-out · Writer Agents','채널 병렬 생산','',['블로그','매거진','카드뉴스','리플릿','상세페이지','공식몰']],
+  ['Cross-review · Reviewer Agents','코퍼스 대조 검수','채널별 검수 에이전트를 다시 병렬 스폰'],
+  ['Quantitative Gate','정량 게이트','check_draft.mjs',0,'gate'],
+  ['Artifact','채널별 초안 + 캠페인 요약 1장','',0,'io']],
+ sp:[['Agent runs','6채널 기준 12회'],['Incremental re-run','영향받는 채널만 재스폰'],['Fast mode','작성·검수를 합쳐 1회. 정밀도 저하 고지'],['Hand-off','정밀 검수는 카피 검수 하네스로']]},
+{g:'a',grp:'검수',tab:'카피 검수',n:'카피 검수 하네스',
+ p:'3-Stage Verification 파이프라인 + Severity Triage',pe:'세 단으로 걸러 보고, 지적을 급한 순서로 나누는 검수 라인',
+ d:'기계 검사 뒤에 톤, 표기, 외부 사실을 맡은 크리틱 에이전트 셋을 병렬로 돌리고 지적을 심각도 3단계로 triage합니다. 수정은 지적 구간의 minimal diff로 제한하며, 재판정에서 수정이 만든 신규 패턴이 나오면 롤백합니다. 기준이 부딪히면 표기 > 외부 사실 > 톤 순의 precedence로 해소하고, 3회 안에 풀리지 않은 항목은 HOLD로 넘깁니다.',
+ e:'톤, 표기와 사실, AI 티의 세 단을 거칩니다. 지적은 반려, 수정, 다듬기 세 등급으로 나눕니다. 고치다 새 문제가 생기면 되돌리고, 세 번 안에 안 풀리면 사람에게 넘깁니다.',
+ st:[['Trigger','카피 초안','리플릿·카드뉴스·매거진·몰·블로그·상세페이지',0,'io'],
+  ['Channel Detection','채널 판별',''],
+  ['Deterministic Lint','기계 검사','check_draft.mjs'],
+  ['Fan-out · Critic Agents','병렬 검수','',['톤 · 코퍼스 대조','표기 · SSOT 검증','외부 사실 검증']],
+  ['Minimal-diff Edit','수정본 v1',''],
+  ['Re-judge · Rollback','재판정','High 지적이 있던 경우만'],
+  ['Post-edit · Invariant Check','AI 티 윤문','상품명·수치 무결성 확인'],
+  ['Release Gate','출고 게이트','check_draft.mjs 재실행, 결과표 첨부',0,'gate'],
+  ['Render','HTML 시안 빌드','카드뉴스는 필수'],
+  ['Artifact','검수 리포트 + 최종 수정본','PASS · REVISED · HOLD',0,'io']],
+ lp:[5,4,'High 잔존 시 재수정 · 최대 3회'],
+ sp:[['Retry budget','3회. 실패하면 HOLD'],['Severity','High REJECT / Medium REVISE / Low POLISH'],['Precedence','표기 > 외부 사실 > 톤'],['Grounding','톤 지적에는 코퍼스 실례 2건 이상 인용']]},
+{g:'b',grp:'생성',tab:'고객 메시지',n:'고객 메시지',
+ p:'Fact-lock + Lint-first 메시지 생성 파이프라인',pe:'틀리면 안 되는 정보부터 고정하고 쓰는 문자 작성 라인',
+ d:'변수, 일시, 금액, 문의처를 초안 전에 팩트 시트로 고정하는 fact lock에서 출발합니다. 유형과 채널은 신호로 추론해 고지하고, 본문은 같은 프로세스의 TO-BE 실례를 exemplar로 삼아 템플릿 슬롯 순서대로 채웁니다. 규칙 기반 린트의 FAIL 전량 수정을 통과 조건으로 두고, 톤과 AI 티는 카피 검수 하네스의 1단과 3단만 부분 호출해 재사용합니다.',
+ e:'고객명, 날짜, 금액, 문의처처럼 틀리면 안 되는 정보를 먼저 표로 고정합니다. 글은 실제로 보냈던 문자의 개선본을 본보기로 삼아 씁니다. 스크립트 검사에서 걸린 것을 모두 고쳐야 다음으로 넘어갑니다.',
+ st:[['Trigger','메시지 요청 또는 초안','SMS · LMS · MMS · 알림톡 · 앱푸시',0,'io'],
+  ['Signal-based Classification','유형·채널·발신 주체 확정','묻지 않고 정한 뒤 한 줄 고지',['정보성','홍보성','개인화 CRM']],
+  ['Exemplar Retrieval','규칙 로드','같은 프로세스의 TO-BE 2~3건 정독'],
+  ['Fact Lock','팩트 잠금','변수 · 일시 · 금액 · 문의처'],
+  ['Template-slot Generation','초안','복수 안은 2안까지'],
+  ['Rule-based Lint','기계 린트','check_message.mjs'],
+  ['Partial Reuse','코퍼스 대조 · AI 티','카피 검수 하네스의 1단·3단만 호출'],
+  ['Release Gate','출고 게이트','6개 블록 결과표를 산출물 끝에',0,'gate'],
+  ['Artifact','최종본 전문 + 린트 결과 JSON','',0,'io']],
+ lp:[5,4,'FAIL 수정 후 재실행'],
+ sp:[['Lint policy','FAIL 전량 수정, WARN은 사유 기록'],['Verdict','PASS / REVISED / HOLD'],['Variant policy','2안까지. 문장 단위 병합 금지'],['Compliance','법정 표기 블록을 게이트에서 판정']]},
+{g:'b',grp:'생성',tab:'제품 POP',n:'제품 POP 헤드라인',
+ p:'Constrained Generation + Human Selection',pe:'정해진 틀 안에서 다섯 안을 내고 사람이 고르는 방식',
+ d:'기준 USP 하나를 입력으로 고정하고 라벨 다섯 종을 슬롯으로 강제해, 후보 간 다양성을 구조로 확보하는 constrained generation입니다. 헤드라인은 2행, 행당 8~13자의 hard constraint를 지키고 수치와 각주를 1:1로 묶어 claim의 추적성을 남깁니다. 추천 표시 없이 다섯 안을 내고 최종 선택은 담당자에게 두는 human-in-the-loop 구조입니다.',
+ e:'제품의 강점 하나를 정해 두고, 성격이 다른 다섯 가지 방식으로 한 안씩 씁니다. 글자 수와 줄 수는 정해져 있고 숫자에는 근거 각주가 붙습니다. 어느 안이 좋은지는 AI가 말하지 않고 담당자가 고릅니다.',
+ st:[['Trigger','헤드라인을 낼 제품','부착형 제품 POP',0,'io'],
+  ['Input Binding','특장점 · 기준 USP 로드','확정 전이면 제안값으로 표시'],
+  ['Baseline','기준선 설정','가이드 공식 카피 1개'],
+  ['Diversity-constrained Generation','라벨 5종 5안','라벨마다 1안, 순서 고정',['관리 선언형','관리 범위형','수치·인증형','상시 작동형','정기 관리형']],
+  ['Claim-footnote Binding','각주','수치 1개당 각주 1개'],
+  ['Constraint Validation','검수','장식 어휘 · 금지 표현 · 상품명 · 글자 수'],
+  ['Human-in-the-loop','담당자 선택 항목','기준 USP 확정 여부, 고른 안 번호, 사이즈'],
+  ['Artifact','기준선 1 + 헤드라인 5안','',0,'io']],
+ sp:[['Length','2행, 행당 8~13자'],['Single message','헤드라인에 USP 1개'],['Tense','현재진행'],['Ranking','추천 표시 없음']]},
+{g:'b',grp:'생성',tab:'공간 POP',n:'공간 POP',
+ p:'Schema-first 추출 + Provenance Gate + Versioned Build',pe:'표부터 채우고, 출처 있는 사실만 쓰고, 파일은 덮어쓰지 않는 방식',
+ d:'기획안을 지면별 5칸 스키마로 먼저 구조화하고, 출처 칸이 빈 사실은 생성 단계로 넘기지 않는 provenance gate를 둡니다. 같은 지면을 카드 포맷 셋으로 변주한 뒤 문체 린트를 걸림 0까지 반복합니다. 빌드는 기존 파일을 덮어쓰지 않는 버전 증가 방식이고, 빌드 뒤에 행갈이와 사실을 다시 대조하는 post-build verification으로 닫습니다.',
+ e:'기획안을 지면마다 다섯 칸짜리 표로 먼저 정리합니다. 출처 칸이 빈 내용은 문구에 쓰지 않습니다. 결과 파일은 새 버전으로 저장해 이전 것을 남기고, 만든 뒤에 한 번 더 대조합니다.',
+ st:[['Trigger','공간 POP 기획안 + 지면 목록','',0,'io'],
+  ['Verbatim Read','기획안 · 방향 읽기','원문 두 문장'],
+  ['Schema Extraction · Provenance Gate','지면 표 5칸','',['서비스명','공간의 특성','생길 수 있는 문제','브랜드가 하는 한 가지','출처']],
+  ['Format Variants','카드 세 종류','',['1안 카페 형식','1안 다정한 버전','2안 아파트 커뮤니티 형식']],
+  ['Layout Pass','행갈이',''],
+  ['Style Lint','문체 검사','스타일 점검 하네스 호출'],
+  ['Versioned Build','빌드',''],
+  ['Post-build Verification','행갈이 검사 · 사실 대조','',0,'gate'],
+  ['Artifact','HTML 검토 페이지','',0,'io']],
+ lp:[5,4,'걸림 0까지'],
+ sp:[['Provenance','출처 없는 사실은 사용 금지'],['Fixed slot','고정 문장은 카드 맨 위. 장소 이름은 여기에만'],['Sentence cap','한 문장 90자 안쪽'],['Media policy','못 읽은 예시는 짐작해 쓰지 않음']]},
+{g:'c',grp:'평가',tab:'4축 루브릭',n:'카드뉴스 4축 루브릭 채점',
+ p:'LLM-as-a-Judge 평가 하네스',pe:'AI가 심사위원이 되어 원고에 점수를 매기는 방식',
+ d:'모델별 카드뉴스 원고를 비교하는 LLM-as-a-Judge 평가 하네스입니다. 원고를 익명화해 blind 조건을 만들고, 원고 한 편에 축 하나만 묻는 per-criterion 호출로 축 사이의 간섭을 줄입니다. 같은 채점을 3회 반복해 최빈값을 쓰는 self-consistency 집계를 적용하며, 정보 확인 가능 여부는 사실 검증 결과에서 계산하는 computed metric으로 두고 2배 가중합니다.',
+ e:'누가 쓴 원고인지 가리고 AI에게 채점을 맡깁니다. 한 번에 기준 하나만 묻고, 같은 채점을 세 번 해서 가장 많이 나온 점수를 씁니다. 사실 확인이 되는지는 검증 결과로 계산하고 배점을 두 배로 줍니다.',
+ st:[['Trigger','모델별 카드뉴스 원고','',0,'io'],
+  ['Blinding','익명화','작업 메모와 모델·도구 이름 삭제'],
+  ['Per-criterion Judging','축별 단독 채점','원고 한 편, 축 하나씩',['LLM 티','브랜드 흐름','가독성']],
+  ['Self-consistency ×3','3회 반복 집계','모두 다르면 중간값'],
+  ['Computed Metric','정보 확인 가능 여부','사실 검증 결과와 [확인 필요] 개수로 계산'],
+  ['Weighted Aggregation','가중 합산','세 축 각 5점 + 정보 확인 10점'],
+  ['Artifact','4축 채점표','합계 25점',0,'io']],
+ sp:[['Weight','정보 확인 가능 여부만 2배'],['Judge isolation','원고 생성에 쓰지 않은 모델로 고정'],['Tie-break','3회가 모두 다르면 중간값'],['Status','v0.1 초안']]},
+{g:'a',grp:'검수',tab:'스타일 점검',n:'스타일 점검',
+ p:'Pre-delivery Guardrail',pe:'보여 주기 전에 반드시 거치는 마지막 점검',
+ d:'초안이 검토자에게 닿기 전에 거치는 pre-delivery guardrail입니다. 규칙 기반 린터가 패턴을 세고, 판단 점검 9문항은 초안의 문장을 인용해 답하게 해 근거 없는 자기 평가를 막습니다. 걸림이 0이 될 때까지 수정과 재검을 반복하는 zero-defect 루프를 돌고, 전달물에는 점검 흔적을 남기지 않는 clean output 정책을 씁니다.',
+ e:'초안을 보여 주기 전에 스크립트 검사와 아홉 가지 질문을 거칩니다. 질문에는 초안의 문장을 그대로 인용해 답해야 합니다. 걸리는 것이 0이 될 때까지 고치고, 고친 초안만 전달합니다.',
+ st:[['Trigger','한국어 초안','검토자에게 보이기 전의 모든 초안',0,'io'],
+  ['Input Normalization','초안 저장','문구 한 개가 한 줄'],
+  ['Rule-based Lint','기계 검사','check.mjs'],
+  ['Evidence-quoted Checklist','판단 점검 9문항',''],
+  ['Fix','수정',''],
+  ['Artifact · Clean Output','고친 초안','점검 과정과 점수는 붙이지 않음',0,'io']],
+ lp:[4,2,'걸림 0까지 재검'],
+ sp:[['Exit criterion','걸림 0'],['Audience mode','외부 독자 문서는 --audience external'],['Interview mode','--mode interview'],['Side channel','고치지 못한 것, 사실 확인이 필요한 것만 따로']]}
+];
+const NS='http://www.w3.org/2000/svg',tabs=document.getElementById('tabs'),view=document.getElementById('view');
+let cur=0,flow=null,rows=[],nds=[],ro=null,lw=0;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tm=t=>'<span class="tm"><code>'+esc(t)+'</code><i>'+esc(G[t]||'')+'</i></span>';
+H.forEach((h,i)=>{const b=document.createElement('button');b.textContent=h.tab;b.className='g-'+h.g;b.onclick=()=>show(i);tabs.appendChild(b)});
+function show(i){cur=i;const h=H[i];[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ let n=0,s='<div class="g-'+h.g+'"><div class="kick">'+h.grp+' · '+String(i+1).padStart(2,'0')+' / '+String(H.length).padStart(2,'0')+'</div><h2>'+h.n+'</h2><div class="pat"><b>'+esc(h.p)+'</b><span>'+esc(h.pe)+'</span></div><div class="two"><div class="j"><span>전문 용어로</span><p>'+esc(h.d)+'</p></div><div><span>쉽게 말하면</span><p>'+esc(h.e)+'</p></div></div><div class="flow" id="flow"><svg class="wires"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 .8L7 4L0 7.2z" fill="context-stroke"/></marker></defs></svg>';
+ h.st.forEach(t=>{s+='<div class="nd'+(t[4]?' '+t[4]:'')+'" style="animation-delay:'+(n++*70)+'ms">'+tm(t[0])+'<b>'+esc(t[1])+'</b>'+(t[2]?'<span class="s">'+esc(t[2])+'</span>':'')+'</div>';
+  if(t[3]){s+='<div class="par" style="--n:'+t[3].length+'">'+t[3].map(c=>'<div class="pl" style="animation-delay:'+(n*70)+'ms">'+esc(c)+'</div>').join('')+'</div>';n++}});
+ s+='</div><div class="meta">'+h.sp.map(m=>'<div>'+tm(m[0])+'<b>'+esc(m[1])+'</b></div>').join('')+'</div><div class="nav"><button id="pv">← '+H[(i+H.length-1)%H.length].tab+'</button><button id="nx">'+H[(i+1)%H.length].tab+' →</button></div></div>';
+ view.innerHTML=s;flow=document.getElementById('flow');
+ document.getElementById('pv').onclick=()=>show((i+H.length-1)%H.length);document.getElementById('nx').onclick=()=>show((i+1)%H.length);
+ rows=[];nds=[];[...flow.children].forEach(e=>{if(e.classList.contains('nd')){rows.push([e]);nds.push(e)}else if(e.classList.contains('par'))rows.push([...e.children])});
+ if(ro)ro.disconnect();lw=0;ro=new ResizeObserver(()=>requestAnimationFrame(()=>{const w=flow.clientWidth;if(Math.abs(w-lw)>1){const f=!lw;lw=w;wire(f)}}));ro.observe(flow)}
+function box(e){let x=0,y=0,n=e;while(n&&n!==flow){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x:x,y:y,w:e.offsetWidth,h:e.offsetHeight}}
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function wire(first){const svg=flow.querySelector('.wires');svg.querySelectorAll('.w,.lt').forEach(e=>e.remove());const W=flow.clientWidth;
+ for(let r=0;r<rows.length-1;r++){rows[r].forEach(a=>rows[r+1].forEach(b=>{const p=box(a),q=box(b),x1=p.x+p.w/2,y1=p.y+p.h,x2=q.x+q.w/2,y2=q.y-1,m=(y1+y2)/2;
+  mk('path',{d:'M'+x1+' '+y1+'C'+x1+' '+m+' '+x2+' '+m+' '+x2+' '+y2,class:'w','marker-end':'url(#ah)',style:'animation-delay:'+(first?(r+1)*70+200:0)+'ms,0s'},svg)}))}
+ const lp=H[cur].lp;if(lp){const a=box(nds[lp[0]]),b=box(nds[lp[1]]),x=a.x+a.w,y1=a.y+a.h/2,y2=b.y+b.h/2,room=W-x,d=Math.min(56,room-14),ex=x+d*.75,dl=first?rows.length*70+300:0;
+  mk('path',{d:'M'+x+' '+y1+'C'+(x+d)+' '+y1+' '+(x+d)+' '+y2+' '+(x+1)+' '+y2,class:'w loop','marker-end':'url(#ah)',style:'animation-delay:'+dl+'ms,0s'},svg);
+  const my=(y1+y2)/2,wide=room>190,t=mk('text',wide?{x:ex+8,y:my+4,class:'lt'}:{x:0,y:0,class:'lt','text-anchor':'middle',transform:'translate('+(ex+6)+' '+my+') rotate(90)'},svg);
+  t.textContent=lp[2];t.style.animationDelay=dl+'ms'}}
+show(0);
+if(window.parent!==window){document.documentElement.classList.add("emb");const post=()=>parent.postMessage({harnessH:document.body.getBoundingClientRect().height},"*");new ResizeObserver(post).observe(document.body);post();}
+</script>
+</body>
+</html>
