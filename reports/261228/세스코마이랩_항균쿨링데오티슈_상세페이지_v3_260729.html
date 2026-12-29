@@ -1,0 +1,680 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세스코 마이랩 항균 쿨링 데오티슈 — 상세페이지 v3</title>
+<style>
+  :root{
+    --bg:#ffffff;--surface:#f6f7f9;--surface-2:#edeff3;
+    --line:#e3e6ea;--line-strong:#c9cfd6;
+    --ink:#14171a;--ink-2:#3e444a;--muted:#767d84;
+    --navy:#1a3668;--blue:#5c7bd9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f5f7;color:var(--ink-2);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  .page{max-width:760px;margin:0 auto;background:#fff;padding:0 0 60px}
+
+  section{position:relative;padding:42px 34px;border-bottom:1px solid var(--line)}
+  .sn{position:absolute;top:13px;right:16px;font-size:10px;letter-spacing:.1em;color:var(--line-strong);font-weight:700}
+  h2.st{margin:0 0 18px;font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:700;text-transform:uppercase}
+  h3{margin:0 0 12px;font-size:19px;line-height:1.46;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+  p{margin:0 0 12px}p:last-child{margin-bottom:0}
+  b,strong{color:var(--ink);font-weight:700}
+
+  .cover{background:var(--navy);color:#fff;padding:52px 34px 46px;text-align:center;border-bottom:0}
+  .cover .logo{font-size:23px;font-weight:700;margin-bottom:6px}
+  .cover .slogan{font-size:13px;color:#c3cee6;margin-bottom:30px}
+  .cover .prog{font-size:11px;letter-spacing:.22em;color:var(--blue);font-weight:700;margin-bottom:14px}
+  .cover .pname{font-size:15px;color:#dbe3f2}
+  .cover .pname b{color:#fff;display:block;font-size:29px;font-weight:800;letter-spacing:-.035em;line-height:1.3;margin-top:2px}
+  .cover .spec{font-size:13.5px;color:#c3cee6;margin-top:16px}
+  .cover .stamp{border:1px solid rgba(255,255,255,.45);border-radius:50%;width:104px;height:104px;
+    font-size:9.5px;line-height:1.5;color:#dbe3f2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;letter-spacing:.06em;margin:26px auto 0}
+  .cover .stamp b{color:#fff;font-size:10.5px;letter-spacing:.1em;display:block}
+  .cover .badges{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .cover .badges span{border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 13px;font-size:11.5px;color:#dbe3f2}
+
+  .img{border:1px dashed var(--line-strong);background:var(--surface);border-radius:3px;
+    padding:24px 18px;text-align:center;font-size:12px;color:var(--muted);line-height:1.75;margin:16px 0}
+  .img b{display:block;color:var(--ink-2);font-size:12.5px;font-weight:600;margin-bottom:2px}
+
+  .stmt{background:var(--surface-2);text-align:center}
+  .stmt .band{display:inline-block;background:var(--navy);color:#fff;font-size:11.5px;padding:5px 14px;border-radius:2px;margin-bottom:22px}
+  .stmt .ml{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:20px}
+  .stmt p{font-size:15px;line-height:1.9}
+  .stmt .lead{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+
+  /* 개발 스토리 */
+  .story{background:var(--surface)}
+  .story .jhead{text-align:center;margin-bottom:26px}
+  .story .jhead .lab{font-size:11px;letter-spacing:.2em;color:var(--blue);font-weight:700;margin-bottom:7px}
+  .story .jhead .ttl{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+  .story .stepn{position:relative;padding:0 0 24px 34px;border-left:1px solid var(--line-strong);margin-left:8px}
+  .story .stepn:last-of-type{border-left-color:transparent;padding-bottom:0}
+  .story .stepn::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;
+    border-radius:50%;background:var(--blue)}
+  .story .stepn .n{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .story .stepn .t{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.026em;margin-bottom:7px;line-height:1.46}
+  .story .stepn p{font-size:14.5px;margin:0 0 9px}
+  .story .stepn ul{list-style:none;margin:9px 0 0;padding:0;font-size:14px}
+  .story .stepn ul li{padding:5px 0 5px 15px;position:relative;background:#fff;border-radius:3px;
+    padding:11px 13px 11px 26px;margin-bottom:7px;border:1px solid var(--line)}
+  .story .stepn ul li::before{content:"·";position:absolute;left:13px;top:11px;color:var(--blue);font-weight:700}
+  .story .close{margin-top:8px;text-align:center;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.5}
+
+  .ans{background:#fff;border-left:2px solid var(--blue);border-radius:2px;
+    padding:15px 17px;margin:0 0 14px;font-size:15px;color:var(--ink);line-height:1.74}
+  .ans .q{color:var(--blue);font-weight:700;margin-right:3px}
+  .cbody .ans{background:var(--surface)}
+
+  /* 3연 요약 */
+  .sum .lead{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-bottom:22px;line-height:1.44}
+  .sum .lead span{display:block;color:var(--blue)}
+  .sum .item{border-top:1px solid var(--line);padding:16px 0}
+  .sum .item:last-of-type{border-bottom:1px solid var(--line)}
+  .sum .item b{display:block;font-size:15.5px;color:var(--navy);font-weight:800;margin-bottom:5px}
+  .sum .item b::before{content:"☑ ";color:var(--blue)}
+  .sum .item p{font-size:14px;margin:0}
+  .sum .item .dep{display:block;margin-top:5px;padding-left:10px;border-left:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+  .ico{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  @media (max-width:560px){.ico{grid-template-columns:repeat(2,1fr)}}
+  .ico div{background:#fff;padding:20px 13px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink)}
+  .ico div em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-bottom:7px;letter-spacing:.08em}
+  .ico div sup{font-size:9px;color:var(--muted)}
+
+  /* 챕터 */
+  .ch{border-bottom:1px solid var(--line)}
+  .ch .chead{background:var(--navy);color:#fff;padding:26px 34px}
+  .ch .chead .n{font-size:10.5px;letter-spacing:.2em;color:var(--blue);font-weight:700;margin-bottom:9px}
+  .ch .chead .t{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+  .ch .chead .t::before{content:"☑ ";color:var(--blue)}
+  .ch .chead .d{font-size:15px;color:#dbe3f2;line-height:1.72}
+  .ch .cbody{padding:34px}
+  .blk{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  .blk:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+  .blk h4{margin:0 0 12px;font-size:17px;line-height:1.5;font-weight:800;color:var(--ink);letter-spacing:-.028em}
+  .blk h4 span{color:var(--blue)}
+  .ask{font-size:15px;color:var(--ink-2);margin:0 0 12px}
+  .why{font-size:14.5px;margin:0 0 12px}
+
+  .mech{border:1px solid var(--line);border-radius:3px;padding:18px;text-align:center;margin:14px 0;font-size:13.5px}
+  .mech .row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+  .mech .box{border:1px solid var(--line-strong);border-radius:3px;padding:9px 13px;color:var(--ink);font-weight:600;background:#fff}
+  .mech .ar{color:var(--blue);font-weight:700}
+  .mech .cap{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+  .num{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  .num div{flex:1;min-width:132px;border:1px solid var(--line);border-radius:3px;padding:14px;text-align:center}
+  .num div b{display:block;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
+  .num div span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+  table{border-collapse:collapse;width:100%;font-size:13px;border:1px solid var(--line);margin:14px 0}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+  th:last-child,td:last-child{border-right:0}
+  tbody tr:last-child td{border-bottom:0}
+  thead th{background:var(--surface-2);color:var(--ink);font-weight:700;font-size:12.5px}
+  thead th.on{background:var(--navy);color:#fff}
+  td.lbl{background:var(--surface);color:var(--ink);font-weight:600;white-space:nowrap;width:92px}
+  td.on{color:var(--ink);font-weight:600}
+
+  .qa{border-top:1px solid var(--line);margin:14px 0 0}
+  .qa div{border-bottom:1px solid var(--line);padding:13px 0}
+  .qa div b{display:block;color:var(--ink);font-size:14.5px;font-weight:700}
+  .qa div b::before{content:"☑ ";color:var(--blue)}
+  .qa div .y{display:inline-block;color:var(--blue);font-weight:800;font-size:12px;margin:4px 0}
+  .qa div p{margin:0;font-size:13.5px}
+
+  .scale{border:1px solid var(--line);border-radius:3px;padding:18px;margin:14px 0;text-align:center}
+  .scale .v{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:12px}
+  .scale .bar{display:flex;font-size:10.5px;color:var(--muted)}
+  .scale .bar div{flex:1;border-top:2px solid var(--line-strong);padding-top:6px}
+  .scale .bar div:first-child{border-top-color:var(--blue);color:var(--navy);font-weight:700}
+  .scale .tick{display:flex;font-size:10px;color:var(--muted);margin-bottom:4px}
+  .scale .tick div{flex:1;text-align:left}
+
+  .cite{font-size:11.5px;color:var(--muted);margin:12px 0 0;line-height:1.75}
+  .cite .br{display:block;border:1px solid var(--line);border-radius:2px;padding:8px 11px;margin-top:6px;color:var(--ink-2)}
+
+  .use{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:14px 0}
+  @media (max-width:560px){.use{grid-template-columns:repeat(2,1fr)}}
+  .use div{background:#fff;padding:16px 10px;text-align:center;font-size:12.5px;line-height:1.55}
+  .use div b{display:block;color:var(--navy);font-size:13.5px;font-weight:800;margin-top:3px}
+
+  .step{border-top:1px solid var(--line);margin-top:14px}
+  .step div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .step div b{flex:0 0 24px;color:var(--blue);font-weight:800}
+  .step div p{margin:0}
+  .step div .cau{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+  ul.plain{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+  ul.plain li{padding:5px 0 5px 15px;position:relative}
+  ul.plain li::before{content:"·";position:absolute;left:3px;color:var(--blue);font-weight:700}
+
+  .routine{background:var(--surface);border-radius:3px;padding:18px 20px;margin:16px 0 0}
+  .routine b{display:block;font-size:16px;color:var(--ink);font-weight:800;letter-spacing:-.025em;margin-bottom:6px}
+  .routine p{font-size:14px;margin:0}
+
+  /* 연구소 노트 체크리스트 */
+  .note-sec{background:var(--surface-2)}
+  .cklist{background:#fff;border-radius:3px;border:1px solid var(--line);overflow:hidden}
+  .cklist div{padding:16px 18px;border-bottom:1px solid var(--line)}
+  .cklist div:last-child{border-bottom:0}
+  .cklist div b{display:block;color:var(--ink);font-size:15px;font-weight:800;margin-bottom:4px;letter-spacing:-.02em}
+  .cklist div b::before{content:"☑ ";color:var(--blue)}
+  .cklist div p{margin:0;font-size:13.5px}
+
+  .legal{background:var(--surface)}
+  .legal h4{margin:20px 0 8px;font-size:14.5px;color:var(--ink);font-weight:800}
+  .legal h4:first-of-type{margin-top:0}
+  .legal .full{font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+
+  .notes{font-size:11.5px;line-height:1.85;color:var(--muted)}
+  .notes p{margin:0 0 4px}
+
+  .flag{border:1px solid var(--navy);border-radius:3px;padding:14px 16px;margin:16px 0 0;font-size:12.5px;line-height:1.72;background:#fff}
+  .flag b{display:block;color:var(--navy);font-weight:700;font-size:13px;margin-bottom:4px}
+
+  .card{border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin-bottom:10px}
+  .card h5{margin:0 0 8px;font-size:15px;color:var(--ink);font-weight:800}
+  .card h5 em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted);margin-left:8px}
+  .card ul{margin:0;padding:0;list-style:none;font-size:13.5px}
+  .card li{padding:2px 0 2px 15px;position:relative}
+  .card li::before{content:"✔";position:absolute;left:0;color:var(--blue);font-size:11px}
+</style>
+
+<div class="page">
+
+  <!-- ① 표지 -->
+  <section class="cover">
+    <div class="logo">CESCO Mylab</div>
+    <div class="slogan">세스코 과학연구소를 내 손 안으로</div>
+    <div class="prog">PERSONAL CARE PROGRAM</div>
+    <div class="pname">세스코 마이랩<b>항균 쿨링 데오티슈</b></div>
+    <div class="spec">15매 (20 × 15 cm) ㅣ 시트 타입 ㅣ 프레시코튼향 ㅣ 인체 세정용 물휴지</div>
+    <div class="badges">
+      <span>피부<sup>8)</sup> 저자극</span>
+      <span>비멘톨 쿨링</span>
+      <span>알레르기 유발 물질 26종 불검출</span>
+    </div>
+    <div class="stamp"><b>CESCO SCIENCE</b>생활과학 연구소<br>LABORATORY</div>
+  </section>
+
+  <!-- ③ 브랜드 스테이트먼트 -->
+  <section class="stmt">
+    <span class="sn">③</span>
+    <div class="band">세스코가 만든 환경위생 솔루션</div>
+    <div class="ml">CESCO Mylab</div>
+    <p class="lead">누구나. 집에서. 스스로.<br>전문가 수준의 위생을 누릴 수 있어야 한다는<br>세스코의 생각이 세스코 마이랩으로 탄생했습니다.</p>
+    <p>성분 하나까지 엄격한 기준으로 고르고<br>누구나 전문가처럼 제품을 사용할 수 있도록<br>제품을 사용하는 올바른 방법까지 담았습니다.</p>
+    <p>세스코 과학연구소의 노하우를<br>한 통에 통째로 담은</p>
+    <div class="ml" style="margin:14px 0 0">CESCO Mylab</div>
+  </section>
+
+  <!-- ④ 연구소 제안문 -->
+  <section>
+    <span class="sn">④</span>
+    <div class="img" style="margin-top:0"><b>[ 파우치 실물 + 마이랩 제품군 연출 ]</b>필름 인쇄 문구가 읽히는 각도 · 스티커 개봉부가 보이게</div>
+    <h3 style="margin-top:20px">세스코 생활과학 연구소에서<br>땀으로 끈적이고 달아오른 예민한 피부를 고려하여<br>자극 없는 시원함으로 산뜻하고 보송한 마무리감은 물론<br>불쾌한 땀 냄새 완화에 도움을 주는<br>항균 쿨링 데오티슈를 제안합니다.</h3>
+  </section>
+
+  <!-- 개발 스토리 -->
+  <section class="story">
+    <span class="sn">개발 스토리</span>
+    <div class="jhead">
+      <div class="lab">CESCO SCIENCE · RESEARCH LOG</div>
+      <div class="ttl">세스코 과학연구소 연구일지<br>항균 쿨링 데오티슈 개발기</div>
+    </div>
+
+    <div class="stepn">
+      <div class="n">STEP 01</div>
+      <div class="t">시작은 현장에서 올라온 한 줄이었어요.</div>
+      <p>여름 현장을 다니는 세스코 서비스 담당자들에게서 의견이 올라왔어요. 습하고 더운 날 고객의 공간에서 일하다 보면 <b>땀을 어떻게 관리할지가 늘 고민</b>이라고요. 처음 요청은 “쓸 만한 제품을 사서 지급해 달라”는 것이었어요.</p>
+    </div>
+
+    <div class="stepn">
+      <div class="n">STEP 02</div>
+      <div class="t">사서 쓰는 대신, 만들어보기로 했어요.</div>
+      <div class="ans"><span class="q">❝</span> 위생을 연구하는 회사인데, 사다 쓰지 말고 <b>우리가 직접 만들어보면 어떨까요?</b></div>
+      <p>그 한마디로 개발이 시작됐어요. 현장에 지급할 물건을 고르는 일이 <b>마이랩 제품을 만드는 일</b>로 바뀐 순간이에요.</p>
+    </div>
+
+    <div class="stepn">
+      <div class="n">STEP 03</div>
+      <div class="t">시중 데오티슈를 직접 다 써봤어요.<br>그리고 두 가지가 계속 걸렸어요.</div>
+      <ul>
+        <li><b>멘톨</b> — 화한 느낌이 순간 시원하긴 했지만, 피부가 예민한 연구원에게는 자극으로 느껴졌어요.</li>
+        <li><b>실리카</b> — 닦은 직후에는 보송했는데, 시간이 지나면서 건조하고 뻑뻑해지고 하얀 가루가 남았어요.</li>
+      </ul>
+      <p style="margin-top:12px">기능은 분명 있는데 <b>쓰고 나서 남는 느낌이 문제</b>였어요. 사용감을 포기하지 않고도 같은 기능을 낼 방법을 찾기로 했어요.</p>
+    </div>
+
+    <div class="stepn">
+      <div class="n">STEP 04</div>
+      <div class="t">멘톨과 실리카를 대신할 성분을 찾는 데<br>샘플 N차가 걸렸어요.</div>
+      <p>쿨링, 땀 냄새 완화, 보송한 마무리라는 <b>본래 기능 세 가지는 그대로 두고</b> 대체 성분만 바꿔야 했어요. 만들고, 써보고, 다시 고치는 일을 반복한 끝에 <b>비멘톨 쿨링 성분<sup>6)</sup></b>과 <b>투명한 구형 파우더</b> 조합에 도달했어요.</p>
+      <div class="img" style="margin-bottom:0"><b>[ 개발 과정 이미지 ]</b>샘플 시험 장면 또는 N차 샘플 파우치를 나란히 놓은 컷 · 연구원 인터뷰 컷</div>
+    </div>
+
+    <p class="close">그래서 이 제품에는<br>멘톨과 실리카가 없어요.</p>
+
+    <div class="flag"><b>[표현 조정 안내]</b>전달받은 원문에는 “땀 냄새로 고객에게 불쾌감을 줄 수 있다”는 대목이 있었습니다. 그대로 쓰면 세스코 담당자를 문제의 주어로 세우게 되어(프린시플 P3 — 화살을 사람에게 돌리지 않는다) 주어를 <b>습하고 더운 날씨</b>로 돌렸습니다. ‘2차 피해’ 표현도 소비자 지면에는 과해서 “고객의 공간에서 일하다 보면”으로 절제했습니다. 현장 서사의 힘은 그대로 남습니다.</div>
+  </section>
+
+  <!-- ⑤ 3연 요약 -->
+  <section class="sum">
+    <span class="sn">⑤</span>
+    <h2 class="st">세스코 전문 연구원의 맞춤 위생 솔루션</h2>
+    <p class="lead">닦아도 금방 끈적이는 여름 땀<span>마이랩으로 해결하세요!</span></p>
+
+    <div class="item">
+      <b>엄격한 기준으로</b>
+      <p>보이지 않는 불쾌함의 근본 원인부터 연구하였습니다.</p>
+      <span class="dep">겨드랑이 냄새 유발 완화 성분<sup>5)</sup> 함유 · 인체피부 대상 99% 항균력 확인<sup>1)</sup> · 알러젠 프리 프레시코튼향</span>
+    </div>
+    <div class="item">
+      <b>까다로운 검증을 거쳐</b>
+      <p>예민한 피부에도 사용하기에 성분 하나까지 모두 검증하였습니다.</p>
+      <span class="dep">비멘톨 쿨링 성분<sup>6)</sup> · 보습 성분<sup>7)</sup> 함유 · 피부 저자극 테스트 완료<sup>8)</sup> · 유해물질 13종 불검출<sup>9)</sup></span>
+    </div>
+    <div class="item">
+      <b>강력하게 기능하도록</b>
+      <p>끈적임과 잔여감을 줄이고 피부는 보송하게 마무리해 줍니다.</p>
+      <span class="dep">백탁 없이 가볍고 산뜻한 마무리 · 도톰한 엠보싱 원단, 한 장으로 깔끔 세정</span>
+    </div>
+  </section>
+
+  <!-- ⑥ 아이콘 6종 -->
+  <section>
+    <span class="sn">⑥</span>
+    <div class="ico">
+      <div><em>DEO</em>겨드랑이 냄새<br>96.17% 완화<sup>2)</sup></div>
+      <div><em>ANTIBACTERIAL</em>인체피부 대상<br>99% 항균<sup>1)</sup></div>
+      <div><em>COOLING</em>비멘톨 쿨링<br>피부온도 -9.34℃<sup>3)</sup></div>
+      <div><em>FINISH</em>백탁 없는 미세입자 파우더<br>끈적임 50.3% 완화<sup>4)</sup></div>
+      <div><em>FRAGRANCE</em>알러젠 프리향<br>알레르기 유발물질 26종 불검출</div>
+      <div><em>SAFETY</em>피부 저자극<sup>8)</sup><br>유해물질 13종 불검출<sup>9)</sup></div>
+    </div>
+    <div class="notes" style="margin-top:14px">
+      <p>1) 인체피부 대상 항균 테스트 완료(황색포도상구균 99.9%, 대장균 99.8%, 칸디다균 99.9%) ㅣ 시험기관 : 글로벌의학연구센터</p>
+      <p>2) 인체피부 대상 겨드랑이 냄새 완화 테스트 완료 ㅣ 시험기관 : 한국피부과학연구원</p>
+      <p>9) 파라벤 7종, 가습기 이슈성분 4종(CMIT, MIT, BKC, DDAC), 트리클로산, PCMX ㅣ KCL, FITI 시험연구원</p>
+    </div>
+  </section>
+
+  <!-- ═══ 챕터 1 ═══ -->
+  <div class="ch">
+    <div class="chead">
+      <div class="n">CHAPTER 01</div>
+      <div class="t">엄격한 기준으로</div>
+      <div class="d">보이지 않는 불쾌함의<br>근본 원인부터 연구하였습니다.</div>
+    </div>
+    <div class="cbody">
+
+      <div class="blk">
+        <h4>강한 향으로 잠깐 냄새를 덮는 티슈가<br><span>아니에요.</span></h4>
+        <p class="ask">땀 냄새를 가리려고 향이 강한 제품을 썼는데, 원래 냄새와 향이 섞여 오히려 불쾌했던 경험 없으신가요?</p>
+        <div class="ans"><span class="q">❝</span> 세스코 생활과학 연구소는 냄새를 덮는 대신 <b>냄새가 만들어지는 자리부터</b> 봤어요. 땀 자체에는 거의 냄새가 없어요. 피부 위 미생물이 땀 성분을 분해하는 과정에서 냄새가 생겨요.</div>
+        <div class="mech">
+          <div class="row">
+            <span class="box">땀</span><span class="ar">+</span><span class="box">피부 위 미생물</span><span class="ar">→</span><span class="box">냄새 유발 물질</span>
+          </div>
+          <p class="cap">그래서 냄새 완화 성분과 항균, 두 가지를 함께 처방했어요.</p>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h4>냄새 유발을 완화하는 성분을 처방하고<br><span>인체피부 대상 개선율까지 확인했어요.</span></h4>
+        <p class="why">징크리시놀리에이트는 악취 유발 분자를 흡착하는 성질이 있는 성분이에요. 세스코 마이랩 <b>항균 풋샴푸에도 함께 쓰이는</b> 소취 성분으로, 이번에는 겨드랑이처럼 땀이 머무는 부위에 맞춰 처방했어요.</p>
+        <div class="num">
+          <div><b>96.17%</b><span>겨드랑이 냄새 완화 평균 개선율<sup>2)</sup></span></div>
+        </div>
+        <p class="cite">
+          <span class="br">[ 겨드랑이 냄새 완화 시험 ㅣ 시험방법 : 인체피부 대상 겨드랑이 냄새 완화 테스트 ㅣ 시험기관 : 한국피부과학연구원 ]</span>
+          5) 징크리시놀리에이트 원료 특성에 한함
+        </p>
+        <div class="img"><b>[ 소취시험 성적서 · 그래프 ]</b>사용 전 / 후 냄새 수치 비교. 풋샴푸 상세의 악취 측정기 화면 연출과 같은 계열로 제작 권장</div>
+      </div>
+
+      <div class="blk">
+        <h4>냄새를 만드는 미생물까지<br><span>인체피부 대상 99% 항균으로 확인했어요.</span></h4>
+        <p class="why">시험관이 아니라 <b>인체 피부를 대상으로</b> 유해 미생물 세 종을 확인했어요.</p>
+        <table>
+          <thead><tr><th>시험 균종</th><th class="on">항균율</th></tr></thead>
+          <tbody>
+            <tr><td>황색포도상구균 <em style="font-style:normal;color:var(--muted)">Staphylococcus aureus</em></td><td class="on">99.9%</td></tr>
+            <tr><td>대장균 <em style="font-style:normal;color:var(--muted)">Escherichia coli</em></td><td class="on">99.8%</td></tr>
+            <tr><td>칸디다균 <em style="font-style:normal;color:var(--muted)">Candida albicans</em></td><td class="on">99.9%</td></tr>
+          </tbody>
+        </table>
+        <p class="cite"><span class="br">[ 항균 인체적용시험 ㅣ 시험기관 : 글로벌의학연구센터 ]</span></p>
+        <div class="flag"><b>[확인 필요] 칸디다균 학명</b>필름 각주에는 균종 국문명만 있습니다. 마이랩 기존 상세는 학명을 병기하는 것이 원칙이라 임시로 채웠습니다. 성적서의 정확한 학명·표준균주 번호로 대조해 주세요.</div>
+      </div>
+
+      <div class="blk">
+        <h4>향은 덮는 역할이 아니라<br><span>마무리를 위한 거예요.</span></h4>
+        <p class="why">시원하고 깨끗한 <b>프레시코튼향</b>으로 마무리해요. 식품의약품안전처 고시 <b>알레르기 유발 물질 26종이 불검출된 알러젠 프리향</b>이라, 향에 민감한 분도 부담이 적어요.</p>
+        <div class="img"><b>[ 사용 직후 연출컷 ]</b>땀 흘린 뒤 목덜미·팔을 닦는 장면. 여름 야외 또는 운동 직후</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ 챕터 2 ═══ -->
+  <div class="ch">
+    <div class="chead">
+      <div class="n">CHAPTER 02</div>
+      <div class="t">까다로운 검증을 거쳐</div>
+      <div class="d">예민한 피부에도 사용하기에<br>성분 하나까지 모두 검증하였습니다.</div>
+    </div>
+    <div class="cbody">
+
+      <div class="blk">
+        <h4>멘톨의 화한 느낌으로 일시적으로 시원해지는 티슈가<br><span>아니에요.</span></h4>
+        <p class="ask">시원하다가 금방 미지근해지고, 화한 자극에 피부가 따갑거나 붉어진 적 없으신가요? <b>개발을 시작하게 만든 첫 번째 이유</b>가 이거였어요.</p>
+        <div class="ans"><span class="q">❝</span> 멘톨이요? 세스코 생활과학 연구소는 <b>멘톨을 넣지 않았어요.</b> 자극으로 시원하게 느껴지게 하는 대신, 자극이 적고 휘발이 느린 비멘톨 쿨링 성분<sup>6)</sup>을 조합해 처방했어요.</div>
+        <table>
+          <thead><tr><th></th><th>멘톨</th><th class="on">MDP · 마이랩 처방</th></tr></thead>
+          <tbody>
+            <tr><td class="lbl">자극성</td><td>비교적 강한 자극</td><td class="on">저자극</td></tr>
+            <tr><td class="lbl">냉각 감각</td><td>즉각적, 강한 쿨링감</td><td class="on">서서히 강해지면서 장시간 지속</td></tr>
+            <tr><td class="lbl">휘발성</td><td>높음 (빠르게 증발)</td><td class="on">매우 낮음 (피부에 오래 유지)</td></tr>
+            <tr><td class="lbl">지속 시간</td><td>짧음</td><td class="on">매우 길게 지속</td></tr>
+          </tbody>
+        </table>
+        <p class="cite">6) 비멘톨 쿨링 성분 : 빙하수, 자일리톨, MDP(메틸다이아이소프로필프로피온아마이드) 성분 조합 ㅣ 상기 비교는 원료 물성 자료 기준</p>
+        <div class="flag"><b>[확인 필요] 비교표 출처</b>이 표는 기획서 〈차별화포인트성분〉 시트의 원료사 자료를 근거로 정리했습니다. 상세페이지에 싣는 순간 대외 주장이 되므로 원료사 시험 자료를 정식으로 확보하거나 표현을 완화해야 합니다. ‘멘톨의 200~300% 냉각 강도’ 수치는 검증 전까지 넣지 않았습니다.</div>
+      </div>
+
+      <div class="blk">
+        <h4>피부 온도가 실제로 내려가는지<br><span>인체피부를 대상으로 확인했어요.</span></h4>
+        <div class="num">
+          <div><b>-9.34℃</b><span>사용 직후 피부온도 변화 평균<sup>3)</sup></span></div>
+          <div><b>0</b><span>멘톨 함량</span></div>
+        </div>
+        <p class="cite"><span class="br">[ 일시적 피부 온도 감소 시험 ㅣ 시험방법 : 인체피부 대상 일시적 피부 온도 감소 테스트 ㅣ 시험기관 : 한국피부과학연구원 ]</span></p>
+        <div class="img"><b>[ 열 적외선 이미지 ]</b>사용 전 / 사용 직후 피부 온도 비교. 인체적용 쿨링시험 성적서 첨부 이미지</div>
+      </div>
+
+      <div class="blk">
+        <h4>닦은 뒤 당기지 않도록<br><span>보습과 진정 성분을 함께 담았어요.</span></h4>
+        <div class="use" style="grid-template-columns:repeat(2,1fr)">
+          <div><b>글리세린</b>수분을 끌어당기고 유지<br>피부 보호 역할</div>
+          <div><b>스피룰리나플라텐시스추출물</b>피부 컨디셔닝 및<br>보호 성분</div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h4>피부에 직접 닿는 티슈니까<br><span>자극도를 검증했어요.</span></h4>
+        <p class="why">인체 피부에 첩포하여 피부 반응을 관찰하고, <b>일차자극 테스트에서 저자극 판정</b>을 받았어요.</p>
+        <div class="scale">
+          <div class="v">피부 자극지수 저자극 판정</div>
+          <div class="tick"><div>0.00</div><div>0.26</div><div>1.01</div><div>2.51</div><div>4.00</div></div>
+          <div class="bar"><div>저자극성</div><div>약한 자극성</div><div>중등도 자극성</div><div>강한 자극성</div></div>
+        </div>
+        <p class="cite"><span class="br">[ 인체피부 대상 일차자극 테스트 완료(피부저자극) ㅣ 시험기관 : 한국피부과학연구원 ]</span></p>
+        <div class="flag"><b>[확보 필요] 자극지수 수치</b>마이랩 공통 자산인 이 그래프는 자극지수 실수치를 함께 표기합니다(섬유탈취제 0.02, 풋샴푸 0.01). 데오티슈 성적서의 자극지수 값이 필요합니다. 없으면 그래프 대신 문장으로만 처리해야 합니다.</div>
+      </div>
+
+      <div class="blk">
+        <h4>반드시 확인해야 할 불검출 성분,<br><span>까다롭게 검증했어요.</span></h4>
+        <p class="why" style="font-size:15.5px;font-weight:700;color:var(--ink)">세스코 생활과학 연구소의 깐깐한 성분 설명서</p>
+        <table>
+          <tbody>
+            <tr>
+              <td class="lbl" style="width:118px">들어있어요</td>
+              <td>
+                비멘톨 쿨링 성분 — 빙하수, 자일리톨, MDP<br>
+                냄새 완화 성분 — 징크리시놀리에이트<sup>5)</sup><br>
+                미세입자 파우더 — 폴리메틸실세스퀴옥세인<br>
+                보습 성분 — 글리세린<br>
+                피부 컨디셔닝 성분 — 스피룰리나플라텐시스추출물
+              </td>
+            </tr>
+            <tr>
+              <td class="lbl">들어있지 않아요<br><span style="font-weight:400;color:var(--muted);font-size:11.5px">불검출</span></td>
+              <td>
+                ☐ 파라벤류 방부제 7종<sup>9)</sup><br>
+                ☐ 가습기 살균제 이슈 성분 4종<sup>9)</sup><br>
+                ☐ 유해물질 2종<sup>9)</sup><br>
+                ☐ 알레르기 유발 물질 26종 (식품의약품안전처 고시)<br>
+                ☐ 멘톨 · 실리카
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="notes">
+          <p>9) 파라벤류 방부제 7종(메틸파라벤, 에틸파라벤, 프로필파라벤, 부틸파라벤, 이소프로필파라벤, 이소부틸파라벤, p-하이드록시벤조익애씨드), 가습기 살균제 이슈 성분 4종(CMIT, MIT, BKC, DDAC), 유해물질 2종(Triclosan, PCMX) ㅣ KCL, FITI 시험연구원</p>
+          <p style="margin-top:8px"><b style="color:var(--ink-2)">전성분</b> 정제수, 에탄올, 폴리솔베이트80, 글리세린, 폴리메틸실세스퀴옥세인, 소듐벤조에이트, 시트릭애씨드, 징크리시놀리에이트, 에틸헥실글리세린, 메틸다이아이소프로필프로피온아마이드, 자일리톨, 빙하수, 부틸렌글라이콜, 다이소듐이디티에이, 스피룰리나플라텐시스추출물, 1,2-헥산다이올, 향료</p>
+        </div>
+        <div class="img"><b>[ 시험성적서 실물 ]</b>항균 · 소취 · 쿨링 · 끈적임 완화 · 저자극 · 불검출 성적서 이미지</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ 챕터 3 ═══ -->
+  <div class="ch">
+    <div class="chead">
+      <div class="n">CHAPTER 03</div>
+      <div class="t">강력하게 기능하도록</div>
+      <div class="d">끈적임과 잔여감을 줄이고<br>피부는 보송하게 마무리해 줍니다.</div>
+    </div>
+    <div class="cbody">
+
+      <div class="blk">
+        <h4>버석하고 건조하게 마무리되면서 하얀 가루가 남는 티슈가<br><span>아니에요.</span></h4>
+        <p class="ask">닦고 마른 뒤에 하얀 가루가 그대로 남거나, 금방 다시 찐득해진 적 없으신가요? <b>개발을 시작하게 만든 두 번째 이유</b>예요.</p>
+        <div class="ans"><span class="q">❝</span> 하얀 가루요? 세스코 생활과학 연구소는 <b>실리카를 넣지 않았어요.</b> 입자가 투명한 구형 파우더(폴리메틸실세스퀴옥세인)로 바꿔 처방했어요.</div>
+        <table>
+          <thead><tr><th></th><th>실리카</th><th class="on">PMSSQ · 마이랩 처방</th></tr></thead>
+          <tbody>
+            <tr><td class="lbl">입자 형태</td><td>불규칙적·각진 입자</td><td class="on">구형(스피어) 입자</td></tr>
+            <tr><td class="lbl">피부 사용감</td><td>다소 거칠 수 있음, 건조감 유발 가능</td><td class="on">매끄럽고 부드러움, 슬라이딩 효과</td></tr>
+            <tr><td class="lbl">잔여감</td><td>많이 쓰면 하얀 가루가 남을 수 있음</td><td class="on">입자가 투명해 무잔여·깨끗한 마무리</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <h4>세스코 생활과학 연구소는<br><span>파우더 입자를 왜 집요하게 봤을까요?</span></h4>
+        <div class="qa">
+          <div>
+            <b>입자가 구형인가?</b>
+            <span class="y">YES ▼</span>
+            <p>구형 입자는 피부와의 마찰을 줄여 부드럽게 퍼져요. 발림이 고르면 한 장으로 넓은 면적을 닦을 수 있어요.</p>
+          </div>
+          <div>
+            <b>입자가 투명한가?</b>
+            <span class="y">YES ▼</span>
+            <p>투명한 입자는 피부에 균일하게 분포해도 백탁으로 보이지 않아요. 하얀 가루 잔여물이 남지 않는 이유예요.</p>
+          </div>
+        </div>
+        <div class="img"><b>[ 파우더 입자 확대 이미지 2종 ]</b>현미경 관찰 / 육안 관찰. 풋샴푸 상세의 거품 관찰 이미지와 같은 형식</div>
+      </div>
+
+      <div class="blk">
+        <h4>끈적임이 실제로 줄어드는지<br><span>인체피부를 대상으로 확인했어요.</span></h4>
+        <div class="num">
+          <div><b>50.3%</b><span>끈적임 완화 평균<sup>4)</sup></span></div>
+          <div><b>65gsm</b><span>도톰한 엠보싱 원단 평량</span></div>
+        </div>
+        <p class="cite"><span class="br">[ 끈적임 완화 시험 ㅣ 시험방법 : 인체피부 대상 끈적임 완화 테스트 ㅣ 시험기관 : 한국피부과학연구원 ]</span></p>
+        <div class="img"><b>[ 끈적임 완화 시험 이미지 ]</b>사용 전 / 후 수치 + 원단 확대컷 (엠보싱 조직이 보이게)</div>
+      </div>
+
+      <div class="blk">
+        <h4>한 장으로 충분한<br><span>크고 도톰한 엠보싱 원단이에요.</span></h4>
+        <ul class="plain">
+          <li>20 × 15 cm — 팔과 다리, 목덜미까지 한 장으로 닦을 수 있는 크기</li>
+          <li>평량 65gsm — 문지르는 동안 찢어지거나 뭉치지 않는 두께</li>
+          <li>엠보싱 조직 — 피부에 닿는 면적을 늘려 노폐물을 걷어냄</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h4>이런 분들께<br><span>제안해요.</span></h4>
+        <div class="use">
+          <div>운동 후 샤워가<b>어려운 분</b></div>
+          <div>대중교통으로<b>출퇴근하는 분</b></div>
+          <div>야외에서<b>일하는 분</b></div>
+          <div>땀·냄새가<b>신경 쓰이는 분</b></div>
+        </div>
+        <ul class="plain">
+          <li>운동 후 바로 샤워하기 어려울 때</li>
+          <li>출퇴근·등하굣길 대중교통 이용 시</li>
+          <li>여름철 외출 및 야외활동 시</li>
+          <li>더운 나라로 여행갈 때</li>
+          <li>캠핑, 등산, 레저 활동 후</li>
+          <li>땀·냄새가 신경 쓰일 때</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h4>전문연구원이 알려주는<br><span>효과적인 데오티슈 사용법</span></h4>
+        <div class="step">
+          <div><b>①</b><p>파우치의 스티커를 떼고 시트를 한 장 꺼내 주세요.</p></div>
+          <div><b>②</b><p>땀이 나거나 끈적이는 부위(팔, 다리, 겨드랑이, 목 등)를 부드럽게 닦아 주세요.<span class="cau">* 얼굴과 눈·입술 주위 등 민감한 부위에는 사용을 자제해 주세요.</span></p></div>
+          <div><b>③</b><p>헹구거나 마른 티슈로 다시 닦지 않아도 돼요. 그대로 두면 보송하게 마무리돼요.</p></div>
+          <div><b>④</b><p>사용 후에는 스티커를 다시 붙여서 보관해 주세요.<span class="cau">* 스티커를 다시 붙이지 않으면 남은 시트가 마를 수 있어요.</span></p></div>
+        </div>
+        <div class="routine">
+          <b>가방에 한 팩, 땀날 때 한 장 루틴 만으로 여름 내내 보송함 끝!</b>
+          <p>하루 1~2매 사용 시 한 팩으로 약 1~2주 쓸 수 있어요. 여름철에는 가방용·집용으로 두 팩 쟁여두세요.</p>
+        </div>
+        <div class="img"><b>[ 휴대 연출컷 ]</b>가방에서 파우치를 꺼내는 컷 + 상황별 사용 컷 3~4장 (출근길·운동 후·캠핑·야구 관람)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 연구소 노트 — 리뷰 대체 -->
+  <section class="note-sec">
+    <span class="sn">연구소 노트</span>
+    <h2 class="st">세스코 생활과학 연구소가 시중 제품을 써보며 정리한 것</h2>
+    <h3>데오티슈, 이건 확인해 보세요.</h3>
+    <p style="margin-bottom:18px">개발하면서 시판 제품을 하나씩 써봤어요. 그때 정리한 기준을 그대로 알려드려요. <b>다른 제품을 고를 때에도 도움이 되는 내용이에요.</b></p>
+    <div class="cklist">
+      <div>
+        <b>쿨링 성분이 무엇인가요?</b>
+        <p>멘톨 계열은 즉각적으로 시원하지만 휘발이 빨라 지속이 짧고, 피부에 자극으로 느껴질 수 있어요. 성분표에서 쿨링 성분이 무엇인지 확인해 보세요.</p>
+      </div>
+      <div>
+        <b>파우더 성분이 무엇인가요?</b>
+        <p>실리카는 흡착력이 강한 대신 입자가 불투명해 마른 뒤 하얀 가루가 남을 수 있어요. 보송함이 오래가는지, 잔여물이 남는지가 여기서 갈려요.</p>
+      </div>
+      <div>
+        <b>원단 크기와 두께는 어떤가요?</b>
+        <p>시트가 작거나 얇으면 한 부위를 닦는 데도 여러 장을 쓰게 돼요. 매수보다 <b>한 장으로 닦을 수 있는 면적</b>을 보시는 게 실제 사용량에 가까워요.</p>
+      </div>
+      <div>
+        <b>향에 알레르기 유발 물질 표기가 있나요?</b>
+        <p>향이 강한 제품은 원래 냄새와 섞여 오히려 불편할 수 있어요. 알레르기 유발 물질 불검출 여부가 표기되어 있는지 확인해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="flag" style="margin-top:22px"><b>[제안] 리뷰 자리를 무엇으로 채울지</b>
+      신제품이라 고객 후기가 없습니다. 마이랩은 원래 임직원 실사용을 근거로 쓰는 브랜드입니다(주방세제 프리미엄 = “세스코 임직원 구매·재구매 1위”). 데오티슈는 개발 계기 자체가 현장 요청이므로, <b>출시 전 현장 직군 체험 결과</b>가 가장 자연스러운 대체 자산입니다. 체험 인원 수·기간·만족도가 확보되면 이 자리에 블록을 하나 더 넣겠습니다. 수치가 없는 상태에서 “현장에서 검증됐어요” 같은 서술만 넣는 것은 근거 없는 주장이 되므로 이번 안에서는 넣지 않았습니다.
+    </div>
+  </section>
+
+  <!-- ⑪ 라인업 -->
+  <section>
+    <span class="sn">⑪</span>
+    <h2 class="st">세스코 마이랩 항균 LINE UP</h2>
+    <h3 style="font-size:16.5px">땀이 머무는 부위, 손부터 발까지 관리하세요.</h3>
+    <div style="background:var(--surface);border-radius:3px;padding:16px 18px;margin:14px 0;font-size:13.5px">
+      <b style="display:block;margin-bottom:6px">세 제품의 공통 검증</b>
+      <ul class="plain" style="margin:0">
+        <li>세스코 생활과학 연구소 처방</li>
+        <li>인체피부 대상 일차자극 테스트 완료 · 저자극 판정</li>
+        <li>파라벤류 방부제 7종 · 가습기 살균제 이슈 성분 4종 불검출</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>항균 쿨링 데오티슈<em>시트 타입 ㅣ 15매 (20 × 15 cm)</em></h5>
+      <ul>
+        <li>비멘톨 쿨링으로 피부온도 -9.34℃ 감소<sup>3)</sup></li>
+        <li>겨드랑이 냄새 96.17% 완화<sup>2)</sup></li>
+        <li>물 없이 쓰는 휴대용 — 운동 후, 이동 중, 야외활동용</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>항균 풋샴푸<em>스프레이 타입 ㅣ 490 ml</em></h5>
+      <ul>
+        <li>특허받은 소취 성분으로 98% 탈취 효과<sup>10)</sup></li>
+        <li>발 속 유해세균 99.8% 항균<sup>11)</sup> · 트리플 각질케어 성분</li>
+        <li>맨발 이용이 많은 공간 — 샤워실, 헬스장, 수영장용</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>항균 핸드워시 폼<em>폼 타입 ㅣ 500 ml · 1 L(리필)</em></h5>
+      <ul>
+        <li>펌핑 즉시 폼으로 나와 손 전체에 고르게 퍼짐</li>
+        <li>자주 씻는 손을 위한 순한 처방</li>
+        <li>가정·사업장 세면대 상시 비치용</li>
+      </ul>
+    </div>
+    <div class="notes" style="margin-top:12px">
+      <p>10) 소취 성분 : 징크리시놀리에이트 · 특허 제10-1914500호, EWG 그린 1등급 2023. 12. 26 조회기준 / 탈취력 : 세스코 마이랩 항균 풋샴푸 탈취력 시험 ㅣ 시험기관 KATRI</p>
+      <p>11) [항균 인체적용시험] 대장균 99.8% 항균(균 세정), 황색포도상구균 99.8% 항균(균 세정)</p>
+    </div>
+    <div class="flag"><b>[검토 제안] 특허 성분 공유</b>데오티슈의 소취 성분 징크리시놀리에이트는 <b>풋샴푸가 “특허받은 소취 성분(특허 제10-1914500호, EWG 그린 1등급)”으로 이미 소구하고 있는 성분</b>과 같습니다. 데오티슈 필름 각주 5)에는 특허 번호가 없어 이번 안에는 넣지 않았지만, 같은 원료라면 데오티슈에도 특허 표기를 쓸 수 있는지 확인할 값이 있습니다.</div>
+  </section>
+
+  <!-- ⑫ 법정 -->
+  <section class="legal">
+    <span class="sn">⑫</span>
+    <h2 class="st">제품 정보 및 사용 시 주의사항</h2>
+
+    <h4>제품 정보</h4>
+    <p class="full">
+      제품명 : 세스코 마이랩 항균 쿨링 데오티슈<br>
+      중량 및 매수 : 63 g / 15매<br>
+      제조번호 및 사용기한 : 별도 표기<br>
+      화장품제조업자 : 에이제이㈜ 충남 아산시 영인면 아산호로496번길 35<br>
+      화장품책임판매업자 : ㈜세스코, 서울시 강동구 상일로 10길 46 (상일동) ㅣ 고객센터 1588-1119<br>
+      라벨 : PET
+    </p>
+
+    <h4>사용방법</h4>
+    <p class="full">파우치에서 스티커를 개봉하여 시트를 꺼냅니다. 땀 나는 곳, 끈적이는 부위(얼굴을 제외한 팔, 다리, 전신, 겨드랑이 등)에 시트를 사용하여 부드럽게 닦아줍니다.</p>
+
+    <h4>사용할 때의 주의사항</h4>
+    <p class="full">
+      가. 화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어 오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것<br>
+      나. 상처가 있는 부위 등에는 사용을 자제할 것<br>
+      다. 보관 및 취급 시 주의사항<br>
+      &nbsp;&nbsp;1) 어린이의 손이 닿지 않는 곳에 보관할 것<br>
+      &nbsp;&nbsp;2) 직사광선을 피해서 보관할 것<br>
+      &nbsp;&nbsp;3) 사용 중 의류에 닿을 경우 변색이 될 수 있으므로 주의할 것<br>
+      &nbsp;&nbsp;4) 사용 후 액체가 세거나 마르지 않도록 반드시 스티커를 다시 붙여서 보관할 것<br>
+      라. 눈, 입술 주위 등 얼굴 및 민감한 부위에는 자극이 있을 수 있으므로 사용을 자제할 것<br>
+      마. 털을 제거한 직후에는 사용하지 말 것
+    </p>
+
+    <h4>품질보증기준</h4>
+    <p class="full">본 제품에 이상이 있을 경우 공정거래위원회 고시 소비자 분쟁해결 기준에 의거 보상해드립니다.</p>
+  </section>
+
+  <!-- 각주 -->
+  <section>
+    <h2 class="st">시험 근거</h2>
+    <div class="notes">
+      <p>1) 인체피부 대상 항균 테스트 완료(황색포도상구균 99.9%, 대장균 99.8%, 칸디다균 99.9%) ㅣ 시험기관 : 글로벌의학연구센터</p>
+      <p>2) 인체피부 대상 겨드랑이 냄새 완화 테스트 완료 ㅣ 시험기관 : 한국피부과학연구원</p>
+      <p>3) 인체피부 대상 일시적 피부 온도 감소 테스트 완료 ㅣ 시험기관 : 한국피부과학연구원</p>
+      <p>4) 인체피부 대상 끈적임 완화 테스트 완료 ㅣ 시험기관 : 한국피부과학연구원</p>
+      <p>5) 징크리시놀리에이트 원료 특성에 한함</p>
+      <p>6) 빙하수, 자일리톨, MDP(메틸다이아이소프로필프로피온아마이드) 성분 조합</p>
+      <p>7) 글리세린</p>
+      <p>8) 인체피부 대상 일차자극 테스트 완료(피부저자극) ㅣ 시험기관 : 한국피부과학연구원</p>
+      <p>9) 파라벤류 방부제 7종(메틸파라벤, 에틸파라벤, 프로필파라벤, 부틸파라벤, 이소프로필파라벤, 이소부틸파라벤, p-하이드록시벤조익애씨드), 가습기 살균제 이슈 성분 4종(CMIT, MIT, BKC, DDAC), 유해물질 2종(Triclosan, PCMX) ㅣ KCL, FITI 시험연구원</p>
+      <p style="margin-top:10px">※ 상기 시험 결과는 제한된 시험 조건에서 측정한 결과이며, 실제 사용 환경과 개인의 피부 상태에 따라 달라질 수 있습니다.</p>
+    </div>
+    <div class="flag"><b>[확인 필요] 시험기관 일관성</b>기존 마이랩 상세는 자극 시험을 <b>P&amp;K피부임상연구센타(시험방법 : PCPC guideline)</b>에서 받았습니다(섬유탈취제·풋샴푸 공통). 데오티슈는 <b>한국피부과학연구원</b>입니다. 라인업을 나란히 놓는 지면에서 기관명이 갈리는 게 눈에 띕니다. 시험방법 표기도 성적서에서 확인해 보완하면 좋겠습니다.</div>
+    <div class="img" style="margin-top:20px"><b>[공통] 당월 무이자할부 행사안내</b>토스페이먼츠 제공 이미지 (상세 최하단 고정)</div>
+  </section>
+
+</div>
