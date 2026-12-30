@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세스코 수목진단&amp;방제 1P 리플릿 시안</title>
+<meta name="claude:search" content="세스코 수목진단&amp;방제 솔루션의 A4 1P 리플릿 카피 시안입니다. 1안·2안·3안과 나란히 보기로 지면을 넘겨 보고, 화면 맞춤과 실제 크기를 바꿔 봅니다. 확인이 필요한 자리는 지면 위에 주황 점선으로 표시됩니다. 인쇄 리플릿 교정지처럼 흰 A4 지면 위에 사진 자리를 회색 점선으로 표시했습니다. 전단, 브로슈어 시안.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+/* VOICE 인쇄 교정지: 차분하고 정확하게
+   IDEA 컨설턴트가 고객 앞에서 펼치는 A4 1P 리플릿, 세 가지 안
+   COLOUR 세스코 네이비 #0b2a5b, 블루 #0072ce, 하늘 띠 #e6f2fb, 확인 필요 주황
+   TYPE Pretendard, 지면 글자는 지면 폭 기준 cqw */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#14181e);--ink:light-dark(#1c2430,#e6e9ee);--bar:light-dark(#ffffff,#1d232b);--line:light-dark(#d7dde5,#333c47);--navy:#0b2a5b;--blue:#0072ce;--sky:#e6f2fb;--org:#e07a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line);padding:10px max(3vw,16px) 10px}
+.top h1{font-size:17px;margin:0 0 8px;font-weight:700}
+.seg button{flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.alert{margin:14px auto 0;max-width:1100px;padding:10px 14px;border:2px dashed var(--org);border-radius:8px;font-size:14px;background:light-dark(#fff8ef,#2b2214)}
+</style>
+<header class="top">
+ <h1>세스코 수목진단&amp;방제 솔루션 1P 리플릿 시안 · 검토본 (2026-12-29)</h1>
+ <div class="ctl">
+  <div class="seg" id="ver" role="group" aria-label="안">
+   <button data-v="a">1안</button><button data-v="b">2안</button><button data-v="c">3안</button><button data-v="all">나란히</button>
+  </div>
+  <div class="seg" id="zoom" role="group" aria-label="크기">
+   <button data-z="fit">화면 맞춤</button><button data-z="real">실제 크기</button>
+  </div>
+ </div>
+</header>
+
+<style>
+.stage{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:22px max(3vw,16px) 60px}
+.col{display:flex;flex-direction:column;gap:8px;align-items:center}
+.lab{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.badge{font-size:12.5px;padding:3px 9px;border-radius:99px;font-weight:600}
+.ok{background:#dff3e4;color:#14532d}.bad{background:#fde2e2;color:#8b1111}
+.wrap{width:min(600px,92vw)}
+body.real .wrap{width:210mm}
+body.fit.all .wrap{width:min(560px,30vw)}
+@media(max-width:1100px){body.fit.all .wrap{width:min(560px,92vw)}}
+.sheet{container-type:inline-size;aspect-ratio:210/297;background:#fff;color:#1a1f29;box-shadow:0 2px 14px rgba(0,0,0,.18);overflow:hidden;position:relative}
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;padding:4.2cqw 5cqw 0;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif;font-size:1.2cqw;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+.pg .logo{height:5.2cqw;width:auto;display:block;align-self:flex-start;flex:none}
+.k{color:var(--blue)}
+.cd,.wc p,.sb p,.ib,.ld{text-wrap:pretty}
+.chk{display:inline-block;border:.18cqw dashed var(--org);color:#a35400;background:#fff6ea;border-radius:.6cqw;padding:0 .6cqw;font-size:.86em;font-weight:600;line-height:1.35;vertical-align:baseline;letter-spacing:0}
+.ph{background:#f1f3f6;border:.16cqw dashed #b7c0cc;border-radius:.8cqw;color:#7b8594;font-size:.82cqw;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;padding:.6cqw}
+.st{display:flex;align-items:center;gap:1.2cqw;font-size:1.85cqw;font-weight:800;color:var(--navy);margin:0 0 1.4cqw;line-height:1.3}
+.st::before{content:"";flex:none;width:.7cqw;align-self:stretch;background:var(--navy);border-radius:.2cqw}
+.row{margin-top:calc(2.4cqw*var(--g,1))}
+.row.wide{margin-top:calc(4.3cqw*var(--g,1))}
+.g{display:grid;gap:1.6cqw}
+.note{font-size:calc(1.02cqw*var(--f,1));color:#55606f;margin-top:1cqw;line-height:1.5}
+.foot{margin-top:auto;padding-top:1.8cqw;font-size:.88cqw;color:#6b7482;line-height:1.55}
+.foot p{margin:0 0 .2cqw}
+.cta{margin:1.4cqw -5cqw 0;background:var(--navy);color:#fff;padding:2cqw 5cqw;display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.cta .cm{font-size:1.7cqw;font-weight:700;line-height:1.4}
+.cta .cm .k{color:#8fd0ff}
+.cta .cr{display:flex;align-items:center;gap:1.6cqw;flex:none;text-align:right}
+.cta .cl{font-size:.95cqw;opacity:.85}
+.cta .tel{font-size:2.4cqw;font-weight:800;line-height:1.1}
+.cta .url{font-size:1cqw;opacity:.9}
+.cta .nc{width:17cqw;height:6.6cqw;border:.16cqw dashed rgba(255,255,255,.65);border-radius:.6cqw;font-size:.9cqw;display:flex;align-items:center;justify-content:center;opacity:.9}
+
+/* 1안 · 2안: 가이드 V8.5~V8.7 서비스 구조 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 33%;gap:3cqw;margin-top:1.6cqw;align-items:stretch}
+.q{background:var(--sky);color:var(--navy);font-weight:700;font-size:1.75cqw;padding:1cqw 1.6cqw;border-radius:.6cqw;line-height:1.35}
+.l{font-size:2.3cqw;line-height:1.4;font-weight:400;color:#1a1f29}
+.l2{margin-top:1.8cqw}
+.br{font-size:2.6cqw;font-weight:600;color:var(--navy);margin-top:2.2cqw;line-height:1.2}
+.nm{font-size:4.4cqw;font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-.02em}
+.br .chk,.nm .chk{font-size:.9cqw;vertical-align:middle}
+.hero .ph{min-height:calc(22cqw*var(--s,1));font-size:1cqw}
+.hz .ph{height:calc(8.2cqw*var(--s,1))}
+.hz p{margin:.8cqw 0 0;font-size:calc(1.3cqw*var(--f,1));line-height:1.45;font-weight:500}
+.brk{grid-column:2/5;text-align:center;font-size:1.12cqw;font-weight:800;color:var(--navy);background:var(--sky);border-radius:.5cqw;padding:.35cqw 0;letter-spacing:0}
+.cards .ph{height:calc(6.6cqw*var(--s,1));margin-top:auto}
+.card{display:flex;flex-direction:column;gap:.6cqw}
+.tag{font-size:.98cqw;font-weight:700;color:#3d5a85}
+.ct{font-size:1.38cqw;line-height:1.35;font-weight:500;letter-spacing:-.025em}
+.ct b{display:block;color:var(--blue);font-weight:800}
+.cd{font-size:calc(1.1cqw*var(--f,1));line-height:1.6;color:#3a4250;margin-bottom:.4cqw}
+.rec .ph{height:calc(7.4cqw*var(--s,1))}
+.rec p{margin:.7cqw 0 0;font-size:1.25cqw;font-weight:600;line-height:1.4}
+.add{background:#eef3f8;border-radius:1cqw;padding:1.6cqw 2cqw}
+.add h4{margin:0;font-size:1.65cqw;color:var(--navy);font-weight:800;flex:none}
+.add h4 span{color:var(--blue)}
+.add .an{font-size:.95cqw;color:#6b7482;line-height:1.45;margin-top:1.1cqw}
+.add .gs{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin-top:1.1cqw}
+.add .gl{font-size:1.15cqw;font-weight:700;text-decoration:underline;text-underline-offset:.4cqw;margin-bottom:.8cqw}
+.add .its{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.add .it{display:flex;gap:1cqw;align-items:center}
+.add .it .ph{width:5.2cqw;height:5.2cqw;flex:none;font-size:.7cqw}
+.add .in{font-size:1.12cqw;font-weight:800;color:var(--blue);line-height:1.3}
+.add .ib{font-size:.98cqw;color:#3a4250;line-height:1.4;margin-top:.2cqw}
+
+/* 3안: 기존 브로슈어형(첨부 PPT 구성) */
+.h3{display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:3cqw;margin-top:1.8cqw;align-items:stretch}
+.h3 .ov{font-size:1.5cqw;font-weight:700;color:var(--blue)}
+.h3 .hl{margin:.8cqw 0 0;font-size:3.55cqw;line-height:1.28;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.h3 .ld{margin:1.4cqw 0 0;font-size:1.5cqw;line-height:1.6;color:#2b3340}
+.h3 .pn{margin-top:1.6cqw;display:inline-block;background:var(--navy);color:#fff;font-size:1.75cqw;font-weight:800;padding:.6cqw 1.4cqw;border-radius:.5cqw;letter-spacing:-.01em}
+.h3 .ph{min-height:calc(19cqw*var(--s,1));font-size:1cqw}
+.wc{background:#f3f6fa;border-radius:.9cqw;padding:1.2cqw 1.3cqw 1.3cqw}
+.wc .wt{font-size:1.5cqw;font-weight:800;color:var(--navy);line-height:1.32;margin:0 0 .6cqw}
+.wc p{margin:0;font-size:calc(1.12cqw*var(--f,1));line-height:1.58;color:#3a4250}
+.sub{margin:-.6cqw 0 1.2cqw;font-size:1.25cqw;color:#3a4250}
+.sb{border:.16cqw solid #c9d6e6;border-radius:.9cqw;padding:1.2cqw 1.4cqw 1.3cqw;display:flex;flex-direction:column}
+.sb .sn{font-size:1.05cqw;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.sb .sm{font-size:1.6cqw;font-weight:800;color:var(--navy);line-height:1.3;margin:.2cqw 0 .6cqw}
+.sb p{margin:0 0 .9cqw;font-size:calc(1.12cqw*var(--f,1));line-height:1.58;color:#3a4250}
+.sb .ph{height:calc(5.6cqw*var(--s,1));margin-top:auto}
+.prc{display:grid;grid-template-columns:auto minmax(0,1fr) 24%;gap:1.6cqw;align-items:center}
+.prc .pl{font-size:1.3cqw;font-weight:800;color:var(--navy)}
+.prc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9cqw}
+.prc li{background:var(--sky);border-radius:.6cqw;padding:.75cqw 1cqw;font-size:1.14cqw;font-weight:700;color:var(--navy);line-height:1.35}
+.prc li span{display:block;font-size:.9cqw;font-weight:800;color:var(--blue)}
+.prc .pn2{font-size:1.05cqw;line-height:1.5;color:#3a4250;border-left:.2cqw solid var(--navy);padding-left:1.2cqw}
+.prc .pn2 b{color:var(--navy)}
+.band{margin:calc(2.4cqw*var(--g,1)) -5cqw 0;background:var(--sky);padding:1.3cqw 5cqw;display:flex;align-items:center;gap:1.6cqw}
+.band .bt{flex:none;font-size:1.45cqw;font-weight:800;color:var(--navy)}
+.band ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.8cqw}
+.band li{background:#fff;border:.14cqw solid #b9cfe6;border-radius:99px;padding:.35cqw 1.2cqw;font-size:1.12cqw;font-weight:600;color:var(--navy)}
+.sol .sh{display:flex;align-items:baseline;gap:1.4cqw;margin-bottom:1.2cqw}
+.sol .sh .st{margin:0}
+.sol .sh span{font-size:1.15cqw;color:#3a4250}
+.sol .sg{border:.16cqw solid #c9d6e6;border-radius:.9cqw;padding:1.1cqw 1.3cqw}
+.sol .sl{font-size:1.2cqw;font-weight:800;color:var(--navy);margin-bottom:.8cqw}
+.sol .si{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
+.sol .it{display:flex;gap:.9cqw;align-items:center}
+.sol .it .ph{width:5.6cqw;height:5.6cqw;flex:none;font-size:.7cqw}
+.sol .in{font-size:1.12cqw;font-weight:800;color:var(--blue);line-height:1.3}
+.sol .ib{font-size:.98cqw;color:#3a4250;line-height:1.4;margin-top:.2cqw}
+</style>
+<main class="stage" id="stage"></main>
+
+
+<script>
+const D={
+ "alert": "검토본입니다. 정식 명칭, '세스코 나무병원' 대외 표기, 약제 근거 등 [확인 필요] 12건이 남아 있습니다. 1안·2안은 리플릿 가이드 V8.5~V8.7의 서비스 구조이고, 3안은 첨부 PPT와 같은 기존 브로슈어 구성입니다.",
+ "brand": "세스코 나무병원 [확인 필요: 대외 표기]",
+ "name": "수목진단&방제 솔루션 [확인 필요: 정식 명칭]",
+ "heroImg": "나무의사 · 호텔·리조트 조경수의 잎 뒷면을 살피는 장면",
+ "hero": {
+  "a": [
+   "관리가 멈춘 조경수는 실내 해충 침입의 출발점이 됩니다.",
+   "나무의사가 수목 상태를 직접 진단하고",
+   "**3단계 공법**으로 나무부터 건물 외곽까지 방제하는"
+  ],
+  "b": [
+   "수목 소독을 해도 건물 안에서 벌레가 계속 보이시나요?",
+   "나무를 아는 나무의사와 해충을 아는 전문가가",
+   "흙 속과 **건물 외곽 침입 경로**까지 함께 방제하는"
+  ]
+ },
+ "hz": {
+  "t": "잎을 갉고 수액을 빨며 번식하는 수목 해충, 방치하면 이렇게 됩니다",
+  "c": [
+   [
+    "조경수 · 잎이 갉혀 앙상해진 가지",
+    "잎이 변색되고 앙상해져|심하면 나무가 말라 죽습니다"
+   ],
+   [
+    "조경수 아래 시설물 · 끈적한 감로가 떨어진 벤치와 바닥",
+    "진딧물의 끈적한 배설물이 떨어져|개미·모기가 모이고 곰팡이가 생깁니다"
+   ],
+   [
+    "단지 조경 · 옆 나무까지 번진 해충 피해",
+    "해충이 눈에 띌 때는 알이 이미 부화해|주변 나무까지 번질 수 있습니다"
+   ]
+  ]
+ },
+ "sec": "세스코 수목진단&방제 솔루션은",
+ "brk": "3단계 입체 방어선 공법",
+ "cards": [
+  {
+   "tag": "나무의사 진단",
+   "l1": [
+    "공식 진단서를 발급하고",
+    "나무마다 해충이 달라서"
+   ],
+   "l2": "수종별 맞춤 약제 처방",
+   "d": "현장을 방문해 나무 상태와 주변 환경, 해충 서식 상태를 정밀하게 확인합니다.",
+   "img": "잎 뒷면을 확대경으로 살피는 나무의사"
+  },
+  {
+   "tag": "1단계 동력분무",
+   "l1": [
+    "야외 해충과 서식처에",
+    "잎 뒷면에 숨은 해충에"
+   ],
+   "l2": "약제를 직접 분사",
+   "d": "진딧물, 노린재, 나방류 애벌레처럼 나무에 붙어 사는 해충을 나무의사가 방제합니다.",
+   "img": "조경수에 약제를 분무하는 나무의사"
+  },
+  {
+   "tag": "2단계 토양살충",
+   "l1": [
+    "조경과 생활 공간 사이",
+    "눈에 안 보이는 곳까지"
+   ],
+   "l2": "흙 속 보행해충 제어",
+   "d": "땅에 숨어 지내다 건물 쪽으로 이동하는 해충을 나무의사와 서비스 컨설턴트가 함께 방제합니다.",
+   "img": "화단 흙에 약제를 처리하는 장면"
+  },
+  {
+   "tag": "3단계 잔류분무",
+   "l1": [
+    "건물 외벽과 배수로에",
+    "건물로 들어오는 길목에"
+   ],
+   "l2": "침입 방어선 구축",
+   "d": "해충이 실내로 들어오는 주요 경로에 서비스 컨설턴트가 약제를 처리해 유입을 제어합니다.",
+   "img": "건물 외벽 아래에 분무하는 서비스 컨설턴트"
+  },
+  {
+   "tag": "방제 후",
+   "l1": [
+    "관리 현황과 이력을",
+    "흩어지던 방제 기록을"
+   ],
+   "l2": "사후관리 보고서로 정리",
+   "d": "진단 결과와 방제 내용을 문서로 받아 내부 보고 자료로 활용할 수 있습니다.",
+   "img": "진단서와 사후관리 보고서"
+  }
+ ],
+ "note": "진단 1회, 방제는 단기 1회 또는 정기 7회(월 1회 기준)로 진행합니다. 실내 통합해충방제 서비스와 연계하면 건물 안팎을 이어서 관리합니다. [확인 필요: 연계 조건]",
+ "rec": {
+  "t": "이런 공간에 추천합니다",
+  "c": [
+   [
+    "주거시설 · 아파트 단지 산책로의 조경수",
+    "수목 연간 관리 플랜이 필요한 주거시설",
+    "조경수가 말라 죽을까 걱정인 주거시설"
+   ],
+   [
+    "숙박·레저시설 · 리조트 야외 정원과 테라스",
+    "자연 속 휴식 공간인 숙박·레저시설",
+    "야외 공간에 벌레가 많은 숙박·레저시설"
+   ],
+   [
+    "제조시설 · 공장 건물 외곽의 화단과 출입구",
+    "외부 해충 유입 제어가 필요한 제조시설",
+    "노린재·나방이 안으로 들어오는 제조시설"
+   ],
+   [
+    "관공서 · 청사 앞 조경수와 출입구",
+    "관리 기록을 한곳에 모아야 하는 관공서",
+    "방제 이력 정리가 번거로운 관공서"
+   ]
+  ]
+ },
+ "add": {
+  "note": "해충 서식 정도와 시설 환경 진단에 따라 단계별 솔루션은 일부 달라질 수 있습니다. 그 외 상세 서비스 내용은 담당자에게 문의해 주세요.",
+  "g": [
+   [
+    "비래해충 솔루션",
+    [
+     [
+      "썬더블루 · 블루스톰",
+      "건물 외곽에서 비래해충을 유인·포획"
+     ],
+     [
+      "세스코 블루쉴드 에어커튼",
+      "출입구 바람막으로 비래해충과 먼지 차단"
+     ]
+    ]
+   ],
+   [
+    "시설보완 솔루션",
+    [
+     [
+      "세스코 도어씰",
+      "출입문 아래 틈새로 드나드는 보행해충 관리"
+     ],
+     [
+      "세스코 방충망 [확인 필요: 품목]",
+      "낡은 방충망 교체로 창문 유입 통로 보완"
+     ]
+    ]
+   ]
+  ]
+ },
+ "foot": [],
+ "cta": "우리 시설 조경수 상태부터 **세스코 전문가에게** 확인받아 보세요",
+ "ctaLabel": "수목 진단 상담",
+ "phone": "1588-1119",
+ "url": "www.cesco.co.kr",
+ "c": {
+  "hl": "나무를 아는 전문가와|해충을 아는 전문가가 **함께합니다**",
+  "ld": "세스코 나무의사가 조경수 상태를 정밀 진단해 처방하고, 서비스 컨설턴트와 방제합니다.|조경의 가치도, 실내의 쾌적함도 지킬 수 있습니다.",
+  "pn": "세스코 수목진단&방제 솔루션 [확인 필요: 정식 명칭]",
+  "img": "호텔·리조트 등의 조경 전경",
+  "why": {
+   "t": "수목 해충을 방치하면 피해가 조경에서 건물 안까지 이어집니다",
+   "sub": "",
+   "c": [
+    [
+     "잎이 갉히고 변색돼|조경 경관 저하",
+     "나방류 애벌레가 잎맥만 남기고 먹어 치워, 잘 가꾼 나무가 앙상해집니다."
+    ],
+    [
+     "수액을 빨려 약해지면|수목 고사와 자산 손실",
+     "피해가 쌓인 나무는 말라 죽을 수 있고, 이식·⁠철거 비용과 조경 가치 하락으로 이어집니다."
+    ],
+    [
+     "진딧물이 늘어나면|시설물 오염과 2차 피해",
+     "끈적한 배설물(감로)이 바닥과 시설물에 떨어져 개미·모기의 먹이가 되고 곰팡이의 원인이 됩니다."
+    ],
+    [
+     "조경수에서 건물로|실내 해충 유입",
+     "나무에 살던 노린재·나방류와 흙 속 보행해충이 외벽과 배수로를 따라 안으로 들어옵니다."
+    ]
+   ]
+  },
+  "stp": {
+   "t": "나무부터 건물 외곽까지, 3단계 입체 방어선 공법",
+   "sub": "나무의사의 진단과 처방을 바탕으로, 해충이 사는 곳에 따라 방법을 달리해 방제합니다.",
+   "c": [
+    [
+     "동력분무",
+     "야외 해충과 서식처 방제",
+     "진딧물, 노린재, 나방류 애벌레가 붙어 사는 나무에 나무의사가 수종에 맞는 약제를 직접 분사합니다.",
+     "조경수에 약제를 분무하는 나무의사"
+    ],
+    [
+     "토양살충",
+     "흙 속 보행해충 제어",
+     "조경과 생활 공간이 맞닿는 곳에 나무의사와 서비스 컨설턴트가 약제를 처리해, 땅에 숨어 건물로 접근하는 경로를 줄입니다.",
+     "화단 흙에 약제를 처리하는 장면"
+    ],
+    [
+     "잔류분무",
+     "외벽·배수로 침입 방어선",
+     "해충이 드나드는 길을 서비스 컨설턴트가 잔류 약제로 처리해 실내 유입을 줄입니다.",
+     "건물 외벽 아래에 분무하는 서비스 컨설턴트"
+    ]
+   ]
+  },
+  "prc": {
+   "s": [
+    "나무의사 현장 진단",
+    "공식 진단서·처방전 발급",
+    "3단계 방제",
+    "사후관리 보고서 제공"
+   ],
+   "n": "**진단 1회**|방제는 단기 1회 또는|정기 7회(월 1회 기준)"
+  },
+  "rec": {
+   "t": "이런 공간에 추천합니다",
+   "c": [
+    "아파트 단지 등 주거시설",
+    "호텔·리조트 등 숙박·레저시설",
+    "어린이집·학교·병원",
+    "제조시설",
+    "관공서"
+   ]
+  },
+  "sol": {
+   "t": "함께 관리하면 더 확실한 추가 솔루션",
+   "sub": "수목 방제에 더해, 해충이 들어오는 출입구와 창문까지 보완합니다."
+  },
+  "foot": [
+   "※ 방제 범위와 횟수는 나무의사 진단 결과와 현장 환경에 따라 달라질 수 있습니다."
+  ]
+ }
+};
+{
+const LOGO="data:image/png;base64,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";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<span class="k">$1</span>').replace(/\[확인 필요([^\]]*)\]/g,'<span class="chk">확인 필요$1</span>').replace(/\|/g,"<br>");
+const ph=(t,k)=>`<div class="ph">${k||"사진"} · ${esc(t)}</div>`;
+const st=t=>`<h3 class="st">${R(t)}</h3>`;
+const cols=n=>`grid-template-columns:repeat(${n},minmax(0,1fr))`;
+const logo=`<img class="logo" alt="CESCO 세스코" src="${LOGO}">`;
+const foot=a=>`<section class="foot">${a.map(x=>`<p>${R(x)}</p>`).join("")}</section>`;
+const cta=`<section class="cta"><div class="cm">${R(D.cta)}</div><div class="cr"><div><div class="cl">${esc(D.ctaLabel)}</div><div class="tel">${esc(D.phone)}</div><div class="url">${esc(D.url)}</div></div><div class="nc">명함 스티커 부착</div></div></section>`;
+const items=g=>g.map(x=>`<div class="it"><div class="ph">누끼컷</div><div><div class="in">${R(x[0])}</div><div class="ib">${R(x[1])}</div></div></div>`).join("");
+
+function sheetAB(v){
+ const i=v==="a"?0:1,h=D.hero[v];
+ let s=`<div class="pg">${logo}`;
+ s+=`<section class="hero"><div><div class="q">${R(h[0])}</div><div class="l l2">${R(h[1])}</div><div class="l">${R(h[2])}</div><div class="br">${R(D.brand)}</div><div class="nm">${R(D.name)}</div></div>${ph(D.heroImg)}</section>`;
+ s+=`<section class="row hz">${st(D.hz.t)}<div class="g" style="${cols(3)}">${D.hz.c.map(c=>`<div>${ph(c[0])}<p>${R(c[1])}</p></div>`).join("")}</div></section>`;
+ s+=`<section class="row wide cards">${st(D.sec)}<div class="g" style="${cols(5)}"><div class="brk">${esc(D.brk)}</div></div><div class="g" style="${cols(5)};margin-top:.7cqw">${D.cards.map(c=>`<div class="card"><div class="tag">${esc(c.tag)}</div><div class="ct">${R(c.l1[i])}<b>${R(c.l2)}</b></div><div class="cd">${R(c.d)}</div>${ph(c.img)}</div>`).join("")}</div><div class="note">${R(D.note)}</div></section>`;
+ s+=`<section class="row rec">${st(D.rec.t)}<div class="g" style="${cols(D.rec.c.length)}">${D.rec.c.map(c=>`<div>${ph(c[0])}<p>${R(c[1+i])}</p></div>`).join("")}</div></section>`;
+ s+=`<section class="row add"><h4><span>+</span> 함께 관리하면 더 확실한 추가 솔루션</h4><div class="gs">${D.add.g.map(g=>`<div><div class="gl">${R(g[0])}</div><div class="its">${items(g[1])}</div></div>`).join("")}</div><div class="an">${R(D.add.note)}</div></section>`;
+ return s+foot(D.foot)+cta+`</div>`;
+}
+function sheetC(){
+ const c=D.c;
+ let s=`<div class="pg">${logo}`;
+ s+=`<section class="h3"><div><div class="ov">${R(D.brand)}</div><h2 class="hl">${R(c.hl)}</h2><p class="ld">${R(c.ld)}</p><div class="pn">${R(c.pn)}</div></div>${ph(c.img,"메인 이미지")}</section>`;
+ s+=`<section class="row wide">${st(c.why.t)}${c.why.sub?`<p class="sub">${R(c.why.sub)}</p>`:""}<div class="g" style="${cols(4)}">${c.why.c.map(x=>`<div class="wc"><div class="wt">${R(x[0])}</div><p>${R(x[1])}</p></div>`).join("")}</div></section>`;
+ s+=`<section class="row wide">${st(c.stp.t)}<p class="sub">${R(c.stp.sub)}</p><div class="g" style="${cols(3)}">${c.stp.c.map((x,k)=>`<div class="sb"><div class="sn">STEP ${k+1} · ${esc(x[0])}</div><div class="sm">${R(x[1])}</div><p>${R(x[2])}</p>${ph(x[3])}</div>`).join("")}</div></section>`;
+ s+=`<section class="row prc"><div class="pl">진행 순서</div><ol>${c.prc.s.map((x,k)=>`<li><span>0${k+1}</span>${R(x)}</li>`).join("")}</ol><div class="pn2">${R(c.prc.n)}</div></section>`;
+ s+=`<section class="band"><div class="bt">${esc(c.rec.t)}</div><ul>${c.rec.c.map(x=>`<li>${R(x)}</li>`).join("")}</ul></section>`;
+ s+=`<section class="row sol"><div class="sh">${st(c.sol.t)}<span>${R(c.sol.sub)}</span></div><div class="g" style="${cols(2)}">${D.add.g.map(g=>`<div class="sg"><div class="sl">${R(g[0])}</div><div class="si">${items(g[1])}</div></div>`).join("")}</div></section>`;
+ return s+foot(c.foot)+cta+`</div>`;
+}
+const NAME={a:"1안 정보 중심형",b:"2안 고객 상황 중심형",c:"3안 기존 브로슈어형"};
+let ver="a",zoom="fit";
+try{const m=JSON.parse(localStorage.getItem("cesco1p-tree")||"{}");if(NAME[m.ver]||m.ver==="all")ver=m.ver;if(m.zoom)zoom=m.zoom}catch(e){}
+const stage=document.getElementById("stage");
+function render(){
+ document.body.className=[zoom,ver==="all"?"all":""].join(" ");
+ document.querySelectorAll("#ver button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===ver));
+ document.querySelectorAll("#zoom button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===zoom));
+ const vs=ver==="all"?["a","b","c"]:[ver];
+ stage.innerHTML=`<div class="alert" style="flex-basis:100%">${R(D.alert)}</div>`+vs.map(v=>`<div class="col"><div class="lab">${NAME[v]} <span class="badge" data-b></span></div><div class="wrap"><div class="sheet" data-v="${v}">${v==="c"?sheetC():sheetAB(v)}</div></div></div>`).join("");
+ requestAnimationFrame(check);
+ try{localStorage.setItem("cesco1p-tree",JSON.stringify({ver,zoom}))}catch(e){}
+}
+function fit(pg){
+ const over=()=>pg.scrollHeight-pg.clientHeight>1,set=(k,v)=>pg.style.setProperty(k,v);
+ set("--g",1);set("--f",1);
+ let lo=.5,hi=1.6;set("--s",lo);
+ if(!over()){for(let k=0;k<12;k++){const m=(lo+hi)/2;set("--s",m);if(over())hi=m;else lo=m;}set("--s",lo);return;}
+ for(let g=.95;over()&&g>=.6;g-=.05)set("--g",g);
+ for(let f=.97;over()&&f>=.88;f-=.03)set("--f",f);
+}
+function check(){
+ stage.querySelectorAll(".col").forEach(c=>{const pg=c.querySelector(".pg"),b=c.querySelector("[data-b]");
+  fit(pg);
+  const over=Math.round((pg.scrollHeight-pg.clientHeight)/pg.clientHeight*297);
+  b.className="badge "+(over>0?"bad":"ok");b.textContent=over>0?`지면 초과 약 ${over} mm`:`지면 초과 0`;});
+}
+document.getElementById("ver").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ver=b.dataset.v;render();}});
+document.getElementById("zoom").addEventListener("click",e=>{const b=e.target.closest("button");if(b){zoom=b.dataset.z;render();}});
+new ResizeObserver(()=>check()).observe(stage);
+if(document.fonts)document.fonts.ready.then(check);
+render();
+}
+</script>
+</body>
+</html>
